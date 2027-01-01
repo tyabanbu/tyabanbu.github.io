@@ -1,0 +1,1405 @@
+<!DOCTYPE html><html lang="ja"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="app-version" content="40"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f3f6f9"><title>友達と対戦 | 近代世界と日本</title><style>:root{--ink:#213448;--muted:#61768b;--border:#d1dce7;--primary:#2b4c68;--bg:#f3f6f9;--surface:#fff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;font-size:16px;line-height:1.55}a{color:#315b80}button,input,select{font:inherit}button{display:inline-block;background:#fff;border:1px solid #c7d4df;color:#2c4e6b;padding:10px 14px;border-radius:8px;min-height:44px;font-weight:700;cursor:pointer;white-space:normal;touch-action:manipulation}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #8bb0ce;outline-offset:2px}.battle-primary{background:var(--primary);color:white;border-color:var(--primary)}.battle-header{max-width:920px;margin:0 auto;padding:20px 17px 13px}.battle-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.battle-top a{font-size:.88rem;font-weight:650;text-decoration:none;border:1px solid var(--border);padding:7px 11px;border-radius:7px;background:white}.battle-tag{font-size:.8rem;color:var(--muted);font-weight:650;margin:22px 0 4px}.battle-header h1{font-size:clamp(26px,5vw,37px);letter-spacing:-.035em;margin:0 0 4px;line-height:1.35}.battle-header p{margin:5px 0;color:#536b7f}.battle-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:920px;padding:0 17px;margin:0 auto 5px;gap:7px}.battle-nav button{border-radius:10px;font-size:.91rem;line-height:1.35;padding:10px 5px;min-height:53px}.battle-nav button[aria-selected=true]{background:#2b4c68;color:white;border-color:#2b4c68}.battle-main{max-width:920px;margin:0 auto;padding:4px 17px 34px}.battle-sub{font-size:.86rem;color:var(--muted);margin:5px 0 10px;line-height:1.65}.battle-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.battle-actions button{flex:1;min-width:120px}.battle-footer{max-width:920px;margin:0 auto;padding:0 17px 28px;color:#647a8b;font-size:.8rem;text-align:center}.battle-mode[hidden]{display:none!important}.battle-main .fc36-header{display:none}.battle-main #friend36-root{margin-top:12px}.battle-main .friend36-wrap{margin-top:18px}.battle-main .friend36-wrap h2{margin-bottom:5px}.battle-main .fc36{color:var(--ink)}@media(max-width:600px){.battle-header{padding:16px 12px 10px}.battle-nav{padding:0 12px;gap:5px}.battle-nav button{font-size:.8rem;min-height:49px}.battle-main{padding:4px 12px 24px}.battle-top a{font-size:.78rem;padding:6px 9px}}
+
+.live36-card{background:white;border:1px solid #d3e0ea;border-radius:14px;padding:20px;margin-top:12px}.live36-head{display:flex;justify-content:space-between;align-items:start;gap:12px}.live36-card h2{margin:0;font-size:1.4rem}.live36-card h3{font-size:1.13rem;margin:12px 0 7px}.live36-status{background:#e9f3ed;color:#2e7555;border-radius:20px;padding:5px 9px;font-size:.8rem;white-space:nowrap}.live36-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}.live36-grid section{border:1px solid #d8e2ea;border-radius:10px;padding:14px;min-width:0}.live36-label{display:flex;flex-direction:column;gap:6px;margin:12px 0;font-weight:650}.live36-label input,.live36-invite input{font:inherit;padding:11px;border:1px solid #b7c8d7;background:#fafbfd;border-radius:7px;min-width:0;width:100%;box-sizing:border-box}.live36-code-input{letter-spacing:.12em;text-transform:uppercase}.live36-choice{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}.live36-choice button{flex:1;min-width:54px}.live36-choice button[aria-pressed=true]{border-color:#244e72;color:#244e72;background:#e4edf5;font-weight:750}.live36-score{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:9px;align-items:stretch;margin:5px 0 16px;text-align:center}.live36-score>div{padding:16px 8px;border:1px solid #d3e0ea;background:#f6f9fc;border-radius:10px;min-width:0}.live36-score b{display:inline-block;font-size:2rem;color:#284e6e}.live36-score>span{color:#62768a;font-weight:800}.live36-score small:first-child{display:block;overflow-wrap:anywhere}.live36-invite{text-align:center;padding:14px;background:#f4f8fc;border-radius:9px}.live36-invite p{margin:0;color:#61788c}.live36-invite>strong{font-size:1.7rem;letter-spacing:.15em;color:#234967;overflow-wrap:anywhere;display:block;margin:5px 0}.live36-invite input{font-size:.8rem;margin-top:8px}.live36-wait{padding:12px;text-align:center;color:#415f77;background:#eff5fa;border-radius:8px;margin-top:12px}.live36-card>.battle-primary{width:100%;margin:7px 0}.live36-qmeta{display:flex;justify-content:space-between;align-items:center;font-size:.93rem}.live36-qmeta span{font-size:1.13rem;color:#325675;font-weight:800}.live36-qmeta .urgent{color:#bb4a39}.live36-progress{height:7px;background:#dbe5ef;border-radius:10px;overflow:hidden;margin:10px 0}.live36-progress i{display:block;height:100%;background:#517c9c}.live36-question{font-size:1.2rem!important;line-height:1.7;margin:16px 0!important}.live36-answers{display:grid;gap:9px}.live36-answer{text-align:left;display:flex;align-items:center;gap:10px;padding:13px!important;white-space:normal;min-height:52px;font-size:1rem!important;line-height:1.5}.live36-answer span{display:grid;place-items:center;flex-shrink:0;width:28px;height:28px;border-radius:6px;border:1px solid #bfcfdc;font-size:.82rem}.live36-answer.picked{border-color:#517899;background:#edf4fa}.live36-answer.right{background:#e9f7ed!important;border-color:#75b894!important;color:#176c40!important}.live36-answer.wrong{background:#fbe8e8!important;border-color:#dd9898!important;color:#b03e3e!important}.live36-answer:disabled{opacity:1;cursor:default}.live36-feedback{border:1px solid #c1d4e2;background:#f3f8fb;border-radius:9px;padding:12px;margin:12px 0;line-height:1.55}.live36-feedback p{margin:6px 0}.live36-final{text-align:center;padding:18px;background:#edf5f8;border-radius:12px}.live36-final h3{font-size:1.8rem}.live36-review article{border-bottom:1px solid #d7e2ea;padding:13px 0}.live36-review h4{margin:6px 0}.live36-review p{margin:5px 0;line-height:1.6}.live36-bottom{margin-top:13px}.live36-notice{color:#84502b;font-size:.9rem;margin:12px 0 0;line-height:1.6}.live36-notice:empty{display:none}@media(max-width:600px){.live36-card{padding:14px}.live36-grid{grid-template-columns:1fr}.live36-score>div{padding:12px 4px}.live36-score b{font-size:1.65rem}.live36-invite>strong{font-size:1.35rem}.live36-answer{font-size:.94rem!important}}
+
+/* 2–8 players: touch-friendly lobby and compact player/result boards. */
+.live36-player-label{font-size:.8rem;color:#587286;font-weight:750;margin:11px 0 3px}
+.live36-sizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.live36-sizes button{min-width:0;padding:8px 2px!important;min-height:40px}
+.live36-participant-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0 5px;color:#37556c;font-size:.9rem;flex-wrap:wrap}
+.live36-participant-head small{color:#597387;font-size:.78rem}
+.live36-score .live36-player{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid #d3e0ea;padding:10px 6px}
+.live36-score .live36-player.live36-me{border-color:#8db4d0;background:#eaf3fa}
+.live36-player>small{display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;gap:3px;min-width:0;max-width:100%;font-size:.76rem}
+.live36-player-name{font-weight:750;overflow-wrap:anywhere;max-width:100%;display:block;color:#34566d}
+.live36-you,.live36-host{font-size:.58rem;white-space:nowrap;border-radius:6px;padding:2px 4px;background:#d7e7f4;color:#3a6686}
+.live36-host{background:#f4ebd7;color:#886528}
+.live36-player>div{white-space:nowrap}
+.live36-answer-status{font-size:.65rem;background:#edf0f4;color:#637a8d;line-height:1.4;border-radius:6px;padding:3px 6px}
+.live36-answer-status.live36-submitted{background:#dcefe4;color:#2c7650}
+.live36-ranking{display:grid;gap:6px;text-align:left;margin:14px 0;background:#ffffffb8;padding:9px;border-radius:12px}
+.live36-rank-row{display:grid;grid-template-columns:minmax(48px,auto) minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px;border:1px solid #dce7ee;border-radius:8px;background:#fff;font-size:.87rem;color:#38586d}
+.live36-rank-row.live36-rank-me{background:#e7f2f8;border-color:#a9c9dd}
+.live36-rank-row>span{overflow-wrap:anywhere;font-weight:650}
+.live36-rank-row>span small{display:inline;font-size:.7rem;color:#476f8d;font-weight:650}
+.live36-rank-row>strong{white-space:nowrap;font-size:.93rem}
+.live36-mark-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:6px;margin:8px 0}
+.live36-mark{display:grid;gap:2px;overflow-wrap:anywhere;background:#f1f5f8;border:1px solid #d4e1e8;border-radius:7px;padding:6px;font-size:.72rem;color:#516e83;line-height:1.35}
+.live36-mark.right{background:#e5f5ea;color:#2d7049;border-color:#a8d6b5}
+.live36-mark.wrong{background:#fcebea;color:#a04943;border-color:#e8c3be}
+.live36-mark.skipped{color:#738593}
+.live36-mark>b{font-size:.74rem}
+.live36-mark small{font-size:.67rem}
+@media(max-width:600px){.live36-score{grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:6px}.live36-score .live36-player{padding:8px 5px}.live36-score b{font-size:1.37rem}.live36-mark-list{grid-template-columns:repeat(auto-fit,minmax(94px,1fr))}.live36-rank-row{gap:5px;padding:7px;font-size:.78rem}.live36-rank-row>strong{font-size:.85rem}}
+
+/* Server-recorded answer duration, never used to rank tied scores. */
+.live36-score .live36-player-time{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;padding:4px 3px;color:#42637c;line-height:1.25;font-variant-numeric:tabular-nums}
+.live36-score .live36-player-time small{font-size:.65rem;font-weight:650}
+.live36-score .live36-player-time b{font-size:.98rem;color:#346178;white-space:nowrap;font-weight:800}
+.live36-time-note{font-size:.74rem;color:#60788b;line-height:1.4;margin:-7px 0 12px}
+.live36-final .live36-time-note{margin:0 4px 13px;font-size:.76rem}
+.live36-own-time{display:flex;justify-content:center;gap:6px;align-items:baseline;color:#365f75;font-size:.88rem;margin:8px 0;flex-wrap:wrap}
+.live36-own-time strong{font-size:1.32rem;font-variant-numeric:tabular-nums;color:#235d77}
+.live36-rank-metrics{display:flex;flex-flow:column;gap:3px;align-items:flex-end;text-align:right;font-variant-numeric:tabular-nums}
+.live36-rank-metrics strong{white-space:nowrap;font-size:.93rem}
+.live36-rank-metrics small{white-space:nowrap;font-size:.75rem;color:#536f83;font-weight:700}
+.live36-mark-time{font-size:.75rem;color:inherit;font-weight:800;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.live36-score .live36-player-time b{font-size:.86rem}.live36-score .live36-player-time small{font-size:.61rem}.live36-rank-metrics strong{font-size:.85rem}.live36-rank-metrics small{font-size:.67rem}.live36-mark-time{font-size:.7rem}}
+
+.live36-current-time{color:#42637c;font-size:.66rem;font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+#friend36-root{max-width:900px;margin:auto}.fc36{display:grid;gap:15px;padding:4px 0 28px;color:#173148}.fc36-header{background:linear-gradient(145deg,#f1f6fa,#fff);padding:21px 20px;border:1px solid #dbe6ef;border-radius:18px;color:#173148;position:static;display:block;text-align:left;box-shadow:none}
+.fc36-eyebrow{font-size:12px;font-weight:800;letter-spacing:.12em;color:#527896}.fc36 h2{margin:4px 0 8px;font-size:clamp(22px,4vw,30px);line-height:1.4;color:#183c5b}.fc36 h3{font-size:18px;line-height:1.55;margin:0 0 9px}.fc36 p{line-height:1.65;margin:7px 0}.fc36-card{background:#fff;border:1px solid #d6e2eb;border-radius:16px;padding:18px 16px;box-shadow:0 3px 13px #1b46680a}.fc36-sub,.fc36-foot{color:#61778c;font-size:13px}.fc36-config{display:grid;gap:13px;margin:20px 0}.fc36 fieldset{border:0;padding:0;min-width:0;margin:0}.fc36 legend{font-size:13px;font-weight:800;margin-bottom:8px}.fc36-choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.fc36 button{font:inherit;cursor:pointer;line-height:1.45;min-height:43px;color:#244964;padding:10px 13px;border-radius:10px;background:#fff;border:1px solid #c7d6e2;white-space:normal}.fc36-choice-grid button[aria-pressed=true]{background:#e3eff8;border-color:#719cbe;color:#153d60;font-weight:800}.fc36 button.fc36-primary{display:block;width:100%;background:#265f87;color:#fff;font-weight:800;border-color:#265f87;margin:12px 0}.fc36 button.fc36-secondary{margin-top:8px;width:100%;background:#f4f7fa;color:#365972}.fc36-meta{display:flex;flex-wrap:wrap;gap:7px}.fc36-meta span{background:#e8f0f6;border:1px solid #d4e3ef;padding:5px 10px;border-radius:99px;font-weight:700;font-size:12px}.fc36-share{display:grid;gap:5px;margin:14px 0}.fc36-share label{font-size:13px;font-weight:800}.fc36-share-row{display:flex;gap:6px;flex-wrap:nowrap;align-items:stretch}.fc36-share-row input{font:inherit;font-size:13px;min-width:0;flex:1;color:#385770;border:1px solid #cfdae3;border-radius:8px;padding:9px;background:#f5f8fa}.fc36-share-row button{flex:0 0 auto;padding:8px 12px;font-size:13px}.fc36-qmeta{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:#587188}.fc36-qmeta strong{font-size:15px;color:#193f60}.fc36-meter{height:7px;border-radius:8px;background:#e6edf3;overflow:hidden;margin:12px 0 18px}.fc36-meter i{display:block;height:100%;background:#4d96be;border-radius:8px;transition:width .2s}.fc36-play h3{font-size:clamp(17px,4vw,21px);line-height:1.55}.fc36-answers{display:grid;gap:10px;margin:17px 0}.fc36-answers button{width:100%;display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:9px;text-align:left;font-weight:600;min-height:58px;overflow-wrap:anywhere}.fc36-answers button span:first-child{border-radius:50%;height:27px;width:27px;display:grid;place-items:center;background:#e6eef5;font-size:14px;font-weight:800;color:#234b6a}.fc36-answers button:active{background:#e7f2fa}.fc36-scores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.fc36-scores>div{text-align:center;padding:18px 7px;border:1px solid #d8e5ee;border-radius:14px;background:#f4f8fb}.fc36-scores small{display:block;color:#61778c;font-weight:700}.fc36-scores strong{display:block;font-size:clamp(25px,7vw,40px);color:#194a70;font-variant-numeric:tabular-nums;line-height:1.35}.fc36-scores em{font-style:normal;color:#7a8d9f;font-size:16px}.fc36-comparison{text-align:center;font-weight:800}.fc36-review{padding:14px 0;border-top:1px solid #dce6ee}.fc36-review h4{margin:0 0 8px;line-height:1.5}.fc36-right{color:#197747}.fc36-wrong{color:#b44444}.fc36-alert{background:#fff0eb;border:1px solid #edc8ba;border-radius:9px;color:#973d2e;padding:10px}.fc36-notice{font-size:14px;font-weight:700;color:#1d7452;min-height:1.1em}.fc36-foot{font-size:12px;margin:0 4px}.fc36 details{margin:12px 0;color:#416683}.fc36 summary{cursor:pointer;font-size:13px;font-weight:700}.fc36 button:focus-visible,.fc36 input:focus-visible,.fc36 summary:focus-visible{outline:3px solid #81a6c2;outline-offset:2px}@media (min-width:650px){.fc36-card{padding:23px 24px}.fc36-config{grid-template-columns:1fr 1fr}.fc36-answers{grid-template-columns:1fr 1fr}}
+.fc36-total-time{display:block;margin-top:5px;font-size:.83rem;color:#52738b;font-weight:700;white-space:nowrap}
+
+/* 学習記録共有・比較 */
+.friend36-wrap{max-width:950px;margin:0 auto 30px}
+.friend36-wrap .sub{margin:5px 0 14px;color:#536879}
+.friend36-box{margin:13px 0;padding:16px;background:#fff;border:1px solid #d6e3eb;border-radius:15px}
+.friend36-box h3{margin:0 0 9px;color:#24465c;font-size:1.08rem}
+.friend36-muted{font-size:.84rem;color:#637887;line-height:1.65;margin:7px 0 13px}
+.friend36-label,.friend36-link label{display:block;margin:12px 0 5px;font-weight:750;color:#39566a;font-size:.88rem}
+.friend36-input,.friend36-link input{max-width:100%;box-sizing:border-box;width:100%;font:inherit;font-size:16px;background:#fbfdff;border:1px solid #c9dbe6;border-radius:10px;padding:11px 12px;color:#2b475c;min-height:45px}
+.friend36-fields{padding:0;margin:18px 0;border:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.friend36-fields legend{font-weight:800;font-size:.9rem;margin-bottom:8px;color:#3c5a70}
+.friend36-choice{display:flex;align-items:flex-start;gap:9px;min-height:64px;border:1px solid #dce6ed;border-radius:10px;padding:11px;background:#f7fafc;cursor:pointer;box-sizing:border-box}
+.friend36-choice input,.friend36-consent input{appearance:auto!important;accent-color:#2b718b;flex:none;width:20px;height:20px;min-width:20px;margin:1px 0 0}
+.friend36-choice b{color:#2e5268;font-size:.91rem;display:block}
+.friend36-choice small{font-size:.72rem;color:#687e8c;line-height:1.35;display:block;margin-top:3px}
+.friend36-preview{background:#f0f7fa;border:1px solid #d6e7ee;border-radius:12px;padding:12px;margin:12px 0}
+.friend36-preview>b{color:#355a70;font-size:.88rem}
+.friend36-preview-name{font-size:1rem;font-weight:750;color:#204d65;margin:8px 0}
+.friend36-preview-row{display:flex;gap:8px;justify-content:space-between;padding:7px 0;border-top:1px solid #dbe8ee;line-height:1.5;font-size:.84rem;color:#2f5369;flex-wrap:wrap}
+.friend36-preview-row>div,.friend36-comparison-row>div{display:flex;flex-wrap:wrap;gap:4px 8px}
+.friend36-preview-row>div span{display:block}
+.friend36-consent{display:flex;gap:8px;align-items:flex-start;font-size:.84rem;color:#425d70;line-height:1.5;margin:12px 0}
+.friend36-wrap button{font:inherit;font-size:.89rem;font-weight:750;min-height:42px;border-radius:9px;background:#f2f7fa;color:#345b70;border:1px solid #c9dfe8;padding:9px 11px;cursor:pointer;touch-action:manipulation}
+.friend36-wrap button.friend36-primary{background:#22637d;color:#fff;border-color:#22637d}
+.friend36-create,.friend36-import{width:100%;margin:6px 0}
+.friend36-wrap button:disabled{opacity:.45;cursor:not-allowed}
+.friend36-buttons{display:flex;gap:8px;margin-top:8px}
+.friend36-buttons button{flex:1}
+.friend36-status,.friend36-error{font-size:.84rem;line-height:1.55;min-height:1em;color:#246747;margin:8px 0 0}
+.friend36-error{color:#9e4537}
+.friend36-box-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.friend36-box-head small{color:#58788a;font-size:.76rem;font-weight:750}
+.friend36-table{margin:10px 0}
+.friend36-table-head,.friend36-comparison-row{display:grid;grid-template-columns:minmax(60px,.95fr) minmax(0,1.1fr) minmax(0,1.1fr);gap:9px;padding:9px 5px;border-bottom:1px solid #deebf0;overflow-wrap:anywhere}
+.friend36-table-head{font-size:.79rem;background:#eaf4f8;color:#345f75;border-radius:8px;font-weight:800}
+.friend36-comparison-row{font-size:.82rem;color:#31586d}
+.friend36-comparison-row>div{display:flex;flex-flow:column;gap:3px}
+.friend36-comparison-row>div span{display:block;white-space:normal}
+.friend36-wrap button:focus-visible,.friend36-wrap input:focus-visible{outline:3px solid #83c3d5;outline-offset:2px}
+@media(max-width:520px){.friend36-box{padding:11px}.friend36-fields{grid-template-columns:1fr}.friend36-choice{min-height:52px}.friend36-preview-row{font-size:.8rem}.friend36-table-head,.friend36-comparison-row{gap:5px;font-size:.74rem;padding:8px 3px}.friend36-table-head{grid-template-columns:minmax(59px,.8fr) minmax(0,1fr) minmax(0,1fr)}.friend36-comparison-row{grid-template-columns:minmax(59px,.8fr) minmax(0,1fr) minmax(0,1fr)}}
+
+.battle-nav{grid-template-columns:repeat(4,minmax(0,1fr))}.d38-card{border:1px solid #d3e0ea;border-radius:13px;background:#fff;padding:18px;margin:12px 0}.d38-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.d38-head h2,.d38-head h3{margin:4px 0;font-size:1.22rem}.d38-badge{display:inline-block;background:#e7f2eb;color:#2c7151;border-radius:5px;padding:4px 8px;font-weight:750;font-size:.76rem;white-space:nowrap}.d38-date{font-weight:750;color:#34546e;margin:14px 0 7px}.d38-date span{font-weight:500;color:#668194;font-size:.75rem;margin-left:5px;white-space:nowrap}.d38-summary{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 13px}.d38-summary span{border:1px solid #d3e0e9;background:#f5f8fa;border-radius:5px;font-size:.8rem;font-weight:650;padding:4px 8px}.d38-primary{display:block;width:100%;text-decoration:none;text-align:center;background:#2b4c68;color:white;border:1px solid #2b4c68;border-radius:8px;min-height:46px;font-weight:750;padding:12px}.d38-primary:disabled{opacity:.5}.d38-consent{display:flex;align-items:flex-start;gap:10px;margin:15px 0;padding:12px;background:#f4f8fc;border:1px solid #cfdee9;border-radius:8px;font-size:.87rem;line-height:1.55}.d38-consent input{width:19px;height:19px;flex-shrink:0;accent-color:#2b4c68}.d38-qmeta{display:flex;justify-content:space-between;align-items:center;margin:15px 0 7px}.d38-qmeta span{color:#56758d;font-size:.83rem}.d38-track{height:8px;border-radius:6px;overflow:hidden;background:#dde8ee}.d38-track i{display:block;background:#547c9d;height:100%}.d38-time{font-size:.83rem;color:#628094;text-align:right;margin:9px 0}.d38-time b{color:#315674;font-variant-numeric:tabular-nums}.d38-question{font-size:1.17rem;line-height:1.7;margin:14px 0}.d38-answers{display:grid;gap:8px}.d38-answers button{display:flex;align-items:center;gap:10px;min-height:52px;line-height:1.5;text-align:left;padding:12px;white-space:normal;font-weight:600}.d38-answers button>span{display:grid;place-items:center;width:28px;height:28px;border:1px solid #c7d6e2;border-radius:6px;flex-shrink:0;font-size:.8rem}.d38-scroll{overflow:auto;border:1px solid #bacad6;border-radius:7px}.d38-ranking{width:100%;border-collapse:collapse;table-layout:auto;font-size:.88rem;white-space:nowrap}.d38-ranking th,.d38-ranking td{text-align:center;border-bottom:1px solid #d9e4ec;padding:9px 7px}.d38-ranking thead th{background:#f2f6f9;font-size:.78rem;color:#42617a}.d38-ranking tbody th{font-weight:650;white-space:normal;overflow-wrap:anywhere;min-width:85px;text-align:left}.d38-ranking tbody th small{display:block;font-size:.67rem;color:#567e99}.d38-ranking tr:last-child>*{border-bottom:0}.d38-me{background:#eff6fb}.d38-finish{padding:17px;background:#f0f7f3;border:1px solid #c4dfcc;border-radius:10px;text-align:center;margin:14px 0}.d38-finish>span{font-weight:800;color:#28734e}.d38-finish strong{font-size:2rem;color:#235b41}.d38-finish strong small{font-size:1rem}.d38-finish p{margin:7px 0;font-size:.87rem}.d38-review article{border-bottom:1px solid #d5e1e9;padding:12px 0;font-size:.88rem}.d38-review h4{font-size:.99rem;margin:6px 0}.d38-review p{margin:4px 0}.d38-review .right{color:#21814c}.d38-review .wrong{color:#ba4c43}.d38-past summary{cursor:pointer;font-weight:750;color:#315b78}.d38-past h3{font-size:.94rem;margin-top:13px}.d38-notice{color:#8f5c30;font-size:.84rem}.d38-notice:empty{display:none}@media(max-width:600px){.battle-nav button{font-size:.72rem;padding:8px 3px}.d38-card{padding:13px}.d38-ranking th,.d38-ranking td{padding:8px 4px;font-size:.76rem}.d38-ranking tbody th{min-width:63px}.d38-question{font-size:1.04rem}.d38-date{font-size:.85rem}}
+
+#friends{scroll-margin-top:16px}.f37-home{background:#fff;border:1px solid #d0dce5;border-radius:15px;padding:18px;margin-top:18px;color:#243d50}.f37-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}.f37-head h2{font-size:1.3rem;line-height:1.3;margin:3px 0 0}.f37-eyebrow{font-size:.78rem;font-weight:750;color:#5a778d;letter-spacing:.06em}.f37-home button,.f37-question button{font:inherit;min-height:42px;border:1px solid #bfcfdb;border-radius:8px;background:#fff;color:#2d526f;font-weight:700;cursor:pointer;padding:7px 12px;white-space:normal}.f37-home button:disabled{opacity:.55;cursor:not-allowed}.f37-home button.f37-primary{background:#325b79;color:white;border-color:#325b79}.f37-home input:not([type=checkbox]){font:inherit;border:1px solid #bfd0de;border-radius:8px;min-height:44px;padding:9px 11px;background:#fbfcfe;width:100%;min-width:0;box-sizing:border-box;color:#263e52}.f37-home label{font-size:.86rem;font-weight:650;display:flex;flex-direction:column;gap:4px;color:#3d5b70}.f37-empty{background:#f2f6fa;border:1px dashed #cad8e3;border-radius:9px;color:#597084;padding:16px 14px;font-size:.89rem;line-height:1.65}.f37-setup{margin-top:14px;padding:14px 0 0;border-top:1px solid #e1e8ee}.f37-setup>p:first-child{margin:4px 0 12px}.f37-setup-grid{display:grid;grid-template-columns:1fr 1fr auto;gap:9px;align-items:end;margin:12px 0}.f37-muted{font-size:.79rem;color:#60788b;line-height:1.6;margin:8px 0}.f37-connected{border-top:1px solid #dce6ed;margin-top:12px;padding-top:12px}.f37-connect-top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}.f37-pill{font-weight:750;font-size:.76rem;background:#edf1f4;color:#617386;padding:4px 8px;border-radius:999px}.f37-pill.on{background:#e6f5ed;color:#237353}.f37-connected details{margin:10px 0 2px}.f37-connected summary{cursor:pointer;color:#325b78;font-weight:750}.f37-invite{background:#f4f8fb;border:1px solid #d5e1ea;border-radius:9px;margin:11px 0;padding:12px;text-align:center}.f37-invite>strong{display:block;letter-spacing:.12em;font-size:1.45rem;margin:4px 0 10px;color:#234c6a;overflow-wrap:anywhere}.f37-invite input{font-size:.77rem!important;margin-top:7px}.f37-row{display:flex;gap:8px;flex-wrap:wrap}.f37-row button{flex:1}.f37-prefs{display:grid;grid-template-columns:1fr 1fr;gap:7px;border:0;padding:0;margin:12px 0}.f37-prefs legend{font-weight:750;margin-bottom:6px}.f37-prefs label{display:flex;flex-direction:row;align-items:center;gap:8px;background:#f8fafc;border:1px solid #d6e1e9;border-radius:7px;padding:10px}.f37-prefs input{width:18px;height:18px;accent-color:#315d7e}.f37-home .f37-leave{background:#fff;color:#a34b42;border-color:#e0c9c4;font-size:.8rem}.f37-status{font-size:.84rem;color:#4c6f85;line-height:1.55;margin:8px 0 0}.f37-status:empty{display:none}.f37-group-line{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;margin:6px 0 10px;font-size:.86rem}.f37-group-line span{color:#688093;font-size:.79rem;overflow-wrap:anywhere}.f37-feed-list{border-top:1px solid #e1e8ee;max-height:420px;overflow:auto}.f37-event{display:grid;grid-template-columns:36px 1fr auto;align-items:start;gap:10px;padding:12px 0;border-bottom:1px solid #e1e8ee}.f37-mark{width:33px;height:33px;display:grid;place-items:center;background:#eaf0f5;color:#426580;border-radius:9px;font-size:.98rem;font-weight:850}.f37-mark.right{background:#e4f5eb;color:#23834e;font-size:1.25rem}.f37-mark.wrong{background:#fceeed;color:#bb4a42;font-size:1.2rem}.f37-mark.streak{background:#fff0d8;color:#a36b23}.f37-mark.time{background:#e7effb;color:#3565a2}.f37-event-title{font-size:.92rem;font-weight:750;line-height:1.45;overflow-wrap:anywhere}.f37-event p{font-size:.83rem;line-height:1.55;color:#516a7f;margin:3px 0 0;overflow-wrap:anywhere}.f37-event time{font-size:.72rem;color:#718596;white-space:nowrap;margin-top:4px}.f37-home .f37-more{width:100%;margin-top:8px;font-size:.83rem}.f37-feed-note{margin-top:7px}.f37-question{margin:6px 0 12px;padding:8px 10px;border:1px solid #d6e4ed;border-radius:8px;background:#f6f9fc;font-size:.8rem}.f37-question-body{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap;color:#5b748a}.f37-question a{color:#315b7c;font-weight:750}.f37-question button{font-size:.75rem;min-height:32px;padding:5px 8px}.f37-right{color:#1c8350;font-weight:750}.f37-quiz-link{display:inline-block;text-decoration:none;color:#365f81;font-size:.82rem;font-weight:700;background:#f2f7fa;border:1px solid #d3e0e8;padding:7px 10px;border-radius:7px;margin:5px 0 10px}
+@media(max-width:600px){.f37-home{padding:14px}.f37-setup-grid{grid-template-columns:1fr auto}.f37-setup-grid>.f37-primary{grid-column:1/-1}.f37-event{grid-template-columns:30px 1fr auto;gap:7px}.f37-mark{width:29px;height:29px}.f37-event-title{font-size:.87rem}.f37-event p{font-size:.78rem}.f37-event time{font-size:.65rem}.f37-prefs label{font-size:.78rem;padding:8px}}
+
+.f37-daily-link{display:block;margin:10px 0;padding:11px 12px;border-radius:8px;background:#fff8e8;color:#795722;border:1px solid #e4d2ad;text-decoration:none;font-weight:750;text-align:center}
+</style></head><body><header class="battle-header"><div class="battle-top"><a href="./index.html">ホームへ</a><a href="./society.html">社会の学習へ</a></div><div class="battle-tag">近代世界と日本 完全攻略スタジオ</div><h1>友達と対戦</h1><p>一緒に歴史を覚えよう。対戦・記録共有はいつもの学習とは別に楽しめるよ。</p></header><nav class="battle-nav" role="tablist" aria-label="友達と学習"><button role="tab" data-battle-mode="live" aria-controls="live-panel" aria-selected="true">リアルタイム<br>対戦</button><button role="tab" data-battle-mode="challenge" aria-controls="challenge-panel" aria-selected="false">同じ問題で<br>対戦</button><button role="tab" data-battle-mode="daily" aria-controls="daily-panel" aria-selected="false">デイリー<br>対戦</button><button role="tab" data-battle-mode="records" aria-controls="records-panel" aria-selected="false">フレンド<br>記録共有</button></nav><main class="battle-main"><section id="live-panel" class="battle-mode" role="tabpanel" data-mode="live"><div id="live36-root"></div></section><section id="challenge-panel" class="battle-mode" role="tabpanel" data-mode="challenge" hidden><div id="friend36-root"></div></section><section id="daily-panel" class="battle-mode" role="tabpanel" data-mode="daily" hidden><div id="daily38-root"></div></section><section id="records-panel" class="battle-mode" role="tabpanel" data-mode="records" hidden><div class="f37-home" id="friend37-home" aria-label="友達の学習活動"></div><div id="battle-share-root"></div></section></main><footer class="battle-footer">普段の学習記録はこの端末に保存されます。友達に送る内容は自分で選べます。</footer><script>const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st={},exam29State={records:[]};const exam29Total=100;
+function battleReadStudy(){try{st=JSON.parse(localStorage.getItem('pr2-kindai-v1')||'{}')||{}}catch(e){st={}}try{exam29State=JSON.parse(localStorage.getItem('pr2-kindai-exam-v1')||'{}')||{records:[]}}catch(e){exam29State={records:[]}}}
+battleReadStudy();
+
+const data=[{"id":0,"u":0,"y":"17世紀","c":"p","t":"絶対王政","q":"国王が強い権力を握る政治体制","e":"国王が議会や身分制の制約を抑え、官僚や常備軍などを用いて統治した。"},{"id":1,"u":0,"y":"1688年","c":"g","t":"名誉革命","q":"イギリスで国王を交代させ、議会の権力を強めた革命","e":"翌年、権利の章典が制定され、議会政治の発展につながった。"},{"id":2,"u":0,"y":"1689年","c":"p","t":"権利の章典","q":"名誉革命後に国王の権力を制限した文書","e":"国王の専制を抑え、議会の権利を確認した。"},{"id":3,"u":0,"y":"18世紀","c":"p","t":"啓蒙思想","q":"理性を重視し、伝統や専制政治を批判する思想","e":"自由・平等・人権などの考え方が市民革命に影響した。"},{"id":4,"u":0,"y":"18世紀","c":"o","t":"モンテスキュー","q":"三権分立を説いた思想家","e":"立法・行政・司法の権力を分けることで専制を防ぐと考えた。"},{"id":5,"u":0,"y":"18世紀","c":"o","t":"ルソー","q":"人民主権や社会契約を説いた思想家","e":"政治の正当性を人民の意思に求め、フランス革命などに影響を与えた。"},{"id":6,"u":0,"y":"1776年","c":"p","t":"アメリカ独立宣言","q":"北米13植民地がイギリスからの独立を宣言した文書","e":"自由・平等や生命、自由、幸福追求の権利を掲げた。"},{"id":7,"u":0,"y":"1789年","c":"g","t":"フランス革命","q":"財政難と身分制への不満を背景に起きた市民革命","e":"旧制度が崩れ、近代的な人権や国民主権の考えが広まった。"},{"id":8,"u":0,"y":"1789年","c":"p","t":"人権宣言","q":"フランス革命で採択された自由・平等の宣言","e":"法の下の平等や国民主権の理念を示した。"},{"id":9,"u":0,"y":"1804年","c":"o","t":"ナポレオン1世","q":"フランス革命後に皇帝となった人物","e":"民法典を制定し、戦争を通して革命の理念もヨーロッパに広がった。"},{"id":10,"u":0,"y":"1814–1815年","c":"g","t":"ウィーン会議","q":"ナポレオン戦争後のヨーロッパ秩序を再編した会議","e":"列強は勢力均衡や正統主義を重視した。"},{"id":11,"u":1,"y":"18世紀後半","c":"g","t":"産業革命","q":"手工業から機械を使う工場制工業への変化","e":"イギリスから始まり、蒸気機関や紡績技術の発達で生産量が増えた。"},{"id":12,"u":1,"y":"18世紀","c":"o","t":"ワット","q":"蒸気機関を改良した技術者","e":"改良された蒸気機関は工場などの動力として普及した。"},{"id":13,"u":1,"y":"19世紀","c":"p","t":"都市化","q":"工場などに労働者が集まり都市人口が増える現象","e":"住宅・衛生問題や労働環境の悪化も社会問題になった。"},{"id":14,"u":1,"y":"19世紀","c":"p","t":"資本主義","q":"資本家が資本を投じ、労働者を雇って利益を得る経済体制","e":"工業化を進める一方、貧富の差が問題となった。"},{"id":15,"u":1,"y":"19世紀","c":"p","t":"社会主義","q":"資本主義による格差などを批判して平等な社会を目指す思想","e":"労働者の権利や生産手段の所有をめぐる運動が発展した。"},{"id":16,"u":1,"y":"1861年","c":"g","t":"イタリア統一","q":"分立していたイタリアで王国が成立したこと","e":"カヴール、ガリバルディらが統一運動に関わった。1861年に王国が成立し、1870年ローマを併合して統一を完成させた。"},{"id":17,"u":1,"y":"1871年","c":"g","t":"ドイツ統一","q":"プロイセンを中心にドイツ帝国が成立したこと","e":"ビスマルクが外交と戦争を通じて統一を進めた。"},{"id":18,"u":6,"y":"19世紀後半","c":"p","t":"帝国主義","q":"列強が経済的・政治的利益のため領土や勢力圏を拡大する動き","e":"原料・市場・投資先の確保や国家間の競争が背景にあった。"},{"id":19,"u":6,"y":"1840–1842年","c":"g","t":"アヘン戦争","q":"清とイギリスの間で起きたアヘン貿易をめぐる戦争","e":"清は敗北し、1842年の南京条約で香港島を割譲し、開港した。"},{"id":20,"u":6,"y":"1842年","c":"p","t":"南京条約","q":"アヘン戦争後に清がイギリスと結んだ条約","e":"五港開港、香港島割譲、賠償金などが定められ、追加協定などで領事裁判権や関税の制約も認めさせられた。"},{"id":21,"u":6,"y":"1857年","c":"g","t":"インド大反乱","q":"イギリス東インド会社に雇われた兵士の反乱から始まり各地に広がった抵抗","e":"都市の労働者・職人・農民も加わった。鎮圧後、1858年に英国政府の直接統治へ移り、ムガル帝国が滅亡した。"},{"id":22,"u":2,"y":"1853年","c":"o","t":"ペリー","q":"浦賀に来航し、日本に開国を求めたアメリカの使節","e":"蒸気式の軍艦を含む艦隊で来航し、翌年の条約締結に至った。"},{"id":23,"u":2,"y":"1854年","c":"p","t":"日米和親条約","q":"日本がアメリカに下田・箱館を開いた条約","e":"鎖国体制が終わるきっかけとなった。通商条約とは区別する。"},{"id":24,"u":2,"y":"1858年","c":"p","t":"日米修好通商条約","q":"幕府がアメリカと貿易開始を定めた条約","e":"領事裁判権を認め、関税自主権がなかったため不平等条約とされた。"},{"id":25,"u":2,"y":"1858年","c":"o","t":"井伊直弼","q":"勅許を得ずに日米修好通商条約に調印した大老","e":"反対派を処罰する安政の大獄を行い、桜田門外の変で暗殺された。"},{"id":26,"u":2,"y":"幕末","c":"p","t":"尊王攘夷","q":"天皇を尊び外国勢力を排斥しようとする考え","e":"開国への反発などで広まり、幕府への批判に結びついた。"},{"id":27,"u":2,"y":"1866年","c":"g","t":"薩長同盟","q":"薩摩藩と長州藩が協力関係を結んだこと","e":"倒幕の動きが強まった。坂本龍馬らが仲介に関わった。"},{"id":28,"u":2,"y":"1867年","c":"o","t":"徳川慶喜","q":"江戸幕府最後の将軍","e":"大政奉還を行い、政権を朝廷に返上した。"},{"id":29,"u":2,"y":"1867年","c":"g","t":"大政奉還","q":"徳川慶喜が政権を朝廷に返上したこと","e":"その後、王政復古の大号令で新政府の体制を整える動きが進んだ。"},{"id":30,"u":2,"y":"1868–1869年","c":"g","t":"戊辰戦争","q":"新政府軍と旧幕府側の間で起きた内戦","e":"新政府側が勝利し、全国的な新政府の支配が整った。"},{"id":31,"u":3,"y":"1868年","c":"p","t":"五箇条の御誓文","q":"明治新政府の政治方針を示した文書","e":"広く会議を開き、知識を世界に求めるなどの方針を掲げた。"},{"id":32,"u":3,"y":"1869年","c":"g","t":"版籍奉還","q":"藩主に土地と人民を天皇へ返上させた政策","e":"中央集権化の一段階となった。"},{"id":33,"u":3,"y":"1871年","c":"g","t":"廃藩置県","q":"藩を廃止し、府・県を置いた改革","e":"中央政府が地方を直接支配する体制を整えた。"},{"id":34,"u":3,"y":"1872年","c":"p","t":"学制","q":"全国的な近代学校制度の基礎を定めた制度","e":"国民の教育を広め、近代国家づくりを進めた。"},{"id":35,"u":3,"y":"1873年","c":"p","t":"徴兵令","q":"国民に兵役義務を課し近代軍隊を整えた制度","e":"武士中心の軍事体制から国民軍へ移行した。"},{"id":36,"u":3,"y":"1873年","c":"p","t":"地租改正","q":"土地の価格を基準に地租を金納させた改革","e":"政府の安定した税収を確保したが、農民の負担も問題になった。"},{"id":37,"u":3,"y":"明治初期","c":"p","t":"富国強兵","q":"経済力を高め、近代的な軍事力を整える方針","e":"欧米列強に対抗し、独立を維持することを目指した。"},{"id":38,"u":3,"y":"明治初期","c":"p","t":"殖産興業","q":"近代産業を政府が育成・奨励する政策","e":"官営模範工場の設置などによって産業の近代化を進めた。"},{"id":39,"u":3,"y":"1871–1873年","c":"g","t":"岩倉使節団","q":"欧米へ派遣され制度・産業などを調べた使節団","e":"岩倉具視を全権大使として条約改正の予備交渉や視察を行った。"},{"id":40,"u":3,"y":"1874年","c":"o","t":"板垣退助","q":"民撰議院設立建白書を提出した自由民権運動の指導者","e":"国会開設や憲法制定、国民の政治参加を求めた。"},{"id":41,"u":3,"y":"1877年","c":"g","t":"西南戦争","q":"西郷隆盛を中心とした士族の反乱","e":"政府軍が勝利し、士族の武力による反乱は終息した。"},{"id":42,"u":3,"y":"1889年","c":"p","t":"大日本帝国憲法","q":"天皇主権を基礎とする近代日本の憲法","e":"帝国議会や臣民の権利を定めた。権利には法律による制約があった。"},{"id":43,"u":3,"y":"1890年","c":"p","t":"帝国議会","q":"大日本帝国憲法のもとで開かれた議会","e":"衆議院と貴族院からなる二院制で、衆議院選挙には納税要件があった。"},{"id":44,"u":4,"y":"1894–1895年","c":"g","t":"日清戦争","q":"朝鮮をめぐる対立から日本と清の間で起きた戦争","e":"日本が勝利し、下関条約が結ばれた。"},{"id":45,"u":4,"y":"1895年","c":"p","t":"下関条約","q":"日清戦争後に締結された条約","e":"清は朝鮮の独立を認め、台湾・澎湖諸島などを日本に割譲した。"},{"id":46,"u":4,"y":"1895年","c":"g","t":"三国干渉","q":"ロシア・ドイツ・フランスが遼東半島返還を求めたこと","e":"日本は要求を受け入れ、遼東半島を清に返還した。"},{"id":47,"u":4,"y":"1902年","c":"p","t":"日英同盟","q":"日本とイギリスがロシアの進出などを警戒して結んだ同盟","e":"日本の外交的立場を強めた。"},{"id":48,"u":4,"y":"1904–1905年","c":"g","t":"日露戦争","q":"朝鮮・満州をめぐる対立から日本とロシアの間で起きた戦争","e":"ポーツマス条約で講和した。大きな犠牲と戦費を伴った。"},{"id":49,"u":4,"y":"1905年","c":"p","t":"ポーツマス条約","q":"日露戦争の講和条約","e":"ロシアは日本の韓国での優越権を認め、南樺太などを日本に譲った。賠償金はなかった。"},{"id":50,"u":4,"y":"1910年","c":"g","t":"韓国併合","q":"日本が大韓帝国を併合し植民地支配を行ったこと","e":"朝鮮総督府を設置し、統治を行った。朝鮮の人々の抵抗が続いた。"},{"id":51,"u":4,"y":"1911年","c":"g","t":"関税自主権の回復","q":"日本が関税を自国で定める権利を回復したこと","e":"1894年に領事裁判権撤廃を含む条約改正に成功し、1911年に関税自主権を回復した。"},{"id":52,"u":5,"y":"1914–1918年","c":"g","t":"第一次世界大戦","q":"列強間の対立を背景に起きた世界規模の戦争","e":"総力戦となり、戦後の国際秩序や社会の変化につながった。"},{"id":53,"u":5,"y":"1917年","c":"g","t":"ロシア革命","q":"帝政が崩壊し、社会主義政権が成立した革命","e":"レーニンらが政権を握り、1922年にソ連が成立した。"},{"id":54,"u":5,"y":"1919年","c":"p","t":"ヴェルサイユ条約","q":"第一次世界大戦後、連合国とドイツの間で締結された講和条約","e":"ドイツに領土の割譲や賠償などを課した。"},{"id":55,"u":5,"y":"1920年","c":"p","t":"国際連盟","q":"第一次世界大戦後に国際平和を目指して発足した組織","e":"アメリカが加盟しなかったことなどが課題となった。"},{"id":56,"u":5,"y":"1918年","c":"g","t":"米騒動","q":"米価の高騰に対して全国に広がった民衆の運動","e":"寺内内閣が退陣し、原敬の本格的政党内閣成立につながった。"},{"id":57,"u":5,"y":"1925年","c":"p","t":"普通選挙法","q":"満25歳以上の男子に衆議院選挙権を認めた法律","e":"納税額の制限が撤廃されたが、女性の選挙権は認められなかった。"},{"id":58,"u":5,"y":"1925年","c":"p","t":"治安維持法","q":"国体の変革や私有財産制度の否認を目的とする結社などを取り締まった法律","e":"普通選挙法と同年に制定され、やがて思想・言論弾圧が強まった。"},{"id":59,"u":5,"y":"1929年","c":"g","t":"世界恐慌","q":"アメリカの株価暴落をきっかけに世界へ広がった経済危機","e":"失業が増加し、各国の経済政策や国際関係に影響を与えた。"},{"id":60,"u":5,"y":"1931年","c":"g","t":"満州事変","q":"日本の関東軍が満州で軍事行動を拡大した事件","e":"翌年に満州国が建国され、中国との関係や国際社会での対立が深まった。"},{"id":61,"u":5,"y":"1939–1945年","c":"g","t":"第二次世界大戦","q":"ドイツのポーランド侵攻を契機に始まった世界規模の戦争","e":"ヨーロッパとアジア・太平洋などに戦いが広がり、戦後の国際秩序が大きく変わった。"},{"id":62,"u":0,"y":"16世紀","c":"o","t":"エリザベス1世","q":"イングランドを統治し、スペイン艦隊に勝利した女王","e":"1588年の勝利や1600年の東インド会社設立により海外発展の基盤が整った。"},{"id":63,"u":0,"y":"16世紀","c":"p","t":"イギリス国教会","q":"国王主導の宗教改革によって成立したプロテスタントの教会","e":"宗教改革の過程で国王が議会の承認を得たため、議会の地位も高まった。"},{"id":64,"u":0,"y":"1600年","c":"p","t":"東インド会社","q":"イギリスがアジア貿易を進めるために設立した会社","e":"海外貿易と勢力拡大に関わった。"},{"id":65,"u":0,"y":"17世紀","c":"p","t":"ピューリタン（清教徒）","q":"イギリスで国教会のさらなる改革を求めたプロテスタント","e":"議会内で発言力を持ち、国王の専制政治に反対した人々も多かった。"},{"id":66,"u":0,"y":"1640–1660年","c":"g","t":"ピューリタン革命","q":"議会派と国王派が対立し、国王の処刑と共和政成立に至った革命","e":"クロムウェル率いる議会派が勝利。1649年にチャールズ1世を処刑して共和政を樹立した。"},{"id":67,"u":0,"y":"1599–1658年","c":"o","t":"クロムウェル","q":"ピューリタン革命で議会側を指導した人物","e":"共和政の成立後は軍事力に支えられた厳しい政治を行った。"},{"id":68,"u":0,"y":"17世紀","c":"p","t":"共和政","q":"国王一人ではなく、人民やその代表が政治を行う体制","e":"イギリスでは1649年に成立したが、その後王政が復活した。"},{"id":69,"u":0,"y":"17世紀末","c":"p","t":"立憲君主政","q":"君主が存在し、憲法などによってその権力が制限される体制","e":"名誉革命と権利の章典によってイギリスの議会政治の基礎が整った。"},{"id":70,"u":0,"y":"1638–1715年","c":"o","t":"ルイ14世","q":"フランスの絶対王政を確立した国王","e":"戦争やヴェルサイユ宮殿の建設に多くの費用を使い、財政負担が重くなった。"},{"id":71,"u":0,"y":"17世紀","c":"p","t":"ヴェルサイユ宮殿","q":"ルイ14世が建設を進めた宮殿","e":"絶対王政の力を象徴する華やかな建築。戦争や建設費が財政を圧迫した。"},{"id":72,"u":0,"y":"1632–1704年","c":"o","t":"ロック","q":"生命・自由・財産などの自然権を重視した思想家","e":"政府の権力が人民の同意に基づき、権利を守らない政治への抵抗を認めることを説いた。"},{"id":73,"u":0,"y":"18世紀","c":"p","t":"三権分立","q":"立法・行政・司法の権力を分ける仕組み","e":"モンテスキューが権力の集中による専制を防ぐために提唱した。"},{"id":74,"u":0,"y":"1773年","c":"g","t":"ボストン茶会事件","q":"イギリスの課税に反発した植民地の人々が茶を海へ投げ捨てた事件","e":"植民地には本国議会に代表を送る権利がなく、課税への反発が独立運動を勢いづけた。"},{"id":75,"u":0,"y":"1732–1799年","c":"o","t":"ワシントン","q":"アメリカ独立戦争の総司令官を務め、初代大統領となった人物","e":"独立のため植民地軍を指揮し、のちに新しい連邦共和国の初代大統領になった。"},{"id":76,"u":0,"y":"1775–1783年","c":"g","t":"アメリカ独立戦争","q":"北米13植民地がイギリスからの独立を目指して戦った戦争","e":"本国議会に代表を持たない植民地が課税に反発。独立宣言を出し、戦争後に独立が承認された。"},{"id":77,"u":0,"y":"1787年","c":"p","t":"アメリカ合衆国憲法","q":"三権分立などを定めた新国家の憲法","e":"連邦制や大統領制を採用し、近代的な民主政治のモデルの一つとなった。"},{"id":78,"u":0,"y":"1789年","c":"p","t":"三部会","q":"聖職者・貴族・平民の代表によるフランスの会議","e":"財政再建を目的に招集された。平民代表が身分別の議決に反発した。"},{"id":79,"u":0,"y":"1789年","c":"p","t":"国民議会","q":"フランスで平民代表を中心に組織された議会","e":"自分たちこそ国民を代表すると主張。王の抵抗に対し、革命が広がった。"},{"id":80,"u":0,"y":"1789年7月14日","c":"g","t":"バスティーユ牢獄襲撃","q":"パリの民衆が旧王政の象徴だった牢獄を襲った事件","e":"国民議会を弾圧しようとする王権に反発し、フランス革命の象徴的な事件となった。"},{"id":81,"u":1,"y":"19世紀","c":"p","t":"世界の工場","q":"工業力で世界をリードしたイギリスの呼び名","e":"機械化による大量生産と海外輸出で、19世紀半ばに高い工業力を持った。"},{"id":82,"u":1,"y":"1851年","c":"g","t":"第1回万国博覧会","q":"ロンドンで開かれた産業技術を紹介する国際博覧会","e":"水晶宮などの建築や展示がイギリスの工業力を示した。"},{"id":83,"u":1,"y":"1825年","c":"p","t":"蒸気機関車の鉄道","q":"イギリスで蒸気機関を用いた公共鉄道が開業したこと","e":"大量の貨物や人を運ぶ交通手段が発達し、工業化を支えた。"},{"id":84,"u":1,"y":"19世紀","c":"p","t":"労働問題","q":"工業化で長時間労働や低賃金、児童労働などが問題となったこと","e":"工場や炭鉱で子どもも働き、都市では過密・衛生問題が発生。労働条件の改善を求める運動につながった。"},{"id":85,"u":1,"y":"19世紀","c":"p","t":"労働組合","q":"労働者が協力し、賃金や労働条件の改善を求める組織","e":"資本家との交渉や労働者保護の制度を求める運動を進めた。"},{"id":86,"u":1,"y":"1818–1883年","c":"o","t":"マルクス","q":"資本主義を批判し、社会主義の思想に影響を与えた人物","e":"『資本論』などを著し、資本家と労働者の関係や階級対立を分析した。"},{"id":87,"u":1,"y":"19世紀","c":"g","t":"選挙法改正","q":"イギリスで政治参加の拡大を求めて進んだ選挙制度の変更","e":"1832年などに選挙権の範囲が広がったが、段階的な拡大だった。"},{"id":88,"u":1,"y":"19世紀","c":"p","t":"国民意識","q":"国民として政治に参加し、国家をつくるという意識","e":"市民革命、選挙権拡大、民族統一などの動きの中で広がった。"},{"id":89,"u":1,"y":"19世紀","c":"g","t":"西部開拓","q":"アメリカが西へ領土を広げ開発した動き","e":"先住民が土地を奪われ、移住を強いられた。鉄道の整備と工業の発展も進んだ。"},{"id":90,"u":1,"y":"19世紀","c":"p","t":"プランテーション","q":"南部で奴隷労働を用いて綿花などを生産した大農園","e":"綿花はイギリスなどへ輸出された。奴隷制をめぐる対立が南北戦争の背景となった。"},{"id":91,"u":1,"y":"1809–1865年","c":"o","t":"リンカン","q":"南北戦争期のアメリカ大統領","e":"連邦の維持を目指し、奴隷解放宣言を発表した。"},{"id":92,"u":1,"y":"1861–1865年","c":"g","t":"南北戦争","q":"奴隷制などをめぐって北部と南部が対立したアメリカの内戦","e":"工業化した北部が勝利。奴隷制が廃止され、その後西部開拓や工業化が進んだ。"},{"id":93,"u":1,"y":"1863年","c":"p","t":"奴隷解放宣言","q":"リンカンが反乱州の奴隷を自由とすると宣言したもの","e":"戦争中に出され、1865年の憲法修正第13条による奴隷制廃止へつながった。"},{"id":94,"u":1,"y":"1853–1856年","c":"g","t":"クリミア戦争","q":"ロシアがオスマン帝国などと戦い、イギリス・フランスなども加わった戦争","e":"ロシアは敗北し、遅れた社会制度の改革を迫られた。"},{"id":95,"u":1,"y":"1861年","c":"p","t":"農奴解放令","q":"ロシアで皇帝が農奴を身分的拘束から解放した改革","e":"クリミア戦争の敗北などを背景に、アレクサンドル2世が近代化を進めた。"},{"id":96,"u":1,"y":"19世紀","c":"p","t":"サルデーニャ王国","q":"イタリア統一の中心となった王国","e":"オーストリアなどとの戦争と統一運動を経てイタリア王国成立につながった。"},{"id":97,"u":1,"y":"1815–1898年","c":"o","t":"ビスマルク","q":"プロイセンの首相としてドイツ統一を進めた人物","e":"軍事力と外交を用いて諸国を統合し、フランスとの戦争後にドイツ帝国を成立させた。"},{"id":98,"u":1,"y":"19世紀","c":"p","t":"プロイセン王国","q":"ドイツ諸国の統一を主導した王国","e":"軍事・経済力で他のドイツ諸国をまとめ、1871年の帝国成立につながった。"},{"id":99,"u":1,"y":"1820–1910年","c":"o","t":"ナイティンゲール","q":"クリミア戦争で負傷兵の看護や衛生改善に尽力した人物","e":"統計を活用した改革にも取り組み、近代看護の発展に貢献した。"},{"id":100,"u":1,"y":"19世紀","c":"p","t":"近代化","q":"産業・政治・教育などを改革し、近代的な国家や社会をつくる動き","e":"先行したイギリスなどに追いつくため、各国は工業化や国家統一、制度改革を進めた。"},{"id":101,"u":1,"y":"19世紀","c":"p","t":"列強","q":"強い経済力や軍事力を持ち国際政治に影響する国々","e":"イギリス・フランスなどに加え、工業化や国家統一を進めたアメリカ・ドイツ・イタリアなども力を伸ばした。"},{"id":102,"u":0,"y":"1215年","c":"p","t":"マグナ・カルタ","q":"イングランドで王権の制約を確認した文書","e":"国王が恣意的に課税したり自由な人を処罰したりすることへの制限を定め、後の立憲政治の歴史につながった。"},{"id":103,"u":0,"y":"1620年","c":"p","t":"メイフラワー号","q":"イングランドから北米へ移住する人々を運んだ船","e":"移住者はプリマスに植民地をつくり、自治の取り決めを結んだ。"},{"id":104,"u":0,"y":"18世紀","c":"g","t":"代表なくして課税なし","q":"本国議会に代表を送れない植民地の人々が課税に反対した主張","e":"政治に参加する権利がないのに一方的に税を課されることに抗議した。"},{"id":105,"u":0,"y":"1754–1793年","c":"o","t":"ルイ16世","q":"フランス革命時の国王","e":"財政難を背景に三部会を招集したが、革命で王政が廃止され1793年に処刑された。"},{"id":106,"u":0,"y":"1804年","c":"p","t":"ナポレオン法典","q":"ナポレオンが制定した民法典","e":"法の下の平等や私有財産などの原則を定め、各地の民法に影響した。"},{"id":107,"u":0,"y":"18–19世紀","c":"g","t":"人権の保障には限界があった","q":"近代の自由・平等の理念がすべての人に同じように適用されたわけではなかった","e":"女性、先住民、奴隷とされた人々は多くの政治的権利から排除され、後の権利拡大の運動が続いた。"},{"id":108,"u":1,"y":"1781–1848年","c":"o","t":"スティーブンソン","q":"蒸気機関車の発展に貢献したイギリスの技術者","e":"1825年に蒸気機関車を用いた公共鉄道の運行に関わった。"},{"id":109,"u":1,"y":"1851年","c":"p","t":"クリスタルパレス（水晶宮）","q":"第1回万国博覧会のために建設されたロンドンの会場","e":"鉄とガラスを多用し、イギリスの工業技術の発展を象徴した。"},{"id":110,"u":1,"y":"19世紀","c":"p","t":"工場制機械工業","q":"機械を備えた工場で多数の労働者が生産を行う仕組み","e":"大量生産や生産性向上を可能にしたが、労働問題が生じた。"},{"id":111,"u":6,"y":"1877年","c":"p","t":"インド帝国","q":"イギリスのヴィクトリア女王をインド皇帝とする統治体制","e":"インド大反乱後の直接統治を背景に成立した。"},{"id":112,"u":6,"y":"19世紀","c":"p","t":"東インド会社（イギリス）","q":"イギリスのアジア貿易を担いインド支配を拡大した会社","e":"1857年のインド大反乱の後、インドの統治権を失った。"},{"id":113,"u":6,"y":"16–19世紀","c":"p","t":"ムガル帝国","q":"インドを支配したイスラム系の大帝国","e":"18世紀に勢力が衰えると東インド会社による植民地化が進んだ。1857年のインド大反乱後に滅亡した。"},{"id":114,"u":6,"y":"17世紀","c":"p","t":"綿織物","q":"インドからヨーロッパへ輸出された代表的な商品","e":"産業革命後は機械で安く生産した英国製の布がインドに大量に入るようになり、手工業が衰退した。"},{"id":115,"u":6,"y":"19世紀","c":"p","t":"原料供給地・輸入市場","q":"工業国に原料を送り、工業国から製品を輸入する地域としての植民地の役割","e":"インドなどから綿花を輸入したイギリスは、安価な機械製綿織物をインドへ輸出した。"},{"id":116,"u":6,"y":"1857年","c":"p","t":"インド人兵士（セポイ）","q":"イギリス東インド会社に雇われていたインド人の兵士","e":"兵士の反乱をきっかけに労働者、職人、農民も加わり各地へ反乱が広がった。"},{"id":117,"u":6,"y":"1858年","c":"g","t":"インドの直接統治","q":"東インド会社の統治をイギリス政府が引き継いだこと","e":"インド大反乱を鎮圧した後、会社の統治権を廃し、ムガル帝国も滅亡した。"},{"id":118,"u":6,"y":"18世紀後半","c":"p","t":"広州","q":"清が欧米の船との貿易を主に限定していた港","e":"清は対外貿易を管理した。イギリスは清から茶などを大量に買い入れた。"},{"id":119,"u":6,"y":"19世紀前半","c":"p","t":"三角貿易","q":"イギリス・インド・清の間で商品と銀が動いた貿易の仕組み","e":"イギリスはインドの原綿や清の茶を求め、インド産アヘンを清に密輸して茶を買うための銀を得た。"},{"id":120,"u":6,"y":"19世紀前半","c":"g","t":"銀の流出","q":"清でアヘン密輸の拡大により代金として多量の銀が国外へ出た問題","e":"清は銀不足やアヘンの害に対応するため厳しい取り締まりを行い、英国との対立が深まった。"},{"id":121,"u":6,"y":"1839年","c":"o","t":"林則徐","q":"清でアヘン密輸の取り締まりを進めた官僚","e":"アヘンの処分を行い、イギリスとの対立が激化するきっかけとなった（参考語句）。"},{"id":122,"u":6,"y":"1842年","c":"p","t":"領事裁判権","q":"外国人が滞在国の裁判ではなく、自国の領事による裁判を受ける権利","e":"アヘン戦争後の追加協定などで清は認めさせられた。日本の不平等条約でも問題となった。"},{"id":123,"u":6,"y":"1856–1860年","c":"g","t":"アロー戦争（第二次アヘン戦争）","q":"イギリスがフランスと連合して清と戦った第二次の戦争","e":"1860年に北京を占領し、さらに開港などを求める条約が結ばれた。"},{"id":124,"u":6,"y":"1860年","c":"p","t":"北京条約","q":"イギリス・フランスなどと清の間で結ばれた戦争後の条約","e":"開港の拡大や天津条約の批准などが行われた。"},{"id":125,"u":6,"y":"1814–1864年","c":"o","t":"洪秀全","q":"キリスト教の影響を受け太平天国を建てた人物","e":"財産の平等な分配などを掲げ、清と戦った。"},{"id":126,"u":6,"y":"1851–1864年","c":"p","t":"太平天国","q":"洪秀全が1851年に建てた国","e":"平等な社会を理想としたが、清は地方有力者の軍や外国の支援を受けて運動を鎮圧した。"},{"id":127,"u":6,"y":"1851–1864年","c":"g","t":"太平天国の乱","q":"洪秀全らが清の支配に反抗して起こした大規模な運動","e":"太平天国は1853年に南京を首都としたが、1864年に清側により鎮圧された。"},{"id":128,"u":6,"y":"16–19世紀","c":"g","t":"東南アジアの植民地化","q":"ヨーロッパ列強が東南アジアの各地を支配した動き","e":"16世紀後半からスペインがフィリピン、17世紀にオランダがインドネシアへ進出。19世紀後半には英仏の植民地が拡大した。"},{"id":129,"u":6,"y":"16世紀後半","c":"p","t":"フィリピン","q":"スペインが植民地化を進めた東南アジアの島々","e":"1898年の米西戦争後、アメリカ領となった。"},{"id":130,"u":6,"y":"17世紀以降","c":"p","t":"インドネシア","q":"オランダが植民地化を進めた東南アジアの島々","e":"香辛料などを求めて進出し、オランダ領東インドへと支配を拡大した。"},{"id":131,"u":6,"y":"19世紀後半","c":"p","t":"フランス領インドシナ","q":"フランスがベトナムやカンボジアなどを支配した植民地","e":"ベトナム・カンボジア・ラオスが主要な地域であった。"},{"id":132,"u":6,"y":"19世紀","c":"g","t":"イギリスの東南アジア支配","q":"イギリスが植民地化を進めたビルマやマレー半島などの地域","e":"インドを基盤として東南アジアへ勢力を広げ、マラッカ海峡周辺なども支配した。"},{"id":133,"u":6,"y":"1997年","c":"g","t":"香港返還","q":"イギリスから中国へ香港が返還されたこと","e":"1842年南京条約で割譲された香港島などが1997年に中国へ返還された。"},{"id":134,"u":7,"y":"18–19世紀","c":"p","t":"国民国家","q":"人々が国民として政治に参加し、共通の意識を持つ近代国家","e":"市民革命や国家統一、教育・言語・国旗などを通して国民意識が形成された。一方で参政権や言語の排除もあった。"},{"id":135,"u":7,"y":"1792年","c":"p","t":"国民公会","q":"フランス革命で男子普通選挙により成立し共和政を宣言した議会","e":"王政を廃止した。女性には選挙権が認められなかった。"},{"id":136,"u":7,"y":"フランス革命期","c":"p","t":"国民軍","q":"国民が領土や新しい国家を守るために組織された軍隊","e":"他国からの干渉に対抗する中で国民としての意識が高まった。"},{"id":137,"u":7,"y":"フランス革命後","c":"g","t":"フランス語の統一","q":"フランス政府が言語の共通化を進めた動き","e":"国民が同じ言語で法律や政治を理解し参加できるよう教育を進めたが、地方の言語を抑える面もあった。"},{"id":138,"u":7,"y":"近代","c":"p","t":"国旗・国歌","q":"国家の歴史や理念などを表すシンボル","e":"国民の一体感を形成する手段ともなった。フランスではパリの色の青・赤と王家の白を組み合わせた三色旗が使われた。"},{"id":139,"u":7,"y":"フランス革命期","c":"p","t":"フランスの三色旗","q":"青・白・赤の三色で構成されるフランス国旗","e":"革命期に共和政の理念である自由・平等・友愛の象徴とされるようになった。"},{"id":140,"u":7,"y":"近代","c":"p","t":"ユニオンジャック","q":"イギリス国旗の通称","e":"イングランド・スコットランド・アイルランドの守護聖人の十字を組み合わせた旗である（参考）。"},{"id":141,"u":7,"y":"1762–1814年","c":"o","t":"フィヒテ","q":"ナポレオンによる支配の時期にドイツ統一・国民意識を説いた哲学者","e":"『ドイツ国民に告ぐ』という講演で文化や教育を通じた国民意識の形成を呼びかけた。"},{"id":142,"u":7,"y":"1807–1808年","c":"p","t":"ドイツ国民に告ぐ","q":"フィヒテがナポレオンの支配下で行った講演","e":"ドイツの統一や国民意識を高める教育を求めた。"},{"id":143,"u":7,"y":"19世紀","c":"o","t":"グリム兄弟","q":"ドイツ各地の民話を集め、言語や文化の研究に取り組んだ兄弟","e":"1812年に童話集を出版し、文法・辞典の編纂などドイツ語の形成にも貢献した。"},{"id":144,"u":7,"y":"1812年","c":"p","t":"グリム童話","q":"グリム兄弟がドイツ各地の民話を集めた童話集","e":"「赤ずきん」「白雪姫」「ヘンゼルとグレーテル」などが含まれ、ドイツの伝統文化への関心を高めた。"},{"id":145,"u":7,"y":"1815年","c":"p","t":"ドイツ連邦","q":"ウィーン会議後にドイツ地域の多数の国や自由都市からつくられた連合体","e":"ナポレオンの支配から解放されたのちも諸国は分立しており、統一を求める動きが広がった。"},{"id":146,"u":7,"y":"19世紀","c":"g","t":"ドイツ語の統一","q":"分立したドイツ諸国で共通の言語や国民意識を形成する動き","e":"グリム兄弟の文法書や辞典、プロイセンの学校教育などが統一の基盤の一つとなった。"},{"id":147,"u":7,"y":"19世紀","c":"p","t":"ドイツ語文法","q":"グリム兄弟のヤーコプ・グリムがドイツ語を研究してまとめた文法書","e":"言語の歴史や変化を研究し、ドイツ語の文化的形成に関わった。"},{"id":148,"u":7,"y":"19世紀","c":"p","t":"ドイツ語辞典","q":"グリム兄弟が編纂を開始したドイツ語の辞典","e":"諸地域の言語研究を進め、ドイツ語という共通の文化意識の形成に貢献した。"},{"id":149,"u":7,"y":"1748–1793年","c":"o","t":"オランプ・ド・グージュ","q":"フランス革命期に男女の権利の平等を訴えた女性","e":"人権宣言が女性に十分な権利を認めないことを批判し、1791年に女性宣言を発表した。"},{"id":150,"u":7,"y":"1791年","c":"p","t":"女性宣言","q":"女性にも男性と同等の自由・平等の権利を認めるよう求めた宣言","e":"オランプ・ド・グージュが発表。革命期の女性の参政権はすぐには実現しなかった。"},{"id":151,"u":7,"y":"1944年","c":"g","t":"フランスの女性参政権","q":"フランスで女性に選挙権が認められたこと","e":"革命から長い時間がかかり、1944年に権利が認められた。"},{"id":152,"u":7,"y":"幕末〜明治","c":"g","t":"日本の国民意識","q":"藩への帰属意識から日本という国家への意識が高まった動き","e":"外国船の接近や近代国家建設を背景に、国家のシンボルや共通語が整備された。"},{"id":153,"u":7,"y":"幕末〜明治","c":"p","t":"日章旗（日の丸）","q":"日本の船と外国船を区別する船印に用いられ、後に日本の国旗として扱われた旗","e":"幕末に幕府が日本船の船印として定め、明治以降に国のシンボルとして広まった。"},{"id":154,"u":7,"y":"1867–1937年","c":"o","t":"上田万年","q":"明治期に各地の言葉の調査や日本語の統一に関わった言語学者","e":"近代国家の建設を背景に、日本語の共通語の形成や国語教育の発展に関わった。"},{"id":155,"u":7,"y":"明治時代","c":"p","t":"共通語","q":"地域によって異なる言葉の間で広く通じる言語","e":"近代国家の学校教育や言語研究で共通の日本語が形成された。地方の言語・方言への配慮も重要となる。"},{"id":156,"u":0,"y":"13〜14世紀","c":"p","t":"イギリス議会","q":"国王の政治に対し貴族や市民の代表が参加する機関","e":"13世紀に議会が発達し、14世紀には貴族院と庶民院の二院に分かれた。"},{"id":157,"u":0,"y":"1640〜1660年","c":"o","t":"チャールズ1世","q":"議会と対立し清教徒革命で処刑された国王","e":"1640年に議会を召集し、1642年に内戦が始まった。1649年に処刑された。"},{"id":158,"u":0,"y":"1660年","c":"g","t":"王政復古","q":"共和政の後に王政が復活した出来事","e":"クロムウェルの死後、1660年にチャールズ2世のもとで王政が復活した。"},{"id":159,"u":0,"y":"1689年","c":"o","t":"ウィリアム3世・メアリ2世","q":"名誉革命後に即位した共同統治者","e":"権利の章典を受け入れ、議会の権利を認めた。"},{"id":160,"u":0,"y":"1690年","c":"p","t":"統治二論","q":"ロックが自然権と抵抗権を論じた著作","e":"政府が人民の権利を侵害する場合、人民には抵抗する権利があるとした。"},{"id":161,"u":0,"y":"1748年","c":"p","t":"法の精神","q":"モンテスキューの三権分立を論じた著作","e":"立法・行政・司法を分けて権力の集中を防ぐ考えを示した。"},{"id":162,"u":0,"y":"1762年","c":"p","t":"社会契約論","q":"ルソーが人民主権を論じた著作","e":"人民が主権を持ち、自由と平等を基礎として社会をつくると考えた。"},{"id":163,"u":0,"y":"近代","c":"p","t":"議会政治","q":"議会が中心となる政治","e":"イギリスでは議会の多数派を基盤とする内閣が政治を担うようになった。"},{"id":164,"u":0,"y":"1783年","c":"g","t":"アメリカ独立の承認","q":"イギリスが北米植民地の独立を正式に認めた","e":"フランスなどの支援も得た独立戦争の後、パリ条約で独立が認められた。"},{"id":165,"u":0,"y":"1789年","c":"p","t":"身分制社会","q":"聖職者・貴族・平民の三つの身分","e":"第一身分の聖職者と第二身分の貴族は特権を持ち、第三身分の平民が税負担を負った。"},{"id":166,"u":0,"y":"1792年","c":"p","t":"フランスの共和政","q":"フランス革命期に王政が廃止され成立した体制","e":"1793年にルイ16世が処刑された。"},{"id":167,"u":0,"y":"1812年","c":"g","t":"ロシア遠征","q":"ナポレオンがロシアに遠征し大きく敗れた出来事","e":"遠征の失敗後に支配力が弱まり、1814年の退位、1815年の最終敗北へと進んだ。"},{"id":168,"u":1,"y":"1733年","c":"p","t":"飛び杼（とびひ）","q":"織物を織る速さを向上させた発明","e":"ジョン・ケイが発明。糸を多く作る必要が高まった。"},{"id":169,"u":1,"y":"1764年","c":"p","t":"ジェニー紡績機","q":"一度に複数の糸を紡ぐ機械","e":"ハーグリーブズの発明は綿糸の生産を増やした。"},{"id":170,"u":1,"y":"1833年","c":"p","t":"工場法","q":"イギリスで子どもの工場労働などを制限した法律","e":"9歳未満の雇用を禁じ、児童の労働時間などを規制した。"},{"id":171,"u":1,"y":"1848年","c":"p","t":"共産党宣言","q":"マルクスとエンゲルスが社会主義の思想を示した著作","e":"資本主義社会の階級対立を批判した。"},{"id":172,"u":1,"y":"19世紀","c":"p","t":"鉄血政策","q":"ビスマルクが武力と外交を重視した統一政策","e":"プロイセンを中心に戦争と外交でドイツ統一を進めた。"},{"id":173,"u":1,"y":"17〜18世紀","c":"o","t":"ピョートル1世","q":"ロシアの西欧化と近代化を推進した皇帝","e":"バルト海への進出を進め、サンクトペテルブルクを建設した。"},{"id":174,"u":1,"y":"19世紀","c":"p","t":"南下政策","q":"ロシアが不凍港や海への出口を求めて南へ進出した政策","e":"オスマン帝国などとの対立を生み、クリミア戦争につながった。"},{"id":175,"u":1,"y":"1860年","c":"p","t":"ウラジオストク","q":"ロシアが太平洋への拠点とした港湾都市","e":"清との北京条約で沿海州を獲得し、太平洋への進出を強めた。"},{"id":176,"u":1,"y":"1848年","c":"g","t":"ゴールドラッシュ","q":"カリフォルニアで金が発見され多くの人が移住した現象","e":"西部開拓を加速させた。"},{"id":177,"u":1,"y":"1869年","c":"p","t":"大陸横断鉄道","q":"アメリカの東西を結んだ鉄道","e":"人や物資の移動を促し、西部開拓と国内市場の拡大に結びついた。"},{"id":178,"u":8,"y":"1543年","c":"g","t":"鉄砲伝来","q":"ポルトガル人が種子島に鉄砲を伝えた出来事","e":"戦国大名の戦い方や武器の生産に変化が生じた。"},{"id":179,"u":8,"y":"1549年","c":"g","t":"キリスト教伝来","q":"ザビエルによって日本にキリスト教が伝えられた出来事","e":"南蛮貿易とともに西洋との交流が広がった。"},{"id":180,"u":8,"y":"1549年","c":"o","t":"フランシスコ・ザビエル","q":"日本にキリスト教を伝えた宣教師","e":"イエズス会の宣教師として来日した。"},{"id":181,"u":8,"y":"16世紀","c":"p","t":"石見銀山","q":"世界的にも重要だった島根県の銀の産地","e":"銀は海外との貿易にも使われた。"},{"id":182,"u":8,"y":"16世紀","c":"p","t":"南蛮貿易","q":"ポルトガル・スペインなどとの貿易","e":"鉄砲やキリスト教など西洋文化が伝わった。"},{"id":183,"u":8,"y":"16世紀","c":"o","t":"織田信長","q":"天下統一を目指し安土城を築いた戦国大名","e":"楽市・楽座などで商業を奨励。1582年に本能寺の変で死去した。"},{"id":184,"u":8,"y":"1576年〜","c":"p","t":"安土城","q":"織田信長が琵琶湖の東岸に築いた城","e":"政治・経済の拠点となった。"},{"id":185,"u":8,"y":"16世紀","c":"p","t":"楽市・楽座","q":"市場の税や座の特権をなくして商業を活性化する政策","e":"織田信長らが城下町の商工業を奨励した。"},{"id":186,"u":8,"y":"16世紀","c":"o","t":"豊臣秀吉","q":"1590年に全国統一を完成させた人物","e":"太閤検地や刀狩を実施し、支配を整えた。"},{"id":187,"u":8,"y":"16世紀末","c":"p","t":"太閤検地","q":"田畑の面積と収穫量などを全国的に調べた政策","e":"石高を基準に年貢を定め、耕作者を登録した。"},{"id":188,"u":8,"y":"1588年","c":"p","t":"刀狩","q":"農民から武器を取り上げた政策","e":"一揆を抑え、武士と農民の区別を明確にする政策の一つ。"},{"id":189,"u":8,"y":"16世紀末","c":"p","t":"兵農分離","q":"武士と農民の身分・役割を分けること","e":"検地・刀狩などにより進められた。"},{"id":190,"u":8,"y":"1600年","c":"g","t":"関ヶ原の戦い","q":"徳川家康が石田三成らの西軍に勝利した戦い","e":"江戸幕府成立への足がかりとなった。"},{"id":191,"u":8,"y":"1603年","c":"o","t":"徳川家康","q":"江戸幕府の初代将軍","e":"征夷大将軍に任命され、幕府を開いた。"},{"id":192,"u":8,"y":"1603年","c":"g","t":"江戸幕府の成立","q":"徳川家康が将軍となり江戸に幕府を開いた出来事","e":"以後約260年にわたる江戸時代の始まり。"},{"id":193,"u":8,"y":"江戸時代","c":"p","t":"幕藩体制","q":"幕府と諸藩が全国を支配したしくみ","e":"将軍が大名を統制し、大名は領地の藩を治めた。"},{"id":194,"u":8,"y":"1615年","c":"p","t":"武家諸法度","q":"幕府が大名を統制するために定めた法令","e":"城の修理や婚姻などを規制し、後に参勤交代も制度化。"},{"id":195,"u":8,"y":"1635年","c":"p","t":"参勤交代","q":"大名が領国と江戸を定期的に往復する制度","e":"大名の妻子を江戸に住まわせ、往復や江戸での生活が大きな負担となった。"},{"id":196,"u":8,"y":"17世紀","c":"p","t":"朱印船貿易","q":"幕府の許可証を持つ船による海外貿易","e":"東南アジアに日本町ができるなど交流が進んだ。"},{"id":197,"u":8,"y":"1637〜1638年","c":"g","t":"島原・天草一揆","q":"重い年貢やキリスト教弾圧などに反発した一揆","e":"幕府は一揆を鎮圧し、キリスト教禁止と海外交流の統制を強めた。"},{"id":198,"u":8,"y":"17世紀","c":"p","t":"鎖国","q":"幕府が海外との往来と貿易を厳しく管理した体制","e":"全面的な断絶ではなく、長崎・対馬・琉球・松前などを通じた交流が続いた。"},{"id":199,"u":8,"y":"1641年","c":"p","t":"出島","q":"長崎に設けられオランダ商館が置かれた人工島","e":"幕府の管理のもとでオランダとの貿易が行われた。"},{"id":200,"u":8,"y":"江戸時代","c":"p","t":"長崎","q":"中国・オランダとの貿易が行われた港","e":"海外の情報や品物が入る重要な窓口だった。"},{"id":201,"u":8,"y":"江戸時代","c":"p","t":"対馬藩","q":"朝鮮との外交・貿易を担った藩","e":"朝鮮通信使の来日にも関わった。"},{"id":202,"u":8,"y":"江戸時代","c":"p","t":"朝鮮通信使","q":"朝鮮から日本の将軍のもとへ派遣された使節","e":"朝鮮と日本の外交関係を示す交流。"},{"id":203,"u":8,"y":"1609年〜","c":"p","t":"琉球王国","q":"薩摩藩の支配を受けながら中国との関係を保った王国","e":"琉球を通じた交易と交流が続いた。"},{"id":204,"u":8,"y":"江戸時代","c":"p","t":"松前藩","q":"蝦夷地でアイヌとの交易を独占した藩","e":"アイヌの人々との関係を通して北方の交流を担った。"},{"id":205,"u":8,"y":"1669年","c":"g","t":"シャクシャインの戦い","q":"アイヌの人々が松前藩の支配や不平等な交易に抵抗した戦い","e":"アイヌの首長シャクシャインが人々を率いた。"},{"id":206,"u":8,"y":"江戸時代","c":"p","t":"新田開発","q":"耕作地を増やすため沼地などを開墾したこと","e":"幕府や藩は年貢の増収を、農民は生活の向上を目指した。過度な開発は洪水なども招いた。"},{"id":207,"u":8,"y":"江戸時代","c":"p","t":"備中ぐわ","q":"土を深く耕せる鉄製のくわ","e":"農作業の効率を上げた。"},{"id":208,"u":8,"y":"江戸時代","c":"p","t":"千歯こき","q":"稲穂からもみを取り外す農具","e":"たくさんの稲を効率よく脱穀できる。"},{"id":209,"u":8,"y":"江戸時代","c":"p","t":"唐箕","q":"風を利用して穀物とごみなどをより分ける農具","e":"脱穀後の選別を効率化した。"},{"id":210,"u":8,"y":"江戸時代","c":"p","t":"干鰯","q":"いわしを乾燥させた肥料","e":"購入して使う肥料の一つ。農業の生産力を高めた。"},{"id":211,"u":8,"y":"江戸時代","c":"p","t":"油かす","q":"菜種などから油をしぼった後の肥料","e":"干鰯とともに購入肥料として利用された。"},{"id":212,"u":8,"y":"江戸時代","c":"p","t":"塩田","q":"海水を使って塩をつくる場所","e":"製塩業が発達して各地の生活や産業を支えた。"},{"id":213,"u":8,"y":"江戸時代","c":"p","t":"商品作物","q":"販売するために栽培される作物","e":"綿・菜種・藍などが各地に広がり、加工業と流通を支えた。"},{"id":214,"u":8,"y":"江戸時代","c":"p","t":"東廻り航路・西廻り航路","q":"日本海側などから江戸・大坂へ物資を運ぶ海上交通路","e":"年貢米や各地の特産物の流通を促した。"},{"id":215,"u":8,"y":"江戸時代","c":"p","t":"五街道","q":"江戸を起点とした主要な陸上交通路","e":"人や物資の往来が活発になり、宿場町が栄えた。"},{"id":216,"u":8,"y":"江戸時代","c":"p","t":"宿場町","q":"街道沿いで旅人を泊めたり荷物を運んだりする町","e":"交通と物流の発達によって栄えた。"},{"id":217,"u":8,"y":"江戸時代","c":"p","t":"三都","q":"江戸・大坂・京都の大きな三つの都市","e":"江戸は政治、大坂は商業、京都は伝統文化と手工業の中心。"},{"id":218,"u":8,"y":"18世紀初め","c":"p","t":"将軍のおひざもと","q":"政治の中心だった江戸の呼び名","e":"18世紀初めには人口が100万人を超えたとされる。"},{"id":219,"u":8,"y":"江戸時代","c":"p","t":"天下の台所","q":"年貢米や特産物の取引で発展した大坂の呼び名","e":"各藩の蔵屋敷が置かれ、全国の商業の中心となった。"},{"id":220,"u":8,"y":"江戸時代","c":"p","t":"蔵屋敷","q":"藩が年貢米や特産物を保管・販売する施設","e":"大坂などで藩の財政を支えた。"},{"id":221,"u":8,"y":"江戸時代","c":"p","t":"西陣織","q":"京都の西陣で発展した高級な織物","e":"京都の高度な伝統手工業を代表する。"},{"id":222,"u":8,"y":"江戸時代","c":"p","t":"問屋・仲買","q":"品物を集めて取引・卸売りを行う商人","e":"各地の物資を都市へ流通させた。"},{"id":223,"u":8,"y":"江戸時代","c":"p","t":"株仲間","q":"同業者がつくった商業組合","e":"幕府に営業税を納める代わりに営業上の独占や特権を認められた。"},{"id":224,"u":8,"y":"江戸時代","c":"p","t":"両替商","q":"金・銀・銭の交換などを行った商人","e":"大商人は藩への貸し付けも行った。"},{"id":225,"u":8,"y":"江戸時代","c":"p","t":"三井家・鴻池家","q":"江戸・大坂を代表する有力商人の家","e":"金融や商業で力を持ち、藩にも資金を貸した。"},{"id":226,"u":8,"y":"江戸時代","c":"p","t":"金座・銀座","q":"幕府が金貨・銀貨を鋳造させた組織","e":"金貨・銀貨・銭貨が全国に流通した。"},{"id":227,"u":8,"y":"1680〜1709年","c":"o","t":"徳川綱吉","q":"学問や礼儀を重視した第5代将軍","e":"朱子学を重んじ、生類憐れみの令を出した。財政難も深まった。"},{"id":228,"u":8,"y":"17世紀末","c":"p","t":"生類憐れみの令","q":"生き物を保護するよう命じた法令","e":"厳しい処罰への反発も招いた。"},{"id":229,"u":8,"y":"18世紀初め","c":"o","t":"新井白石","q":"6代・7代将軍に重用された儒学者","e":"貨幣の質を戻し、長崎貿易を制限して金銀の流出を抑えた。"},{"id":230,"u":8,"y":"1709〜1716年","c":"p","t":"正徳の治","q":"新井白石が主導した政治","e":"貨幣の改鋳や貿易制限で財政・経済の立て直しを図った。"},{"id":231,"u":8,"y":"17〜18世紀","c":"p","t":"朱子学","q":"身分の上下関係や儒教の礼儀を重んじる学問","e":"江戸幕府の政治や身分秩序を支える学問として重視された。"},{"id":232,"u":8,"y":"17世紀","c":"o","t":"中江藤樹","q":"陽明学を学んだ江戸時代の儒学者","e":"実践を重視する儒学に取り組んだ。"},{"id":233,"u":8,"y":"17〜18世紀","c":"o","t":"徳川光圀","q":"水戸藩主として歴史書の編さんを始めた人物","e":"学者を集め『大日本史』の編さんに着手した。"},{"id":234,"u":8,"y":"江戸時代","c":"p","t":"大日本史","q":"徳川光圀が編さんを始めさせた歴史書","e":"水戸藩の歴史研究を代表する。"},{"id":235,"u":8,"y":"17世紀末〜18世紀初め","c":"p","t":"元禄文化","q":"上方の大坂・京都を中心に町人が担った文化","e":"政治の安定と商業の発達を背景に文学・芸能・美術が発展した。"},{"id":236,"u":8,"y":"江戸時代","c":"p","t":"上方","q":"大坂・京都を含む地域の呼び名","e":"元禄文化の中心地だった。"},{"id":237,"u":8,"y":"17世紀","c":"o","t":"井原西鶴","q":"浮世草子で町人の暮らしを描いた作家","e":"商人の生活や人間の欲望などを題材にした。"},{"id":238,"u":8,"y":"17世紀","c":"p","t":"浮世草子","q":"町人などの現実の暮らしを描いた小説","e":"井原西鶴が代表的な作者。"},{"id":239,"u":8,"y":"17〜18世紀","c":"o","t":"近松門左衛門","q":"人形浄瑠璃の脚本などを書いた作家","e":"義理と人情の間に悩む人物を描いた。"},{"id":240,"u":8,"y":"江戸時代","c":"p","t":"人形浄瑠璃","q":"人形の動き・語り・三味線を組み合わせた芸能","e":"近松門左衛門の脚本などで発展した。"},{"id":241,"u":8,"y":"江戸時代","c":"p","t":"歌舞伎","q":"踊りから発展した演劇","e":"上方の坂田藤十郎や江戸の市川團十郎などが人気を集めた。"},{"id":242,"u":8,"y":"17世紀","c":"o","t":"坂田藤十郎","q":"上方で人気を集めた歌舞伎役者","e":"和事を代表する役者として知られる。"},{"id":243,"u":8,"y":"17世紀","c":"o","t":"市川團十郎","q":"江戸で人気を集めた歌舞伎役者","e":"初代は荒事を代表する役者として知られる。"},{"id":244,"u":8,"y":"17世紀","c":"o","t":"松尾芭蕉","q":"俳諧を芸術として高めた俳人","e":"各地を旅し、紀行文『おくのほそ道』を書いた。"},{"id":245,"u":8,"y":"17世紀末","c":"p","t":"おくのほそ道","q":"松尾芭蕉が旅を題材に著した紀行文","e":"江戸から東北・北陸などを巡った経験が描かれる。"},{"id":246,"u":8,"y":"17世紀","c":"o","t":"俵屋宗達","q":"風神雷神図屏風などを描いた画家","e":"装飾的な絵画を発展させた。"},{"id":247,"u":8,"y":"17〜18世紀","c":"o","t":"尾形光琳","q":"燕子花図屏風などで知られる画家","e":"屏風や工芸に装飾性豊かな表現を用いた。"},{"id":248,"u":8,"y":"17世紀","c":"o","t":"菱川師宣","q":"町人の風俗を描いて浮世絵を発展させた絵師","e":"『見返り美人図』で知られる。"},{"id":249,"u":8,"y":"江戸時代","c":"p","t":"浮世絵","q":"町人の暮らしや役者・風景などを描いた絵","e":"木版による大量生産で広まり、庶民に親しまれた。"},{"id":250,"u":8,"y":"江戸時代","c":"p","t":"友禅染","q":"美しい模様を布に染める技法","e":"華やかな小袖などの衣服に用いられた。"},{"id":251,"u":8,"y":"1716〜1745年","c":"o","t":"徳川吉宗","q":"享保の改革を行った第8代将軍","e":"新田開発や目安箱、公事方御定書などを通して政治を立て直そうとした。"},{"id":252,"u":8,"y":"1716年〜","c":"g","t":"享保の改革","q":"徳川吉宗による幕政改革","e":"財政難の改善と幕府政治の立て直しを図った。"},{"id":253,"u":8,"y":"1721年","c":"p","t":"目安箱","q":"庶民の意見を幕府に届けるための箱","e":"徳川吉宗が設けた。"},{"id":254,"u":8,"y":"1742年","c":"p","t":"公事方御定書","q":"幕府の裁判の基準となる法令集","e":"吉宗の改革で整えられた。"},{"id":255,"u":8,"y":"18世紀後半","c":"o","t":"田沼意次","q":"商業を重視した政治を行った老中","e":"株仲間を奨励し運上・冥加などを財源とした。"},{"id":256,"u":8,"y":"18世紀後半","c":"p","t":"運上・冥加","q":"商工業者などから徴収した営業に関わる税","e":"田沼意次らが幕府財政の収入を確保しようとした。"},{"id":257,"u":8,"y":"1787〜1793年","c":"g","t":"寛政の改革","q":"松平定信が行った幕政改革","e":"倹約、農村の立て直し、朱子学の重視などを進めた。"},{"id":258,"u":8,"y":"18世紀後半","c":"o","t":"松平定信","q":"寛政の改革を進めた老中","e":"田沼政治の後、財政と社会の立て直しを図った。"},{"id":259,"u":8,"y":"1837年","c":"g","t":"大塩平八郎の乱","q":"飢饉で困窮した人々を救おうと大坂で起こった反乱","e":"元大坂町奉行所の役人が幕府の対応を批判して挙兵した。"},{"id":260,"u":8,"y":"1841〜1843年","c":"g","t":"天保の改革","q":"水野忠邦が行った幕政改革","e":"倹約令や株仲間の解散などを実施したが、反発を受けた。"},{"id":261,"u":8,"y":"19世紀","c":"o","t":"水野忠邦","q":"天保の改革を進めた老中","e":"幕府財政や社会の立て直しを試みた。"},{"id":262,"u":8,"y":"江戸時代","c":"p","t":"百姓一揆","q":"農民が年貢の軽減や救済などを求めて集団で行動すること","e":"飢饉や重い負担などを背景に増加した。"},{"id":263,"u":8,"y":"江戸時代","c":"p","t":"打ちこわし","q":"米価高騰などで困窮した都市の人々が商家などを襲うこと","e":"政治・経済への不満のあらわれ。"},{"id":264,"u":8,"y":"江戸時代後期","c":"p","t":"問屋制家内工業","q":"商人が原料や道具を渡し農家などに自宅で製品を作らせるしくみ","e":"生産と流通を商人が結び付けた。"},{"id":265,"u":8,"y":"江戸時代後期","c":"p","t":"工場制手工業","q":"人々を作業場に集め分業して手作業で生産するしくみ","e":"機械を主に使う工場制機械工業とは異なる。"},{"id":266,"u":8,"y":"19世紀初め","c":"p","t":"化政文化","q":"江戸を中心に町人の幅広い層に広がった文化","e":"俳諧・川柳・浮世絵・読み物などが発展した。"},{"id":267,"u":8,"y":"江戸時代","c":"p","t":"国学","q":"古典から日本古来の考え方や精神を探究する学問","e":"本居宣長が『古事記伝』を著した。後の尊王論にも影響した。"},{"id":268,"u":8,"y":"18世紀","c":"o","t":"本居宣長","q":"国学を大成させた学者","e":"『古事記』を研究して『古事記伝』を著した。"},{"id":269,"u":8,"y":"18世紀","c":"p","t":"古事記伝","q":"本居宣長による『古事記』の研究書","e":"国学の発展を示す。"},{"id":270,"u":8,"y":"江戸時代","c":"p","t":"蘭学","q":"オランダ語の書物を通して西洋の学問を学ぶこと","e":"医学・天文学などが研究された。"},{"id":271,"u":8,"y":"1774年","c":"p","t":"解体新書","q":"杉田玄白らによる西洋医学書の翻訳書","e":"蘭学発展の重要なきっかけとなった。"},{"id":272,"u":8,"y":"江戸時代","c":"p","t":"寺子屋","q":"庶民の子どもが読み書きやそろばんを学んだ場","e":"庶民への教育の普及を支えた。"},{"id":273,"u":8,"y":"江戸時代","c":"p","t":"藩校","q":"藩が主に武士の子弟の教育のために設けた学校","e":"学問や武芸を学んだ。"},{"id":274,"u":7,"y":"19世紀","c":"p","t":"咸臨丸","q":"日本の幕府の軍艦で1860年に太平洋横断を行った船","e":"外国船と区別するための日章旗を背景に、日本の国民意識を考える資料。"},{"id":275,"u":8,"y":"1722年","c":"p","t":"上げ米の制","q":"大名に米を納めさせる代わり参勤交代の江戸在府期間を短くした制度","e":"徳川吉宗が幕府財政の立て直しのため実施した。"},{"id":276,"u":8,"y":"江戸時代","c":"p","t":"定免法","q":"豊作・不作にかかわらず一定率の年貢を徴収する方法","e":"吉宗の改革で安定した年貢収入を目指した。"},{"id":277,"u":8,"y":"18世紀","c":"o","t":"大岡忠相","q":"徳川吉宗が町奉行に登用した人物","e":"有能な人材の登用の例として覚える。"},{"id":278,"u":8,"y":"江戸時代","c":"p","t":"実学","q":"生活や産業などの役に立つ学問","e":"吉宗が奨励し、中国語に翻訳された西洋書の輸入制限を緩めた。"},{"id":279,"u":8,"y":"1732年","c":"g","t":"享保の飢饉","q":"18世紀前半に虫害などで深刻な不作が起きた飢饉","e":"米価高騰などを招き、都市で打ちこわしが起きた。"},{"id":280,"u":8,"y":"江戸時代","c":"p","t":"貨幣経済","q":"貨幣を使った売買や取引を中心とする経済","e":"農村にも広がり現金収入が重要になったが、農民の貧富の差も拡大した。"},{"id":281,"u":8,"y":"江戸時代","c":"p","t":"地主・小作人","q":"土地を所有する者と土地を借りて耕す者","e":"借金を返せない農民が土地を失うなど、農村の貧富の差が拡大した。"},{"id":282,"u":8,"y":"江戸時代","c":"p","t":"連判状","q":"一揆などの参加者が共同の意思を示すために署名した文書","e":"円形に名前を書く例では指導者を特定されにくくする意味もあった。"},{"id":283,"u":8,"y":"19世紀","c":"o","t":"二宮尊徳","q":"農村の復興や財政再建を指導した人物","e":"勤労・倹約などを重視した。"},{"id":284,"u":8,"y":"17世紀初め","c":"o","t":"野國總管","q":"中国から琉球に甘藷を伝えた人物","e":"さつまいも栽培が広がるきっかけの一つ。"},{"id":285,"u":8,"y":"18世紀","c":"o","t":"青木昆陽","q":"さつまいもの栽培・普及に努めた学者","e":"享保の飢饉などを受けて幕府の命で栽培を試みた。"},{"id":286,"u":8,"y":"江戸時代","c":"p","t":"甘藷（さつまいも）","q":"飢饉への備えとして普及した作物","e":"やせた土地でも育ちやすく、食料不足の対策となった。"},{"id":287,"u":8,"y":"18世紀","c":"p","t":"俵物","q":"干しあわび・ふかひれ・いりこなどの海産物","e":"長崎から中国などに輸出し、貿易や財政収入を支えた。"},{"id":288,"u":8,"y":"18世紀後半","c":"g","t":"印旛沼の干拓","q":"田沼意次の時代に進めた千葉県の開発計画","e":"新田開発と経済の活性化を図った。"},{"id":289,"u":8,"y":"1783年","c":"g","t":"浅間山の噴火","q":"天明年間に大きな被害をもたらした火山の噴火","e":"農作物への被害などが飢饉の深刻化に重なった。"},{"id":290,"u":8,"y":"1782〜1787年","c":"g","t":"天明の飢饉","q":"18世紀後半の大規模な飢饉","e":"百姓一揆や打ちこわしが急増し、政治不安が強まった。"},{"id":291,"u":8,"y":"1790年","c":"p","t":"寛政異学の禁","q":"幕府の学問所で朱子学以外を正学として講じることを禁じた政策","e":"松平定信が朱子学を重視した改革の一環。"},{"id":292,"u":8,"y":"1790年","c":"p","t":"囲米","q":"飢饉などに備え、米を貯蔵しておく対策","e":"寛政の改革で各地の備蓄を進めた。"},{"id":293,"u":8,"y":"1789年","c":"p","t":"棄捐令","q":"旗本・御家人の借金を整理した法令","e":"松平定信が武士の生活難を救おうとした。"},{"id":294,"u":8,"y":"江戸時代","c":"p","t":"札差","q":"武士の俸禄米を受け取り売却するなどした商人","e":"武士への貸付も行い、江戸の金融に関わった。"},{"id":295,"u":8,"y":"1789年","c":"g","t":"クナシリ・メナシの戦い","q":"国後地方などのアイヌの人々が和人商人の扱いに抵抗した出来事","e":"ロシア進出も警戒した幕府は北方への関心を強めた。"},{"id":296,"u":8,"y":"18〜19世紀","c":"o","t":"上杉鷹山","q":"米沢藩の藩政改革を進めた藩主","e":"倹約・産業奨励などで財政再建を図った。"},{"id":297,"u":8,"y":"18世紀","c":"o","t":"細川重賢","q":"熊本藩の藩政改革を進めた藩主","e":"倹約、産業振興や人材育成を進めた。"},{"id":298,"u":8,"y":"江戸時代後期","c":"p","t":"藩政改革","q":"財政難を立て直すため諸藩が実施した改革","e":"倹約・新田開発・特産物の専売や藩校などを進めた。"},{"id":299,"u":8,"y":"1792年","c":"o","t":"ラクスマン","q":"根室に来航し通商を求めたロシアの使節","e":"老中松平定信は通商を断り、北方や江戸湾の警備を強めた。"},{"id":300,"u":8,"y":"18世紀","c":"o","t":"大黒屋光太夫","q":"ロシアへ漂流し後に帰国した日本人","e":"ラクスマンの来航時に帰国した。"},{"id":301,"u":8,"y":"1804年","c":"o","t":"レザノフ","q":"長崎に来航したロシアの使節","e":"通商を求めたが幕府は拒否した。"},{"id":302,"u":8,"y":"1808年","c":"g","t":"フェートン号事件","q":"イギリス船が長崎港に侵入した事件","e":"外国船への警戒が強まった。"},{"id":303,"u":8,"y":"1825年","c":"p","t":"異国船打払令","q":"外国船を砲撃して追い払う方針を示した法令","e":"欧米船の接近に対して幕府が警戒を強めた。"},{"id":304,"u":8,"y":"1837年","c":"g","t":"モリソン号事件","q":"幕府が日本人漂流民を送り届けようとしたアメリカ船を砲撃した事件","e":"対外政策を批判する蘭学者が現れた。"},{"id":305,"u":8,"y":"1839年","c":"g","t":"蛮社の獄","q":"異国船打払令などを批判した蘭学者が処罰された事件","e":"渡辺崋山・高野長英らが処罰された。"},{"id":306,"u":8,"y":"19世紀","c":"o","t":"渡辺崋山","q":"外国船への砲撃方針を批判した蘭学者","e":"蛮社の獄で処罰された。"},{"id":307,"u":8,"y":"19世紀","c":"o","t":"高野長英","q":"幕府の対外政策を批判した蘭学者","e":"蛮社の獄で処罰された。"},{"id":308,"u":8,"y":"19世紀","c":"o","t":"徳川斉昭","q":"内外の危機を指摘して海防を強化するよう求めた水戸藩主","e":"幕府に意見書を出した。"},{"id":309,"u":8,"y":"19世紀初め","c":"o","t":"間宮林蔵","q":"幕府の命で樺太方面などを探検した人物","e":"樺太が島であることを確かめる調査に関わった。"},{"id":310,"u":8,"y":"1833〜1839年","c":"g","t":"天保の飢饉","q":"19世紀前半に大規模な不作で人々が苦しんだ飢饉","e":"米価上昇により百姓一揆や打ちこわしが激化した。"},{"id":311,"u":8,"y":"1856年","c":"g","t":"渋染一揆","q":"岡山藩で身分差別を強める法令に反対した人々の運動","e":"被差別の人々が服装規制などの撤回を求め、法令を撤回させた。"},{"id":312,"u":8,"y":"1843年","c":"p","t":"上知令","q":"江戸・大坂周辺などを幕府の直轄地にしようとした命令","e":"大名・旗本の反発で実現せず水野忠邦の改革が行き詰まった。"},{"id":313,"u":8,"y":"江戸時代後期","c":"p","t":"人返しの法","q":"江戸に流入した農民などを農村へ戻そうとする政策","e":"水野忠邦の天保の改革で進められた。"},{"id":314,"u":8,"y":"江戸時代","c":"p","t":"心学","q":"民衆に職業への誇りや生活道徳を説いた学問","e":"商業の発展とともに生活に役立つ道徳が広がった。"},{"id":315,"u":8,"y":"18世紀","c":"o","t":"賀茂真淵","q":"万葉集など日本の古典を研究した国学者","e":"本居宣長の師となった。"},{"id":316,"u":8,"y":"18〜19世紀","c":"o","t":"塙保己一","q":"古い書物を集め群書類従を編集した学者","e":"古典研究に貢献した。"},{"id":317,"u":8,"y":"江戸時代","c":"p","t":"群書類従","q":"塙保己一が古書を集めて編さんした書物","e":"多くの古典を後世に伝えた。"},{"id":318,"u":8,"y":"18世紀","c":"o","t":"杉田玄白","q":"解体新書の翻訳に関わった蘭学者","e":"人体の解剖見学をきっかけに前野良沢らと医学書を翻訳した。"},{"id":319,"u":8,"y":"18世紀","c":"o","t":"前野良沢","q":"杉田玄白らと解体新書の翻訳を進めた蘭学者","e":"オランダ語の書物を訳した。"},{"id":320,"u":8,"y":"18世紀","c":"o","t":"平賀源内","q":"発電機の修復や寒暖計の製作などで知られる人物","e":"西洋の学問や技術を取り入れた。"},{"id":321,"u":8,"y":"19世紀初め","c":"o","t":"伊能忠敬","q":"全国を実測して正確な日本地図を作る事業を進めた人物","e":"天文学や測量を学び、50歳を過ぎてから全国の海岸などを歩いて測った。"},{"id":322,"u":8,"y":"18世紀","c":"o","t":"安藤昌益","q":"人々が平等に農耕を営む社会を理想とした思想家","e":"身分制を批判した。"},{"id":323,"u":8,"y":"19世紀","c":"p","t":"適塾","q":"大坂で緒方洪庵が開いた蘭学塾","e":"西洋医学などを学ぶ人材を育てた。"},{"id":324,"u":8,"y":"19世紀","c":"p","t":"鳴滝塾","q":"長崎でシーボルトが開いた医学・蘭学の塾","e":"西洋医学を日本の人々に教えた。"},{"id":325,"u":8,"y":"19世紀初め","c":"o","t":"十返舎一九","q":"東海道中膝栗毛の作者","e":"弥次さん・喜多さんの旅をこっけいに描いた。"},{"id":326,"u":8,"y":"19世紀初め","c":"p","t":"東海道中膝栗毛","q":"十返舎一九が旅の道中をこっけいに描いた読み物","e":"庶民の旅や楽しみを題材にした化政文化の作品。"},{"id":327,"u":8,"y":"19世紀","c":"o","t":"曲亭馬琴（滝沢馬琴）","q":"南総里見八犬伝の作者","e":"冒険と空想に満ちた長編小説を書いた。"},{"id":328,"u":8,"y":"19世紀","c":"p","t":"南総里見八犬伝","q":"曲亭馬琴による長編の読み物","e":"化政文化期に人気を集めた。"},{"id":329,"u":8,"y":"18世紀","c":"o","t":"与謝蕪村","q":"風景を絵画のように表現した俳人・画家","e":"俳諧と絵画で活躍した。"},{"id":330,"u":8,"y":"18〜19世紀","c":"o","t":"小林一茶","q":"農民の感情や身近な生活をよんだ俳人","e":"庶民的で親しみやすい句で知られる。"},{"id":331,"u":8,"y":"江戸時代後期","c":"p","t":"川柳・狂歌","q":"世の中や幕府政治を風刺する短い詩歌","e":"町人文化の中で流行した。"},{"id":332,"u":8,"y":"江戸時代後期","c":"p","t":"錦絵","q":"多色刷りの浮世絵版画","e":"美人画、役者絵、風景画が人気を集めた。"},{"id":333,"u":8,"y":"18〜19世紀","c":"o","t":"喜多川歌麿","q":"美人画に優れた浮世絵師","e":"錦絵の代表的な絵師。"},{"id":334,"u":8,"y":"18世紀末","c":"o","t":"東洲斎写楽","q":"歌舞伎役者を描いた役者絵で知られる浮世絵師","e":"役者の特徴を大胆に表現した。"},{"id":335,"u":8,"y":"19世紀","c":"o","t":"葛飾北斎","q":"富嶽三十六景などの風景画で知られる浮世絵師","e":"浮世絵が西洋美術にも影響した。"},{"id":336,"u":8,"y":"19世紀","c":"o","t":"歌川広重","q":"東海道五十三次などの風景画で知られる浮世絵師","e":"名所江戸百景の雨の橋の絵などがゴッホにも影響した。"},{"id":337,"u":8,"y":"19世紀","c":"p","t":"ジャポニスム","q":"日本の美術がヨーロッパの美術家などに影響を与えた現象","e":"ゴッホらが浮世絵の構図や色彩に影響を受けた。"},{"id":338,"u":8,"y":"江戸時代","c":"p","t":"伊勢参り","q":"伊勢神宮を参詣する旅","e":"庶民の旅の普及と名所案内、地方文化の発展につながった。"}];
+const advancedBank=[{"id":0,"unit":0,"question":"権利の章典が制定された直接の背景として最も適切なものは？","answers":["名誉革命で議会が新国王を迎えた","ピューリタン革命で国王が処刑された","王政復古でチャールズ2世が即位した","北米植民地が独立宣言を発表した"],"explanation":"1688年の名誉革命の翌年、議会は新国王に王権の制限を認めさせた。"},{"id":1,"unit":0,"question":"「政府が人民の権利を侵害するなら抵抗できる」と説いた思想家と著作の組み合わせは？","answers":["ロック―統治二論","モンテスキュー―法の精神","ルソー―社会契約論","ロック―社会契約論"],"explanation":"ロックは自然権を守らない政府に抵抗する権利を説いた。"},{"id":2,"unit":0,"question":"出来事を古い順に並べたものは？","answers":["国王処刑→王政復古→名誉革命→権利の章典","王政復古→国王処刑→名誉革命→権利の章典","国王処刑→名誉革命→王政復古→権利の章典","国王処刑→王政復古→権利の章典→名誉革命"],"explanation":"1649年、1660年、1688年、1689年の順。"},{"id":3,"unit":0,"question":"ボストン茶会事件とアメリカ独立宣言の関係について正しいものは？","answers":["植民地の課税への抗議が独立運動を強め、1776年に独立を宣言した","植民地の抗議を受けて本国が茶税を廃止したため、植民地は独立宣言を撤回した","茶会事件を機に本国と植民地が和解し、その後に独立を宣言した","茶会事件を受けた本国の制裁により植民地は本国議会で議席を得た"],"explanation":"茶会事件は1773年、独立戦争は1775年から、独立宣言は1776年。英国の承認は1783年。"},{"id":4,"unit":0,"question":"フランス革命初期の出来事の順序として正しいものは？","answers":["三部会召集→国民議会成立→バスティーユ襲撃→人権宣言","国民議会成立→三部会召集→人権宣言→バスティーユ襲撃","三部会召集→人権宣言→国民議会成立→バスティーユ襲撃","バスティーユ襲撃→三部会召集→国民議会成立→人権宣言"],"explanation":"1789年5月の三部会、6月の国民議会、7月の襲撃、8月の宣言の順。"},{"id":5,"unit":0,"question":"ウィーン会議が開かれた主な目的として最も適切なのは？","answers":["ナポレオン戦争後のヨーロッパの秩序を再編する","革命後のフランス共和政の理念を欧州諸国が共同で実現する","フランス帝国が支配した領土をナポレオンに保障する","ドイツとイタリアをそれぞれ統一した国民国家として成立させる"],"explanation":"1814〜15年に戦後の秩序と勢力均衡を目指した。"},{"id":6,"unit":1,"question":"イギリスで産業革命が進む中、工場制機械工業が広がった結果として最も適切なのは？","answers":["工業都市が発展し賃金労働者の労働問題が生じた","農村の家内制手工業が広がり、大都市に労働者が集中しなくなった","工場での生産が減少し、問屋制家内工業が機械工業に代わって中心となった","工業都市では労働者が工場を所有し、長時間労働はただちに解消した"],"explanation":"工場での大量生産により都市化が進み、長時間労働などが社会問題となった。"},{"id":7,"unit":1,"question":"最も早く起こった出来事は？","answers":["飛び杼の発明","ジェニー紡績機の発明","蒸気機関車の鉄道開通","第1回万国博覧会"],"explanation":"飛び杼1733年、ジェニー紡績機1764年、鉄道1825年、博覧会1851年。"},{"id":8,"unit":1,"question":"人物と19世紀の出来事の組み合わせで正しいものは？","answers":["ビスマルク―プロイセン主導のドイツ統一","リンカン―ロシアの農奴解放令","ナイティンゲール―イタリア王国の成立","スティーブンソン―アメリカ奴隷解放宣言"],"explanation":"ビスマルクはプロイセンの宰相として1871年のドイツ統一を進めた。"},{"id":9,"unit":1,"question":"クリミア戦争後のロシアの変化として最も適切なのは？","answers":["敗戦をきっかけに近代化を進め、農奴解放令を出した","勝利により黒海への進出を実現し、農奴制の解体は見送った","敗戦を契機に南下政策をやめ、農奴制を維持して農業振興を優先した","戦勝を機に黒海沿岸を拡大し、農奴を軍隊に徴集する方針を強化した"],"explanation":"1853〜56年の戦争で敗れ、アレクサンドル2世が1861年に農奴解放令。"},{"id":10,"unit":1,"question":"アメリカ南北戦争について正しい説明は？","answers":["北部と南部が奴隷制などをめぐって対立し、戦争中に奴隷解放宣言が出た","北部は綿花プランテーションを中心に奴隷制維持を主張した","南部の勝利によって奴隷解放宣言が出された","奴隷解放宣言は独立戦争の終結直後に出された"],"explanation":"南部で奴隷制が経済を支え、北部と対立。1863年に奴隷解放宣言が出された。"},{"id":11,"unit":1,"question":"「生産手段を資本家が所有し、賃金労働によって利益を追求する」仕組みに対する批判から広まった思想は？","answers":["社会主義","啓蒙思想","国民主権","自由放任の資本主義"],"explanation":"資本主義が発達すると格差や労働問題が生じ、これを批判する社会主義が広がった。"},{"id":12,"unit":2,"question":"1850年代の日米間の条約のうち、開港に加えて通商・関税などを定めた条約は？","answers":["日米修好通商条約","日米和親条約","下関条約","ポーツマス条約"],"explanation":"1854年の日米和親条約は下田・函館開港など、1858年の修好通商条約は通商の開始を定めた。"},{"id":13,"unit":2,"question":"幕末に開国を巡る対立が激しくなった要因として最も適切なのは？","answers":["条約締結に対して尊王攘夷を唱える勢力が反発した","条約締結によって幕府の権威が高まり朝廷の政治的影響力が低下した","開港後すぐに関税自主権が回復したため諸藩が幕府に反発した","尊王攘夷派が条約の全面履行を要求したが幕府が拒否した"],"explanation":"不平等条約の締結などに対して朝廷を尊び外国勢力を排斥する運動が強まった。"},{"id":14,"unit":2,"question":"出来事を古い順に並べたものは？","answers":["ペリー来航→日米和親条約→日米修好通商条約→薩長同盟","日米和親条約→ペリー来航→薩長同盟→日米修好通商条約","ペリー来航→薩長同盟→日米和親条約→日米修好通商条約","日米修好通商条約→日米和親条約→ペリー来航→薩長同盟"],"explanation":"1853年、1854年、1858年、1866年の順。"},{"id":15,"unit":2,"question":"井伊直弼と徳川慶喜について正しい組み合わせは？","answers":["井伊直弼―日米修好通商条約、徳川慶喜―大政奉還","井伊直弼―大政奉還、徳川慶喜―日米修好通商条約","井伊直弼―薩長同盟、徳川慶喜―日米和親条約","井伊直弼―戊辰戦争、徳川慶喜―ペリー来航"],"explanation":"井伊直弼は大老として1858年に条約締結、慶喜は1867年に政権を朝廷へ返上した。"},{"id":16,"unit":2,"question":"薩長同盟の成立と大政奉還の関係について適切なのは？","answers":["薩摩・長州の協力で討幕の動きが強まり、慶喜は政権を朝廷へ返上した","大政奉還後に幕府を支えるため薩長同盟が結ばれた","薩長同盟成立により尊王攘夷運動は幕府への協力に転じた","薩長同盟は条約改正交渉を行って幕府の関税自主権を回復させた"],"explanation":"薩長同盟1866年、大政奉還1867年。幕末の討幕勢力の動きと幕府政権の終結の流れ。"},{"id":17,"unit":2,"question":"大政奉還の翌年に始まった戦争は？","answers":["戊辰戦争","西南戦争","日清戦争","日露戦争"],"explanation":"戊辰戦争は1868〜69年に新政府軍と旧幕府勢力が戦った内戦。"},{"id":18,"unit":3,"question":"版籍奉還と廃藩置県の違いとして最も適切なのは？","answers":["版籍奉還は土地・人民の返上、廃藩置県は藩を廃止し府県に置き換えた","版籍奉還は藩を廃止し、廃藩置県は藩主に土地を返した","版籍奉還は軍事制度、廃藩置県は租税制度を整備した","版籍奉還は帝国議会設置、廃藩置県は憲法制定を意味した"],"explanation":"1869年に版籍奉還、1871年に廃藩置県。中央集権化が進んだ。"},{"id":19,"unit":3,"question":"地租改正について正しい説明は？","answers":["土地所有者が地価を基準に税を現金で納める制度とした","農民全員に収穫量の半分を米で納めさせる制度とした","徴兵の代わりに土地を国に返す制度とした","株仲間に課税して藩の財政を立て直す制度とした"],"explanation":"地租改正では地価を基準に、土地所有者が現金で税を納めた。"},{"id":20,"unit":3,"question":"次のうち、明治初期の教育・軍事・租税制度の導入順として正しいのは？","answers":["学制→徴兵令・地租改正","徴兵令→学制→地租改正","地租改正→学制→徴兵令","学制→地租改正→岩倉使節団派遣"],"explanation":"学制1872年、徴兵令と地租改正1873年。岩倉使節団は1871年出発。"},{"id":21,"unit":3,"question":"明治初期の政策の目的と手段の組み合わせとして正しいものは？","answers":["殖産興業―官営工場などを通じて近代産業を育成する","富国強兵―各藩の兵役制度を維持したまま中央政府の軍事費だけを削減する","学制―各藩の藩校を全国一律に武士専用学校へ改組する","徴兵令―士族を中心に各府県が独立した軍隊を運営できるようにする"],"explanation":"殖産興業は近代産業育成、富国強兵は経済力と軍事力を強化する政策。"},{"id":22,"unit":3,"question":"板垣退助の活動が発展するきっかけとなったものは？","answers":["民撰議院設立建白書","五箇条の御誓文","大日本帝国憲法発布","地租改正条例"],"explanation":"1874年の民撰議院設立建白書提出が自由民権運動のきっかけとなった。"},{"id":23,"unit":3,"question":"近代日本の立憲政治の成立の流れとして正しいのは？","answers":["大日本帝国憲法発布→帝国議会開設","帝国議会開設→大日本帝国憲法発布","版籍奉還→帝国議会開設→廃藩置県","岩倉使節団派遣→帝国議会開設→地租改正"],"explanation":"1889年に憲法を発布し、1890年に第1回帝国議会が開かれた。"},{"id":24,"unit":4,"question":"下関条約とポーツマス条約の違いについて正しいものは？","answers":["下関条約は日清戦争、ポーツマス条約は日露戦争を終わらせた","下関条約は日露戦争、ポーツマス条約は日清戦争を終わらせた","両条約はともに日清戦争の講和条約である","両条約はともに日英同盟の締結を定めた"],"explanation":"下関条約1895年、ポーツマス条約1905年。"},{"id":25,"unit":4,"question":"三国干渉により日本は何を要求されたか？","answers":["下関条約で得た遼東半島を清に返還すること","台湾をイギリスへ譲り渡すこと","日英同盟を破棄しロシアと同盟すること","南樺太をロシアに返還すること"],"explanation":"ロシア・フランス・ドイツが遼東半島返還を要求した。"},{"id":26,"unit":4,"question":"日英同盟が結ばれた背景として最も適切なのは？","answers":["日本とイギリスが東アジアでロシアの勢力拡大を警戒した","日本とイギリスが清を支援して下関条約を破棄した","日露戦争後、日本がロシアとの同盟を強めるためだった","第一次世界大戦が終結し国際連盟を設立するためだった"],"explanation":"日英同盟は1902年。ロシアの東アジア進出を両国が警戒していた。"},{"id":27,"unit":4,"question":"次の出来事を古い順に並べたものは？","answers":["三国干渉→日英同盟→日露戦争→韓国併合","日英同盟→三国干渉→日露戦争→韓国併合","三国干渉→日露戦争→日英同盟→韓国併合","日露戦争→三国干渉→韓国併合→日英同盟"],"explanation":"1895年、1902年、1904年、1910年の順。"},{"id":28,"unit":4,"question":"ポーツマス条約による日本の獲得内容として適切なのは？","answers":["南樺太と南満州の鉄道などの権益","台湾と澎湖諸島","遼東半島の領有権と清からの賠償金","香港と九龍半島"],"explanation":"日露戦争の講和で南樺太と南満州の権益などを獲得した。"},{"id":29,"unit":4,"question":"日米修好通商条約の不平等な内容の一つが1911年に改正された。それは何か？","answers":["関税自主権が回復した","領事裁判権が初めて認められた","清から遼東半島を譲り受けた","欧米諸国との通商が停止された"],"explanation":"関税自主権は1911年に回復。領事裁判権の撤廃はそれ以前。"},{"id":30,"unit":5,"question":"第一次世界大戦後の国際秩序について正しいものは？","answers":["ヴェルサイユ条約が結ばれ、翌年国際連盟が発足した","ヴェルサイユ条約と同時に国際連盟が正式発足した","国際連盟が発足してからヴェルサイユ条約が締結された","ヴェルサイユ条約により国際連合が発足した"],"explanation":"ヴェルサイユ条約1919年、国際連盟1920年。"},{"id":31,"unit":5,"question":"第一次世界大戦中に起こった出来事は？","answers":["ロシア革命","世界恐慌","満州事変","治安維持法制定"],"explanation":"ロシア革命は1917年、世界大戦は1914〜18年。"},{"id":32,"unit":5,"question":"1918年の米騒動の背景として適切なのは？","answers":["米価の急騰によって生活が苦しくなったこと","都市の労働者には米価高騰の影響がなかったものの地主の収入が減ったこと","第一次世界大戦後の不況で米価が急落して米作農家の収入が減ったこと","米の輸入が増え国内の米価が暴落し、小作農の負担が増えたこと"],"explanation":"米価高騰への抗議が全国各地に拡大した。"},{"id":33,"unit":5,"question":"1925年の2つの法律の違いとして適切なのは？","answers":["普通選挙法は選挙権を拡大し、治安維持法は特定の思想や運動を取り締まった","普通選挙法は思想を取り締まり、治安維持法は選挙権を拡大した","普通選挙法で女性の選挙権が認められ、治安維持法で政党政治が廃止された","普通選挙法と治安維持法はどちらも国際連盟の規則である"],"explanation":"同年、男性普通選挙の実現と、社会主義運動などへの取り締まり強化が同時に進んだ。"},{"id":34,"unit":5,"question":"出来事を古い順に並べたものは？","answers":["ロシア革命→国際連盟発足→世界恐慌→満州事変","国際連盟発足→ロシア革命→満州事変→世界恐慌","ロシア革命→世界恐慌→国際連盟発足→満州事変","満州事変→世界恐慌→ロシア革命→国際連盟発足"],"explanation":"1917年、1920年、1929年、1931年の順。"},{"id":35,"unit":5,"question":"1929年の世界恐慌の特徴として正しい説明は？","answers":["各国で生産・貿易が落ち込み、失業などが深刻化した","ヨーロッパの戦後復興がただちに完了し雇用が安定した","産業革命の始まりとして各国で機械工業が誕生した","アメリカ合衆国が金本位制を強化し、世界貿易の急拡大が起きた"],"explanation":"アメリカの株価暴落を起点に不況が世界へ広がった。"},{"id":36,"unit":6,"question":"アヘン戦争が起こった背景として最も適切なのは？","answers":["イギリスが対清貿易でアヘンを売り、清が取り締まりを強化した","清がアヘンをイギリスへ輸出して英国内の銀が流出した","イギリスがインド大反乱を鎮圧し清の支配を清に返した","太平天国が香港返還を要求してイギリスと戦った"],"explanation":"林則徐がアヘンを取り締まり、イギリスは軍事行動に出た。"},{"id":37,"unit":6,"question":"南京条約で定められた内容として適切なのは？","answers":["香港島の割譲と広州などの港の開港","北京の開港とインドの直接統治","台湾と澎湖諸島の日本への割譲","朝鮮の独立承認と遼東半島の割譲"],"explanation":"1842年の南京条約で清は香港島を割譲し、5港を開港した。"},{"id":38,"unit":6,"question":"インド大反乱後の支配体制の変化として正しいのは？","answers":["東インド会社の支配が終わり、イギリスの直接統治に移った","ムガル帝国を存続させ、イギリス東インド会社による間接支配を強化した","インド帝国が成立し、イギリス東インド会社に統治権を移した","イギリス政府は東インド会社に全ての軍事・行政権を引き続き委ねた"],"explanation":"1857年の反乱後、1858年にイギリス政府の直接統治へ移った。"},{"id":39,"unit":6,"question":"次の出来事を古い順に並べたものは？","answers":["南京条約→太平天国の乱開始→北京条約→インド帝国成立","太平天国の乱開始→南京条約→インド帝国成立→北京条約","南京条約→北京条約→太平天国の乱開始→インド帝国成立","インド帝国成立→南京条約→太平天国の乱開始→北京条約"],"explanation":"1842年、1851年、1860年、1877年の順。"},{"id":40,"unit":6,"question":"インド・清・イギリスの三角貿易の流れとして適切なのは？","answers":["インド産アヘンを清へ運び、清の茶をイギリスへ運んだ","清産アヘンをインドへ運び、清の茶をイギリスへ輸送した","イギリスの工業製品を清に直接輸出し、清の茶をインドに運んだ","清の茶と絹をインドへ輸出し、その代金としてインドの銀を受け取った"],"explanation":"イギリスはインド産アヘンを清へ売り、茶の輸入で流出する銀を補おうとした。"},{"id":41,"unit":6,"question":"国と東南アジアの植民地支配の組み合わせとして正しいのは？","answers":["オランダ―インドネシア","フランス―フィリピン","スペイン―フランス領インドシナ","イギリス―インドネシア"],"explanation":"インドネシアはオランダ、フィリピンは当時スペイン、インドシナはフランスの支配下にあった。"},{"id":42,"unit":7,"question":"国民国家の形成を進めるために行われたこととして最も適切なのは？","answers":["共通語や国旗・国歌を通して国民としての一体感を育てる","地域ごとの言語を完全に隔離して交流を禁じる","地域の方言や習慣を共通語より優先し、国家の地方分権を強める","多民族帝国のように領域内の民族・文化をそれぞれ独立した制度で管理する"],"explanation":"近代国家では教育、言語、象徴などで国民意識を形成しようとした。"},{"id":43,"unit":7,"question":"フィヒテとグリム兄弟に共通する活動の目的として最も適切なのは？","answers":["ドイツ語や文化を通じてドイツ国民の一体感を高める","統一国家の結成よりもオーストリアを中心とする多民族帝国の維持を優先する","単一の共通言語を持つことより、地方ごとの文化的な分離を強める","プロイセンによる関税の統一を直接進めて軍事同盟を形成する"],"explanation":"フィヒテの演説やグリム兄弟の童話・言語研究は、ドイツ文化と国民意識の形成に関連する。"},{"id":44,"unit":7,"question":"オランプ・ド・グージュが女性宣言を発表した理由として適切なのは？","answers":["革命が掲げた自由・平等が女性の権利保障に十分及ばなかったため","フランスで女性参政権が保障されたのでその廃止を求めたため","ドイツ統一後にフランス語の廃止を求めたため","イギリス議会が名誉革命に反対したため"],"explanation":"1791年の女性宣言は、女性への権利保障を求める主張だった。"},{"id":45,"unit":7,"question":"出来事を古い順に並べたものは？","answers":["女性宣言→国民公会→ドイツ国民に告ぐ→ドイツ連邦成立","国民公会→女性宣言→ドイツ連邦成立→ドイツ国民に告ぐ","女性宣言→ドイツ連邦成立→国民公会→ドイツ国民に告ぐ","ドイツ国民に告ぐ→女性宣言→国民公会→ドイツ連邦成立"],"explanation":"1791年、1792年、1807〜08年、1815年の順。"},{"id":46,"unit":7,"question":"近代日本の共通語形成にかかわった人物は？","answers":["上田万年","フィヒテ","グリム兄弟","オランプ・ド・グージュ"],"explanation":"明治期の国語学者上田万年は、日本の共通語・国語の形成に関わった。"},{"id":47,"unit":7,"question":"フランス革命と国民軍の関係について適切なのは？","answers":["革命を守るため国民の参加を求める軍隊が組織された","国民軍は絶対王政時代に貴族の特権を守るためだけに設立された","国民軍が成立した結果、国民公会は廃止され王政復古した","国民軍は革命前の旧来の身分制を温存したまま、貴族のみを兵士として動員した"],"explanation":"革命期に国民が国家と政治に関わる意識が高まり、国民軍へつながった。"},{"id":48,"unit":8,"question":"豊臣秀吉の太閤検地と刀狩の目的について正しいものは？","answers":["土地・年貢の把握と武器の没収により兵農分離を進めた","土地を幕府から藩に返し武士の徴兵制を確立した","商工業者の営業の自由化と関所撤廃を通じて税収を増やした","参勤交代を制度化して大名を統制した"],"explanation":"太閤検地により土地と耕作者を把握し、刀狩で農民から武器を取り上げた。"},{"id":49,"unit":8,"question":"鎖国下の対外関係の組み合わせとして正しいものは？","answers":["対馬藩―朝鮮、松前藩―アイヌ","対馬藩―オランダ、松前藩―琉球","長崎―朝鮮、薩摩藩―オランダ","松前藩―中国、長崎―アイヌ"],"explanation":"朝鮮との外交・通商は対馬藩、アイヌとの交易は松前藩が担った。"},{"id":50,"unit":8,"question":"江戸時代の改革と政策の組み合わせとして正しいものは？","answers":["享保の改革―目安箱・上げ米の制","寛政の改革―株仲間の積極的な奨励・冥加","天保の改革―公事方御定書・定免法","正徳の治―人返しの法・上知令"],"explanation":"享保の改革は吉宗。寛政は松平定信、天保は水野忠邦が進めた。"},{"id":51,"unit":8,"question":"田沼意次の政治の特徴として最も適切なものは？","answers":["株仲間などを利用して商業に課税し収入増を図った","株仲間を解散して農村復興を目指す天保の改革を行った","寛政異学の禁で朱子学以外の学問を奨励した","目安箱を設けて上げ米の制を導入した"],"explanation":"田沼は商業の発展を活用し、運上・冥加などの収入を重視した。"},{"id":52,"unit":8,"question":"幕府の対外対応を古い順に並べたものは？","answers":["ラクスマン来航→フェートン号事件→異国船打払令→モリソン号事件","フェートン号事件→ラクスマン来航→モリソン号事件→異国船打払令","異国船打払令→ラクスマン来航→フェートン号事件→モリソン号事件","ラクスマン来航→モリソン号事件→異国船打払令→フェートン号事件"],"explanation":"1792年、1808年、1825年、1837年の順。"},{"id":53,"unit":8,"question":"元禄文化と化政文化について正しい組み合わせは？","answers":["元禄文化―近松門左衛門、化政文化―十返舎一九","元禄文化―葛飾北斎、化政文化―松尾芭蕉","元禄文化―曲亭馬琴、化政文化―井原西鶴","元禄文化―歌川広重、化政文化―尾形光琳"],"explanation":"元禄文化は17世紀末〜18世紀初めの上方中心、化政文化は19世紀初めの江戸中心。"}];
+const quizOrdered=[...data];
+// Semantic distractor pools for every basic item. Supplemental choices are never
+// new quiz questions and their stable IDs must not be changed on future edits.
+const quizExtraTerms = {
+  10001:'ジェームズ2世',10002:'チャールズ2世',10003:'ヘンリ8世',10004:'ルイ13世',
+  10005:'トマス・ホッブズ',10006:'ヴォルテール',10007:'アダム・スミス',10008:'ジョン・ケイ',
+  10009:'ハーグリーブズ',10010:'アークライト',10011:'カートライト',10012:'ジェファソン',
+  10013:'ジョン・アダムズ',10014:'フランクリン',10015:'カヴール',10016:'ガリバルディ',
+  10017:'アレクサンドル2世',10018:'ニコライ1世',10019:'ヴィルヘルム1世',10020:'クリミアの看護婦団',
+  10021:'パリ講和会議',10022:'ベルリン会議',10023:'アーヘン会議',10024:'国際連合',
+  10025:'天津条約',10026:'馬関条約',10027:'パリ条約（1856年）',10028:'日清修好条規',
+  10029:'日朝修好条規',10030:'日露和親条約',10031:'日米安全保障条約',10032:'江華島事件',
+  10033:'王政復古の大号令',10034:'安政の大獄',10035:'桜田門外の変',10036:'禁門の変',
+  10037:'薩英戦争',10038:'四国艦隊下関砲撃事件',10039:'台湾出兵',10040:'甲午農民戦争',
+  10041:'米国の独立革命',10042:'ロシアの二月革命',10043:'フランス二月革命',10044:'フランス七月革命',
+  10045:'普仏戦争',10046:'普墺戦争',10047:'イタリア統一戦争',10048:'清仏戦争',
+  10049:'義和団の乱',10050:'義和団事件',10051:'台湾民主国',10052:'朝鮮王朝',
+  10053:'ビルマ',10054:'マレー半島',10055:'タイ',10056:'ベトナム',
+  10057:'香港',10058:'上海',10059:'厦門',10060:'寧波',10061:'天津',10062:'北京',
+  10063:'オスマン帝国',10064:'ロシア帝国',10065:'オーストリア帝国',10066:'ドイツ帝国',
+  10067:'イギリス東インド会社の艦隊',10068:'オランダ東インド会社',10069:'フランス東インド会社',
+  10070:'ポルトガル東インド会社',10071:'マニラ・ガレオン貿易',10072:'朝貢貿易',
+  10073:'茶',10074:'生糸',10075:'香辛料',10076:'アヘン',10077:'金・銀',
+  10078:'輸出市場',10079:'原料輸入国',10080:'中継貿易',10081:'関税自主権',
+  10082:'最恵国待遇',10083:'治外法権',10084:'武力併合',10085:'保護国化',
+  10086:'民族自決',10087:'保護貿易',10088:'自由貿易',10089:'植民地主義',
+  10090:'連邦制',10091:'大統領制',10092:'議院内閣制',10093:'直接民主制',
+  10094:'国民主権',10095:'自由主義',10096:'民族主義',10097:'重商主義',10098:'重農主義',
+  10099:'ルター派',10100:'カルヴァン派',10101:'カトリック教会',10102:'長老派教会',
+  10103:'自由の女神像',10104:'バッキンガム宮殿',10105:'ルーヴル宮殿',10106:'フォンテーヌブロー宮殿',
+  10107:'トゥイルリー宮殿',10108:'東インド会社の商館',10109:'ハーグの平和会議',
+  10110:'工場制手工業（マニュファクチュア）',10111:'家内制手工業',10112:'ギルド',10113:'労働運動',
+  10114:'チャーティスト運動',10115:'ラダイト運動',10116:'社会保険制度',10117:'工業化',
+  10118:'人口移動',10119:'農村過疎化',10120:'囲い込み',10121:'人口増加',10122:'鉄道網の拡大',
+  10123:'水力紡績機',10124:'ミュール紡績機',10125:'力織機',10126:'蒸気機関',
+  10127:'馬車鉄道',10128:'スエズ運河',10129:'パナマ運河',10130:'大西洋航路',
+  10131:'シベリア鉄道',10132:'東海道線',10133:'北海運河',
+  10134:'マンチェスター',10135:'リヴァプール',10136:'バーミンガム',10137:'ロンドン',
+  10138:'ペテルブルク',10139:'オデッサ',10140:'セヴァストポリ',10141:'モスクワ',
+  10142:'アメリカの星条旗',10143:'ロシアの三色旗',10144:'ドイツの三色旗',10145:'イタリアの三色旗',
+  10146:'国章',10147:'国歌',10148:'植民地旗',10149:'地方旗',
+  10150:'母語',10151:'方言',10152:'公用語',10153:'書き言葉',10154:'国語教育',
+  10155:'ゲーテ',10156:'シラー',10157:'ヘルダー',10158:'カント',10159:'ヘーゲル',
+  10160:'ドイツ語の語源辞典',10161:'ドイツ伝説集',10162:'童話集',10163:'フランス革命史',
+  10164:'憲法制定国民議会',10165:'立法議会',10166:'五百人会',10167:'元老院',
+  10168:'国民衛兵',10169:'義勇軍',10170:'常備軍',10171:'傭兵軍',
+  10172:'日本初の衆議院選挙',10173:'イギリスの女性参政権',10174:'女性の教育機会の拡大',
+  10175:'メアリ・ウルストンクラフト',10176:'エミリー・デイヴィソン',10177:'エメリン・パンクハースト',
+  10178:'民選議院設立建白書',10179:'教育勅語',10180:'明治十四年の政変',10181:'元老院',
+  10182:'自由民権運動',10183:'国会開設の勅諭',10184:'府県会規則',10185:'新聞紙条例',
+  10186:'集会条例',10187:'民法',10188:'大日本帝国議会',10189:'太政官制',
+  10190:'大久保利通',10191:'木戸孝允',10192:'西郷隆盛',10193:'伊藤博文',10194:'岩倉具視',
+  10195:'勝海舟',10196:'坂本龍馬',10197:'松平春嶽',10198:'阿部正弘',10199:'堀田正睦',
+  10200:'ハリス',10201:'プチャーチン',10202:'ゴローンニン',10203:'ビドル',
+  10204:'遣欧使節団',10205:'遣米使節団',10206:'欧米派遣留学生',10207:'朝鮮修文職',
+  10208:'戊辰戦争以前の薩英戦争',10209:'佐賀の乱',10210:'萩の乱',10211:'神風連の乱',
+  10212:'足尾鉱毒事件',10213:'日比谷焼打ち事件',10214:'大逆事件',10215:'五・一五事件',
+  10216:'二・二六事件',10217:'柳条湖事件',10218:'盧溝橋事件',10219:'上海事変',
+  10220:'日独伊三国同盟',10221:'日独防共協定',10222:'日ソ中立条約',10223:'日米通商航海条約',
+  10224:'日韓協約',10225:'韓国保護国化',10226:'義和団事件への出兵',10227:'ワシントン会議',
+  10228:'九カ国条約',10229:'四カ国条約',10230:'ワシントン海軍軍縮条約',10231:'ロンドン海軍軍縮条約',
+  10232:'ロカルノ条約',10233:'不戦条約',10234:'三国同盟',10235:'三国協商',
+  10236:'ジュネーブ会議',10237:'ブレスト＝リトフスク条約',10238:'サン＝ジェルマン条約',
+  10239:'金融恐慌',10240:'昭和恐慌',10241:'戦後恐慌',10242:'農業恐慌',10243:'経済封鎖',
+  10244:'鉱山開発',10245:'佐渡金山',10246:'生野銀山',10247:'足尾銅山',10248:'別子銅山',
+  10249:'大坂城',10250:'伏見城',10251:'姫路城',10252:'江戸城',
+  10253:'天正遣欧少年使節',10254:'慶長遣欧使節',10255:'遣唐使',10256:'琉球使節',
+  10257:'ルイス・フロイス',10258:'アレッサンドロ・ヴァリニャーノ',10259:'ガスパル・ヴィレラ',
+  10260:'徳川秀忠',10261:'徳川家光',10262:'石田三成',10263:'明智光秀',10264:'足利義昭',
+  10265:'一国一城令',10266:'禁中並公家諸法度',10267:'禁教令',10268:'キリシタン禁制',
+  10269:'兵農分離令',10270:'武家の分国法',10271:'太閤検地による石高制',10272:'石高制',
+  10273:'出入国禁止令',10274:'長崎貿易',10275:'勘合貿易',10276:'抜荷貿易',
+  10277:'薩摩藩',10278:'長州藩',10279:'土佐藩',10280:'仙台藩',10281:'加賀藩',
+  10282:'堺',10283:'平戸',10284:'下田',10285:'箱館',10286:'浦賀',10287:'京都',10288:'大坂',10289:'江戸',
+  10290:'長崎のオランダ商館',10291:'長崎奉行所',10292:'唐人屋敷',10293:'朝鮮の倭館',
+  10294:'天草諸島',10295:'蝦夷地',10296:'奄美群島',10297:'琉球諸島',
+  10298:'網野善彦',10299:'自治都市',10300:'城下町',10301:'門前町',10302:'港町',10303:'市場町',
+  10304:'東海道',10305:'中山道',10306:'奥州街道',10307:'甲州街道',10308:'日光街道',
+  10309:'北前船航路',10310:'菱垣廻船',10311:'樽廻船',10312:'年貢米の廻送',
+  10313:'天下の金城',10314:'西の都',10315:'江戸の台所',10316:'百万都市',
+  10317:'会所',10318:'御蔵',10319:'米市場',10320:'米問屋',
+  10321:'座',10322:'問屋仲間',10323:'小売商',10324:'蔵元',10325:'掛屋',
+  10326:'住友家',10327:'越後屋',10328:'紀伊国屋文左衛門',10329:'奈良屋茂左衛門',
+  10330:'銭座',10331:'勘定所',10332:'金銀改役',10333:'出納所',
+  10334:'黄表紙',10335:'洒落本',10336:'滑稽本',10337:'読本',10338:'俳文',
+  10339:'世話物',10340:'時代物',10341:'能',10342:'狂言',10343:'落語',
+  10344:'竹本義太夫',10345:'吉沢あやめ',10346:'中村吉右衛門',10347:'尾上菊五郎',
+  10348:'大田南畝',10349:'山東京伝',10350:'式亭三馬',10351:'井原西鶴の日本永代蔵',
+  10352:'好色一代男',10353:'曽根崎心中',10354:'東海道中膝栗毛の続編',10355:'浮世風呂',
+  10356:'野ざらし紀行',10357:'笈の小文',10358:'更科紀行',10359:'春風馬堤曲',
+  10360:'狩野永徳',10361:'狩野探幽',10362:'円山応挙',10363:'伊藤若冲',10364:'酒井抱一',
+  10365:'鈴木春信',10366:'鳥居清長',10367:'勝川春章',10368:'歌川国芳',
+  10369:'大和絵',10370:'水墨画',10371:'琳派',10372:'紅摺絵',10373:'墨摺絵',
+  10374:'更紗染',10375:'藍染',10376:'絞り染',10377:'結城紬',10378:'博多織',10379:'加賀友禅',
+  10380:'天明文化',10381:'寛永文化',10382:'桃山文化',10383:'江戸前期の武家文化',
+  10384:'寛政の三博士',10385:'林羅山',10386:'貝原益軒',10387:'荻生徂徠',10388:'山崎闇斎',
+  10389:'陽明学',10390:'古学',10391:'儒学',10392:'洋学',10393:'医学',
+  10394:'平田篤胤',10395:'契沖',10396:'荷田春満',10397:'緒方洪庵',10398:'シーボルト',
+  10399:'宇田川榕菴',10400:'大槻玄沢',10401:'司馬江漢',10402:'本多利明',10403:'林子平',
+  10404:'最上徳内',10405:'松浦武四郎',10406:'高橋至時',10407:'山片蟠桃',10408:'石田梅岩',
+  10409:'平田国学',10410:'万葉考',10411:'古今和歌集',10412:'古事記',10413:'日本書紀',
+  10414:'日本外史',10415:'日本政記',10416:'和漢三才図会',10417:'農政全書',10418:'農業全書',
+  10419:'ターヘル・アナトミア',10420:'蘭学階梯',10421:'舎密開宗',10422:'和蘭字彙',
+  10423:'咸宜園',10424:'松下村塾',10425:'象山書院',10426:'昌平坂学問所',
+  10427:'長崎海軍伝習所の観光丸',10428:'開陽丸',10429:'昇平丸',10430:'順動丸',10431:'サスケハナ号',
+  10432:'検見法',10433:'石高による年貢',10434:'年貢の金納',10435:'年貢の免除',
+  10436:'町触',10437:'高札',10438:'御触書',10439:'村掟',
+  10440:'御救小屋',10441:'七分積金',10442:'義倉',10443:'備荒貯蓄',
+  10444:'天保の薪水給与令',10445:'長崎貿易制限',10446:'海防掛',10447:'蝦夷地直轄',
+  10448:'寛永の飢饉',10449:'宝暦の飢饉',10450:'寛政の飢饉',10451:'明和の飢饉',
+  10452:'豆粕',10453:'人糞肥料',10454:'草木灰',10455:'米ぬか',
+  10456:'大豆',10457:'菜種',10458:'藍',10459:'綿花',10460:'桑',
+  10461:'黒砂糖',10462:'茶葉',10463:'鰹節',10464:'干し椎茸',
+  10465:'踏車',10466:'箕',10467:'鍬',10468:'鎌',10469:'石臼',
+  10470:'新川の開削',10471:'利根川東遷事業',10472:'木曽三川治水工事',10473:'玉川上水',
+  10474:'鉱業所',10475:'干拓地',10476:'水田',10477:'漁場',
+  10478:'商品経済',10479:'自給自足経済',10480:'米本位経済',10481:'現物経済',
+  10482:'自作農',10483:'水呑百姓',10484:'本百姓',10485:'奉公人',
+  10486:'起請文',10487:'嘆願書',10488:'請願状',10489:'手形',
+  10490:'浅間山噴火以前の富士山宝永噴火',10491:'雲仙岳噴火',10492:'桜島の安永大噴火',
+  10493:'宝永地震',10494:'安政の大地震',10495:'伊賀越え',
+  10496:'国役普請',10497:'倹約令',10498:'株仲間解散令',10499:'勘定奉行',
+  10500:'松平乗邑',10501:'松平定信の寛政政策',10502:'水戸藩の藩政改革',
+  10503:'田安宗武',10504:'徳川家斉',10505:'徳川家重',10506:'徳川家宣',10507:'徳川家継',
+  10508:'島津重豪',10509:'鍋島直正',10510:'松平慶永',10511:'伊達宗城',10512:'毛利慶親',
+  10513:'ハリストス正教会',10514:'大友宗麟',10515:'高山右近',
+  10516:'モリソン号の接近',10517:'ノルマントン号事件',10518:'ゴローウニン事件',
+  10519:'ポサドニック号事件',10520:'オランダ風説書',10521:'別段風説書',
+  10522:'海国図志',10523:'海国兵談',10524:'夢物語',10525:'慎機論',
+  10526:'天保の改革の人返し法',10527:'助郷',10528:'人足寄場',
+  10529:'田沼時代の商業政策',10530:'御法度',10531:'一揆',10532:'打ちこわしとは異なる越訴',
+  10533:'強訴',10534:'逃散',10535:'村の寄合',
+  10536:'善光寺参り',10537:'熊野詣',10538:'金毘羅参り',10539:'富士講',
+  10540:'オランダ趣味',10541:'シノワズリ',10542:'オリエンタリズム',10543:'ポンペイ趣味',
+  10544:'職人組合',10545:'労働者政党',10546:'協同組合',
+  10547:'国際労働機関',10548:'赤十字国際委員会',10549:'万国郵便連合',
+  10550:'清教徒の新教徒組織',10551:'クエーカー',10552:'フランスのユグノー',10553:'ルター派の信徒',
+  10554:'王党派',10555:'議会派',10556:'独立派',
+  10557:'英仏間の七年戦争',10558:'フランス革命戦争',10559:'ナポレオン戦争',
+  10560:'ジャコバン派',10561:'ジロンド派',10562:'立法府',
+  10563:'契約による政府',10564:'神授王権説',10565:'社会契約説',10566:'抵抗権',
+  10567:'革命と人権の拡大を表した文書',10568:'女性と市民の権利宣言',10569:'ピルグリム・ファーザーズ',
+  10570:'サラトガの戦い',10571:'ヨークタウンの戦い',10572:'レキシントン・コンコードの戦い',
+  10573:'フランスの人権宣言の限界',10574:'身分制の廃止が完了した',10575:'すべての成人男女に参政権が認められた',
+  10576:'自由と平等は生まれついた身分によって決まると考えられた',
+  10577:'ジェームズタウン号',10578:'サンタ・マリア号',10579:'エンデバー号',10580:'ビーグル号',
+  10581:'日本の生糸輸出',10582:'綿花輸出',10583:'三国間の銀貿易',
+  10584:'南アフリカ連邦',10585:'フランス領西アフリカ',10586:'イギリス領インド',
+  10587:'租界',10588:'領事館',10589:'直轄植民地',
+  10590:'土地調査事業',10591:'地券発行',10592:'税制改革',10593:'国立銀行条例',
+  10594:'秩禄処分',10595:'金禄公債',10596:'廃刀令',10597:'士族反乱',
+  10598:'地租の金納',10599:'年貢の石納',10600:'身分制の再編',
+  10601:'農民兵制',10602:'警察制度',10603:'戸籍法',10604:'府県制',
+  10605:'殖民地支配',10606:'移民奨励',10607:'経済の工業化',10608:'国民国家形成',
+  10609:'経済発展',10610:'国家主権',10611:'人民主権',10612:'王権神授説',
+  10613:'イギリス議会の上下両院制',10614:'貴族院',10615:'衆議院',10616:'下院',
+  10617:'人民代表会議',10618:'身分別議会',10619:'身分制からの解放',
+  10620:'国会の開設',10621:'外国との通商開始',10622:'領事裁判権の撤廃',
+  10623:'樺太・千島交換条約',10624:'日露戦争後の南樺太獲得',10625:'台湾の日本領有',
+  10626:'李鴻章',10627:'曾国藩',10628:'魏源',10629:'道光帝',10630:'クララ・バートン',10631:'メアリー・シーコール',10632:'エリザベス・ブラックウェル',10633:'自由・平等・博愛',10634:'人民の、人民による、人民のための政治',10635:'生命・自由・幸福追求',10636:'世界の銀行',10637:'世界の穀倉',10638:'世界の市場',10639:'スペインの東南アジア支配',10640:'オランダの東南アジア支配',10641:'フランスの東南アジア支配',10642:'アメリカの独立宣言の発表',10643:'インドの独立',10644:'アメリカ合衆国憲法の制定',10645:'銅銭の流入',10646:'銀の流入',10647:'金の流出',10648:'千年の都',10649:'東洋のベニス',10650:'江戸の百万都市',10651:'ネーデルラント独立戦争',10652:'フランスの共和政成立',10653:'ロシア革命',10654:'ドイツ帝国成立',10655:'イタリア共和国成立',10656:'ラジオ体操',10657:'寺請制度'
+};
+// IDs below refer to the unchanged 339-row source data; each block has a coherent
+// answer type. Pools are deliberately narrower than broad “person/event” tags.
+const quizSemanticPools = [
+ ['systems',0,68,69,134,163,166,10090,10091,10092,10093],
+ ['revolutions',1,7,53,66,158,10043,10044],
+ ['declarations',2,6,8,77,93,102,106,150,31,42],
+ ['intellectual-ideas',3,15,26,73,88,165,10094,10095,10096,10563,10564,10565,10566],
+ ['thinkers',4,5,72,86,141,10005,10006,10007,10158,10159],
+ ['kings',9,70,105,157,159,62,173,10001,10002,10003,10004,10017,10018,10019],
+ ['conferences',10,10021,10022,10023],
+ ['socioeconomic-change',11,13,14,84,100,110,10117,10118,10119,10120,10121,10122],
+ ['industrial-inventors',12,108,10008,10009,10010,10011],
+ ['nation-unification',16,17,10047,10608],
+ ['imperialism',18,101,128,10089,10097,10087,10088,10605],
+ ['war',19,30,41,44,48,52,61,76,92,94,123,167,10037,10045,10046,10048,10557,10558,10559],
+ ['treaty',20,23,24,45,49,54,124,10025,10027,10028,10029,10030,10623,10232,10233,10238],
+ ['rebellions',21,56,74,80,127,197,205,259,262,263,295,311,10049,10040,10209,10210,10211],
+ ['diplomats',22,299,301,10200,10201,10202,10203],
+ ['bakumatsu-politicians',25,28,40,10190,10191,10192,10193,10194,10195,10196,10197,10198,10199],
+ ['alliance',27,47,10220,10221,10222,10234,10235],
+ ['government-transition',29,32,33,50,51,117,133,151,164,192,10033,10084,10085,10225,10622],
+ ['meiji-policies',34,35,36,37,38,170,10182,10183,10590,10591,10593,10594,10601,10602,10603,10604],
+ ['diplomatic-missions',39,202,10204,10205,10253,10254,10256],
+ ['parliaments',43,78,79,135,156,10164,10165,10166,10167,10614,10615],
+ ['international-events',46,60,10032,10038,10217,10218,10219,10226],
+ ['international-org',55,10024,10547,10548,10549],
+ ['laws',57,58,194,228,254,282,291,293,303,312,10179,10184,10185,10186,10187,10266,10267,10436,10437,10438],
+ ['economic-crises',59,10239,10240,10241,10242],
+ ['christian-confessions',63,65,10099,10100,10101,10102,10551,10552,10553],
+ ['trade-companies',64,112,10068,10069,10070],
+ ['revolution-persons',67,75,91,10012,10013,10014,97,10015,10016],
+ ['architecture',71,109,10104,10105,10106,10107],
+ ['industrial-nicknames',81,10134,10135,10136,10137,10316],
+ ['exposition',82,10021,10022,10109], 
+ ['transport',83,177,10127,10128,10129,10130,10131,10132,10133],
+ ['worker-movements',85,87,10113,10114,10115,10116,10544,10545,10546],
+ ['expansion',89,174,176,10120,10086,10606],
+ ['economic-agricultural',90,115,213,281,10078,10079,10081,10482,10483,10484],
+ ['reforms',95,10619,10594,10595,10596,10600],
+ ['kingdoms',96,98,111,113,126,145,203,10052,10063,10064,10065,10066],
+ ['social-reform-persons',99,149,10175,10176,10177],
+ ['ships',103,274,10427,10428,10429,10430,10431,10577,10578,10579,10580],
+ ['slogans-rights',104,107,10573,10574,10575,10576,10610,10611,10612],
+ ['trade-commodities',114,181,221,286,287,10073,10074,10075,10076,10461,10462,10463],
+ ['military-groups',116,136,10168,10169,10170,10171,10554,10555,10556],
+ ['ports',118,175,199,200,10057,10058,10059,10060,10061,10062,10138,10139,10140,10141,10283,10284,10285,10286],
+ ['trade-mechanisms',119,120,182,196,198,10071,10072,10080,10087,10088,10274,10275,10276],
+ ['treaty-rights',122,51,10081,10082,10587,10622],
+ ['chinese-historical-people',121,125,10201,10017],
+ ['asian-colonies',129,130,131,132,10053,10054,10055,10056,10584,10585,10586],
+ ['language-cultural-formation',137,146,152,155,10150,10151,10152,10153,10154],
+ ['national-symbols',138,139,140,153,10142,10143,10144,10145,10146,10147],
+ ['linguists',143,154,10155,10156,10157,10158,10159],
+ ['political-literature',142,160,161,162,171,10160,10161,10163],
+ ['language-books',144,147,148,10160,10161,10162],
+ ['history-literature',234,269,317,10410,10411,10412,10413,10414,10415,10416],
+ ['industrial-machines',168,169,10123,10124,10125,10126],
+ ['policy-expansion',172,174,37,38,10087,10088,10606],
+ ['early-import-events',178,179,10253,10254,10516],
+ ['missionaries',180,10257,10258,10259],
+ ['mines',181,10244,10245,10246,10247,10248],
+ ['warlords',183,186,191,10260,10261,10262,10263,10264],
+ ['castles',184,10249,10250,10251,10252],
+ ['early-modern-policy',185,187,188,189,10265,10269,10271,10272],
+ ['shogun-rule',193,195,275,10265,10266,10272,10273],
+ ['domains',201,204,10277,10278,10279,10280,10281],
+ ['economic-development',206,288,10470,10471,10472,10473],
+ ['farming-tools',207,208,209,10465,10466,10468,10469],
+ ['fertilizers',210,211,10452,10453,10454,10455],
+ ['places-farming',212,220,10474,10475,10476,10477],
+ ['transport-domestic',214,215,10304,10305,10306,10307,10308,10309,10310,10311,10312],
+ ['city-types',216,217,236,10300,10301,10302,10303,10287,10288,10289],
+ ['city-nicknames',218,219,10313,10314,10315,10316],
+ ['facilities',220,10317,10318,10319,10320],
+ ['textiles',221,250,10374,10375,10376,10377,10378,10379],
+ ['merchant-types',222,223,224,294,10321,10322,10323,10324,10325],
+ ['merchant-houses',225,10326,10327,10328,10329],
+ ['coin-authority',226,10330,10331,10332,10333],
+ ['shoguns',227,251,28,191,10260,10261,10504,10505,10506,10507],
+ ['edo-administrators',229,255,258,261,277,10500,10197,10198,10199],
+ ['edo-reforms',230,252,257,260,298,10501,10502,10529],
+ ['schools-of-thought',231,267,270,278,314,10389,10390,10391,10392,10393],
+ ['edo-confucianists',232,233,10385,10386,10387,10388,10408],
+ ['cultures',235,266,10380,10381,10382,10383],
+ ['authors',237,239,325,327,10348,10349,10350,10344],
+ ['literary-genres',238,240,241,331,10334,10335,10336,10337,10339,10340,10341,10342,10343],
+ ['kabuki-actors',242,243,10345,10346,10347],
+ ['poets',244,329,330,10348,10349],
+ ['literary-works',245,326,328,10351,10352,10353,10355,10356,10357,10358,10359],
+ ['artists',246,247,248,333,334,335,336,10360,10361,10362,10363,10364,10365,10366,10367,10368],
+ ['art-types',249,332,337,10369,10370,10371,10372,10373,10540,10541,10542,10543],
+ ['governance-tools',253,10436,10437,10438,10439,10486,10487,10488],
+ ['tax-mechanisms',256,275,276,36,10432,10433,10434,10435],
+ ['manufacturing',264,265,110,10110,10111,10112,10607],
+ ['kokugaku-people',268,315,316,10394,10395,10396],
+ ['rangaku-books',271,10419,10420,10421,10422],
+ ['education-institutes',272,273,323,324,10423,10424,10425,10426],
+ ['famines',279,290,310,10448,10449,10450,10451],
+ ['economies',280,14,10478,10479,10480,10481],
+ ['agricultural-roles',281,10482,10483,10484,10485],
+ ['agrarian-persons',283,284,285,10386,10402,10407,322],
+ ['agricultural-products',286,10456,10457,10458,10459,10460],
+ ['natural-disasters',289,10490,10491,10492,10493,10494],
+ ['famine-policy',292,10440,10441,10442,10443],
+ ['domain-lords',296,297,308,10508,10509,10510,10511,10512],
+ ['travel-explorers',300,309,321,10404,10405,10406,10504],
+ ['foreign-incidents',302,304,305,10032,10035,10517,10518,10519],
+ ['rangaku-persons',306,307,318,319,320,10397,10398,10399,10400,10401,10402,10403],
+ ['policy-rural',313,312,10440,10441,10496,10497,10498,10527,10528],
+ ['social-thought-people',322,283,10407,10408,10402],
+ ['pilgrimage',338,10536,10537,10538,10539]
+];
+const quizSupplementMap = new Map(Object.entries(quizExtraTerms).map(([id,t])=>[Number(id),{id:Number(id),t,extra:true}]));
+function quizOptionById(id){return Number.isInteger(id)?(data[id]?.id===id?data[id]:quizSupplementMap.get(id))||null:null}
+const quizPoolById = new Map();
+for(const [name,...ids] of quizSemanticPools)for(const id of ids){
+ if(!quizPoolById.has(id))quizPoolById.set(id,[]);
+ quizPoolById.get(id).push({name,ids})
+}
+// Specific choices for narrow topics and near-synonyms; each set has precisely
+// three incorrect alternatives. Every distractor remains the same type.
+const quizNarrow = {
+ 0:[69,68,10092],1:[66,158,10043],2:[102,8,77],3:[10564,10096,15],4:[5,72,10005],5:[4,72,10006],
+ 6:[8,77,150],7:[1,66,10043],8:[6,2,150],9:[70,105,10017],10:[10021,10022,10023],
+ 11:[10120,13,10121],12:[108,10009,10010],13:[10119,10121,10118],14:[15,10480,10479],
+ 15:[10095,10096,10097],16:[17,10652,10654],17:[16,10652,10655],
+ 18:[10089,10097,10096],19:[123,10048,94],20:[124,45,10025],21:[127,10049,259],
+ 22:[10200,10201,10203],23:[24,10030,10029],24:[23,10028,10029],25:[10198,10199,10197],
+ 26:[10096,10095,10097],27:[47,10221,10234],28:[10261,10504,10260],29:[10033,32,33],
+ 30:[41,44,48],31:[42,10179,10183],32:[33,10594,29],33:[32,10604,29],
+ 34:[10179,35,10603],35:[34,36,10602],36:[10590,10433,35],37:[38,10593,10608],38:[37,10593,10607],
+ 39:[10204,10205,10206],40:[10190,10193,10191],41:[30,44,48],42:[77,31,106],43:[10614,10615,10167],
+ 44:[48,19,10048],45:[49,20,124],46:[10032,10226,10224],47:[10220,10221,10234],48:[44,94,10045],
+ 49:[45,10027,54],50:[10225,10624,10625],51:[10622,122,10082],
+ 52:[61,10045,48],53:[7,10043,10044],54:[10232,10237,10238],55:[10024,10547,10549],
+ 56:[262,263,10213],57:[58,10184,10185],58:[57,10186,10185],59:[10239,10240,10241],60:[10218,10219,10032],
+ 61:[52,10045,48],62:[10003,10001,10002],63:[10101,10102,10100],64:[10068,10069,10070],
+ 65:[10551,10552,10553],66:[1,7,10044],67:[75,10014,10012],68:[69,0,10091],69:[0,68,10092],
+ 70:[105,10004,9],71:[10105,10106,10107],72:[4,5,10005],73:[10094,10090,10091],
+ 74:[80,56,10213],75:[91,10012,10013],76:[92,10557,10558],77:[2,8,6],78:[79,135,10165],
+ 79:[78,135,10165],80:[74,127,56],81:[10636,10637,10638],82:[10021,10022,10109],
+ 83:[10127,177,10131],84:[10118,10119,10121],85:[10544,10545,10546],86:[10007,141,10005],
+ 87:[10114,57,10116],88:[10096,134,152],89:[176,174,10606],90:[115,281,213],
+ 91:[75,10012,10013],92:[76,94,10557],93:[95,6,8],94:[10045,10046,92],95:[93,10594,10619],
+ 96:[98,145,10065],97:[10015,10016,10019],98:[96,145,10065],99:[10630,10631,10632],
+ 100:[10120,10608,10607],101:[18,10089,10097],102:[2,8,77],103:[10578,10579,10580],
+ 104:[10633,10634,10635],105:[70,9,10004],106:[77,2,8],107:[10574,10575,10576],
+ 108:[12,10009,10010],109:[71,10104,10105],110:[264,265,10111],
+ 111:[113,126,10063],112:[10068,10069,10070],113:[111,126,10063],114:[10073,10074,10075],115:[10078,10079,10080],
+ 116:[136,10169,10171],117:[10085,10587,10084],118:[10058,10059,10060],119:[10071,10072,10080],
+ 120:[10645,10646,10647],121:[125,10626,10628],122:[10081,10082,10587],123:[19,10048,94],124:[20,10025,45],
+ 125:[121,10626,10627],126:[111,113,10063],127:[21,10049,259],128:[117,50,10225],
+ 129:[130,131,10053],130:[129,131,10053],131:[129,130,10053],132:[10639,10640,10641],
+ 133:[10225,10624,10625],134:[10090,10091,10065],135:[78,79,10165],136:[10168,10170,10171],
+ 137:[146,155,10154],138:[10146,10148,10149],139:[140,10143,10144],140:[139,10142,10145],
+ 141:[143,10157,10158],142:[160,161,162],143:[10155,10156,10157],144:[147,148,10161],145:[98,96,10065],
+ 146:[137,155,10154],147:[148,144,10160],148:[147,144,10161],149:[10175,10176,10177],
+ 150:[8,6,2],151:[10172,10173,10174],152:[88,134,10608],153:[139,140,10142],154:[143,10157,10155],
+ 155:[10150,10151,10152],156:[79,135,10165],157:[10001,10002,10003],158:[1,66,10044],159:[10001,10002,157],
+ 160:[161,162,171],161:[160,162,171],162:[160,161,171],163:[10092,10091,10093],164:[10642,10644,10643],165:[0,193,68],
+ 166:[68,69,0],167:[94,10045,76],168:[169,10123,10125],169:[168,10123,10124],170:[10185,57,58],
+ 171:[160,161,162],172:[174,37,38],173:[10017,10018,10019],174:[172,89,10606],175:[10138,10139,10140],
+ 176:[89,10118,10120],177:[10131,10132,10127],
+ 178:[179,10253,10254],179:[178,10253,10254],180:[10257,10258,10259],181:[10245,10246,10247],
+ 182:[196,10275,10274],183:[186,191,10263],184:[10249,10250,10252],185:[187,188,10265],
+ 186:[183,191,10262],187:[188,185,10272],188:[187,185,10265],189:[10272,193,195],
+ 190:[30,205,295],191:[183,186,10260],192:[190,29,33],193:[10272,195,194],194:[10265,10266,10267],
+ 195:[275,194,10265],196:[182,10275,10274],197:[262,259,311],198:[10273,303,10265],
+ 199:[10293,10292,10291],200:[10283,10284,10285],201:[204,10277,10278],202:[10253,10254,10256],
+ 203:[10052,111,113],204:[201,10277,10280],205:[295,190,30],206:[288,10471,10472],
+ 207:[208,209,10465],208:[207,209,10466],209:[207,208,10466],
+ 210:[211,10452,10453],211:[210,10452,10454],212:[10474,10475,10476],213:[90,115,10079],
+ 214:[215,10309,10312],215:[214,10304,10305],216:[10300,10301,10302],217:[236,10300,10302],
+ 218:[219,10648,10649],219:[218,10648,10649],220:[10317,10318,10319],221:[10377,10378,250],
+ 222:[224,294,10323],223:[10321,10544,10324],224:[222,294,10324],225:[10326,10328,10329],226:[10330,10331,10332],
+ 227:[251,10506,10507],228:[194,10267,10265],229:[255,258,277],230:[252,257,260],231:[10389,10390,267],
+ 232:[10385,10386,10387],233:[308,296,297],234:[10414,10415,317],235:[266,10381,10382],
+ 236:[217,10289,10287],237:[239,325,327],238:[10334,10335,10336],239:[237,325,327],
+ 240:[241,10341,10342],241:[240,10341,10342],242:[243,10345,10347],243:[242,10345,10347],244:[329,330,10348],
+ 245:[10356,10357,10358],246:[247,10360,10364],247:[246,10362,10364],248:[333,334,10365],249:[10369,10370,10371],
+ 250:[10374,10375,10376],251:[227,10505,10506],252:[230,257,260],253:[10437,10487,10488],254:[194,10266,10439],
+ 255:[229,258,261],256:[275,276,36],257:[230,252,260],258:[229,255,261],259:[262,197,311],
+ 260:[230,252,257],261:[229,255,258],262:[263,259,311],263:[262,259,311],264:[265,10111,110],265:[264,110,10111],
+ 266:[235,10381,10382],267:[231,270,314],268:[315,10394,10396],269:[10410,10414,317],270:[267,231,10389],
+ 271:[10420,10421,10422],272:[273,323,324],273:[272,323,324],274:[10427,10428,10429],
+ 275:[195,276,256],276:[10432,275,256],277:[229,258,261],278:[231,267,314],279:[290,310,10448],280:[10479,10480,10481],
+ 281:[10482,10483,10484],282:[10486,10487,10489],283:[285,322,10408],284:[285,283,10402],285:[284,283,320],
+ 286:[10456,10457,10458],287:[10461,10462,10463],288:[10471,10472,10473],289:[10490,10491,10492],290:[279,310,10449],
+ 291:[303,228,194],292:[10440,10441,10442],293:[254,291,312],294:[222,224,10324],295:[205,197,190],
+ 296:[297,308,10509],297:[296,308,10508],298:[230,252,257],299:[301,10201,10203],300:[309,321,10404],
+ 301:[299,10201,10203],302:[304,305,10518],303:[10444,10273,10267],304:[302,305,10518],305:[302,304,10518],
+ 306:[307,318,319],307:[306,318,319],308:[233,296,297],309:[321,10404,10405],310:[279,290,10448],
+ 311:[262,263,197],312:[313,10496,10497],313:[312,10440,10527],314:[231,267,278],315:[268,10394,10396],
+ 316:[268,315,10394],317:[234,10414,10416],318:[319,320,10400],319:[318,320,10400],320:[318,319,10401],
+ 321:[309,10404,10405],322:[283,10407,10408],323:[324,10423,10424],324:[323,10423,10424],
+ 325:[327,237,10350],326:[328,10352,10355],327:[325,10349,10350],328:[326,10352,10355],
+ 329:[244,330,10348],330:[244,329,10348],331:[10334,10335,10336],332:[10372,10373,10370],
+ 333:[334,335,336],334:[333,335,336],335:[336,333,334],336:[335,333,334],337:[10541,10542,10543],338:[10536,10537,10538]
+};
+// Strengthen ambiguous or overly broad existing prompts without changing term IDs,
+// textbook content or any other study mode.
+const quizPromptOverrides = {
+ 0:'17〜18世紀のフランスなどで国王が強い権力を握った政治体制は？',
+ 2:'1689年、名誉革命後に国王の権力を制限するため制定された文書は？',
+ 3:'18世紀、理性を重視して伝統や専制政治を批判し、市民革命にも影響を与えた思想は？',
+ 11:'18世紀後半のイギリスに始まり、手工業から機械を用いた大量生産へ移った一連の変化を何という？',
+ 13:'工業化によって働く人々が都市に集中し、都市人口の割合が高まる現象は？',
+ 16:'1861年にサルデーニャ王国などを中心に国王の下で王国が成立した出来事は？',
+ 17:'1871年にプロイセンを中心に帝国が成立した出来事は？',
+ 18:'19世紀後半、工業化した列強が軍事・政治・経済上の利益のため植民地や勢力圏を拡大した動きは？',
+ 20:'1842年、アヘン戦争の講和で香港島の割譲と5港の開港を定めた条約は？',
+ 26:'幕末に天皇を尊び外国勢力を排斥しようと唱えた政治思想は？',
+ 27:'1866年に幕府に対抗して薩摩藩と長州藩が協力関係を結んだ同盟は？',
+ 29:'1867年、徳川慶喜が幕府の政権を朝廷に返上した出来事は？',
+ 31:'1868年、新政府が広く会議を興すなど5項目の政治方針を天皇の名で示した文書は？',
+ 32:'1869年、藩主に土地と人民を天皇へ返上させた政策は？',
+ 33:'1871年、藩を廃止して府県を置いた改革は？',
+ 36:'1873年、地価を基準として土地所有者に現金で地租を納めさせることにした改革は？',
+ 37:'明治政府が経済力と軍事力を強化し、欧米に対抗できる国家を目指した基本方針は？',
+ 38:'明治政府が官営工場などを通じて近代産業の発展を奨励した政策は？',
+ 39:'1871年に出発し、欧米各国の制度・産業などを視察した岩倉具視を大使とする一行は？',
+ 42:'1889年に発布され、天皇主権を基礎とした日本の憲法は？',
+ 43:'1890年に初めて開かれた、衆議院と貴族院からなる明治憲法下の議会全体は？',
+ 46:'1895年、ロシア・ドイツ・フランスが日本に遼東半島の返還を求めた外交的圧力は？',
+ 47:'1902年、日本とイギリスがロシアの進出などを警戒して結んだ同盟は？',
+ 50:'1910年に日本が大韓帝国を植民地として組み入れた出来事は？',
+ 51:'1911年、日本が自国で輸入関税率を決める権利を取り戻した出来事は？',
+ 52:'1914年に始まった、連合国側と同盟国側の世界規模の戦争は？',
+ 55:'1920年発足の、第一次世界大戦後に国際平和を目的とした国際組織は？',
+ 56:'1918年、日本の各地で米価の高騰への抗議が広がった運動は？',
+ 58:'1925年、国体の変革や私有財産制度の否認を目的とする結社などを取り締まるため制定された法律は？',
+ 59:'1929年のアメリカの株価暴落をきっかけに世界各地へ広がった経済危機は？',
+ 60:'1931年に始まった、日本の関東軍による満州全域への軍事行動の拡大を何という？',
+ 63:'ヘンリ8世の下、ローマ・カトリック教会から独立して成立したイングランドの国の教会は？',
+ 64:'1600年、イングランドがアジア貿易のために認可した会社は？',
+ 65:'イングランドの国教会に対し、カルヴァン派的な立場からさらなる改革を求めた人々の呼び名は？',
+ 68:'世襲の国王を置かず、人民やその代表が政治を行う体制を何という？',
+ 69:'国王などの君主は存在するが、憲法などでその権力を制限する政治体制は？',
+ 73:'立法・行政・司法の三つに国家権力を分け、それぞれを抑制させる仕組みは？',
+ 77:'1787年、連邦制や大統領制、立法・行政・司法の分立を定めた文書は？',
+ 79:'1789年の三部会で平民代表などが身分別議決を拒み、自ら国民の代表だと宣言して結成した議会は？',
+ 81:'19世紀のイギリスが工業製品を世界に輸出したことから得た国全体の呼び名は？',
+ 83:'1825年、イギリスのストックトン・ダーリントン間で蒸気機関車を用いた公共交通機関が開業した出来事は？',
+ 84:'工業化による長時間労働・低賃金・児童労働などの問題をまとめて何という？',
+ 85:'賃金や労働条件の改善のため、労働者が団結して作った組織は？',
+ 86:'エンゲルスと共に「共産党宣言」を著し、資本主義を批判した人物は？',
+ 87:'19世紀イギリスで段階的に選挙権を拡大する法律の改正を何という？',
+ 88:'同じ国の一員として国家への帰属や参加を意識する一般的な気持ちは？',
+ 89:'19世紀アメリカで白人入植者などが西方へ移住し、土地を占領・開発した動きは？',
+ 90:'アメリカ南部で奴隷労働を使って綿花などを栽培した大規模農園は？',
+ 93:'1863年、リンカン大統領が反乱州の奴隷の解放を宣言した文書は？',
+ 95:'1861年、ロシア皇帝アレクサンドル2世が農奴の身分的拘束を解くため出した法令は？',
+ 100:'産業・政治・教育などを改革し、近代的な国家や社会を形成する広い動きは？',
+ 101:'強大な経済力・軍事力を持ち、国際政治に大きな影響力を及ぼした国々を何という？',
+ 102:'1215年、イングランドのジョン王に認めさせ、王権の制約を確認した文書は？',
+ 104:'本国議会に代表を送れないアメリカ植民地の住民が課税に反対して掲げた標語は？',
+ 107:'18〜19世紀の革命で自由・平等が唱えられたが、女性や奴隷に十分な権利が認められなかった。この事実を示す説明は？',
+ 109:'1851年のロンドン万国博覧会のために建設された鉄とガラスの展示会場は？',
+ 110:'多数の労働者を工場に集め、機械を使って製品を生産する仕組みは？',
+ 111:'1877年、ヴィクトリア女王がインド皇帝を兼ねることで成立した統治体制は？',
+ 112:'19世紀前半、インド人兵士を雇いインド支配の中心となったイギリスの貿易会社は？',
+ 115:'工業国へ原料を供給する一方、その工業製品の輸入先にもなった植民地の二重の経済的役割は？',
+ 116:'イギリス東インド会社に雇われ、1857年のインド大反乱を起こすきっかけとなった現地の兵士は？',
+ 117:'1858年、東インド会社からイギリス政府へインド統治が移された出来事は？',
+ 119:'イギリス・インド・清の三地域の間でアヘン、茶、銀などが移動した貿易の仕組みは？',
+ 120:'19世紀前半の清で、アヘンの輸入代金として大量の銀が国外へ出た問題は？',
+ 122:'外国人の事件を滞在国ではなくその外国人の国の領事が裁く権利は？',
+ 123:'1856年に始まり、イギリス・フランスが清と戦った第二次の戦争は？',
+ 126:'1851年に洪秀全が建国した、清朝に対抗する国の名称は？',
+ 127:'1851〜1864年、洪秀全の勢力が清朝に対して行った大規模な反乱は？',
+ 128:'16〜19世紀、ヨーロッパ各国が東南アジアの国々を支配下に置いた広域的な動きは？',
+ 132:'19世紀にイギリスがビルマやマレー半島などを植民地として支配した動きを何という？',
+ 133:'1997年7月、イギリスが香港の主権を中国へ移した出来事は？',
+ 134:'国民として共通の帰属意識を持つ人々が国家を構成し、政治に参加することを理念とする近代国家の形は？',
+ 136:'フランス革命期、全国から国民を動員して国家の領土を防衛するために作られた軍隊は？',
+ 137:'フランス革命後に政府が国内の多様な言葉をフランス語に共通化していった動きは？',
+ 138:'近代国家が共通の理念や歴史を示すため定めた旗と歌を合わせて何という？',
+ 139:'青・白・赤を縦に並べたフランス国旗は？',
+ 146:'19世紀の分立したドイツ諸国の間で、共通の言語・国民意識を作ろうとした動きは？',
+ 147:'ヤーコプ・グリムが音韻変化などを研究してまとめた文法書は？',
+ 148:'グリム兄弟がドイツ語の語彙を集めて編纂を始めた辞典は？',
+ 151:'1944年、フランスで女性に選挙権が認められたことは？',
+ 152:'幕末〜明治に、藩への所属意識から日本全体への帰属意識が高まった動きは？',
+ 155:'方言の違いを越えて全国の人々が日常の意思疎通に使う共通の言葉は？',
+ 163:'議会の審議・決定を中心に政治が行われることを一般に何という？',
+ 164:'1783年、パリ条約でイギリスが北米13州の独立を正式に認めた出来事は？',
+ 165:'フランス革命以前、聖職者・貴族・平民に区分され、身分によって特権・負担が異なった社会は？',
+ 166:'1792年、フランスで王政が廃止されて成立した国王のいない政治体制は？',
+ 168:'1733年、ジョン・ケイが織物を織る速さを高めるため発明した道具は？',
+ 169:'1764年頃、ハーグリーブズが一度に複数の糸を紡げるように改良した装置は？',
+ 172:'ビスマルクが武力と外交を用いてプロイセン主導のドイツ統一を進めた政策は？',
+ 174:'19世紀ロシアが不凍港を求めて南方への勢力拡大を図った政策は？',
+ 175:'1860年頃、ロシアが日本海側の太平洋進出の拠点として建設した港湾都市は？',
+ 176:'1848年、カリフォルニアで金が発見され、多数の人々が移った現象は？',
+ 177:'1869年に完成し、アメリカの大西洋側と太平洋側の鉄道網を結んだ路線は？',
+ 181:'島根県大田市にあり16世紀から大量の銀を産出した鉱山は？',
+ 185:'織田信長などが市場の税や座の特権の廃止によって商工業を奨励した政策は？',
+ 187:'豊臣秀吉が全国の田畑の面積・石高・耕作者などを把握するため行った政策は？',
+ 188:'1588年、豊臣秀吉が農民の武器を没収するため発した命令は？',
+ 189:'太閤検地や刀狩などによって武士と農民の身分・役割が分けられたことを何という？',
+ 190:'1600年、徳川家康方の東軍が石田三成らの西軍に勝利した戦いは？',
+ 192:'1603年、徳川家康が征夷大将軍となり江戸に幕府を開いた出来事は？',
+ 193:'将軍の幕府と大名の藩によって全国を支配した江戸時代の政治の仕組みは？',
+ 194:'1615年に最初に出され、幕府が大名を統制するために設けた掟は？',
+ 195:'1635年に制度化された、大名が領国と江戸を定期的に往復する制度は？',
+ 198:'江戸幕府が海外渡航や貿易を厳しく管理し、通交相手を限定した対外体制の通称は？',
+ 199:'長崎港に築かれ、1641年にオランダ商館が移された扇形の人工島は？',
+ 202:'江戸時代、日本との友好関係などのため朝鮮から将軍に派遣された使節は？',
+ 203:'1609年以後、薩摩藩の支配を受けながら中国との冊封・朝貢関係を続けた王国は？',
+ 206:'江戸時代、沼や荒地などを開いて新しい耕地を増やした広い動きを何という？',
+ 207:'三本または四本の刃を持ち、土を深く耕すのに適した江戸時代の農具は？',
+ 208:'櫛状の鉄歯の間に稲穂を通して、もみを取り外す江戸時代の農具は？',
+ 209:'風で穀物ともみ殻・ごみなどをより分ける農具は？',
+ 210:'イワシを乾燥させて作った江戸時代の肥料は？',
+ 211:'菜種などから油を搾った後の残りを利用した江戸時代の肥料は？',
+ 212:'海水を蒸発・濃縮させ、製塩に利用する場所は？',
+ 213:'衣類や油の原料などに用い、自家消費ではなく販売目的で栽培する作物の総称は？',
+ 214:'日本海側や東北地方などから物資を江戸・大坂へ運んだ代表的な二つの海上交通路は？',
+ 215:'江戸の日本橋を起点とした主要な五本の陸上交通路を合わせた呼び名は？',
+ 217:'江戸・大坂・京都の全国的に重要な三つの都市の総称は？',
+ 218:'幕府が置かれ政治の中心となった江戸に対する当時の呼び名は？',
+ 219:'全国の年貢米や特産物の集散地となった大坂の当時の呼び名は？',
+ 220:'大坂などに置かれ、諸藩が年貢米や特産物を保管・販売した施設は？',
+ 221:'京都の西陣を中心に発展した高級な絹織物は？',
+ 222:'商品を生産地から集め、小売商などへ卸売りした商人の総称は？',
+ 223:'幕府の公認を受けて営業の独占権などをもつ、江戸時代の同業商人の組合は？',
+ 224:'江戸時代、金貨・銀貨・銭の交換や金融などを行った商人は？',
+ 225:'江戸・大坂を代表した大商人の組み合わせは？',
+ 226:'幕府が金貨・銀貨の鋳造などを担わせた二つの組織の総称は？',
+ 229:'6代・7代将軍に重用され、正徳の治を主導した儒学者は？',
+ 231:'江戸時代の幕府が奨励した、朱熹の説を中心とする儒学は？',
+ 232:'日本で陽明学を学んだ近江出身の江戸前期の儒学者は？',
+ 233:'江戸前期、水戸藩主として「大日本史」の編纂を始めさせた人物は？',
+ 235:'17世紀末〜18世紀初め、上方の大坂・京都を中心に栄えた町人文化は？',
+ 236:'関西の大坂・京都などを指す江戸時代の地域の呼び名は？',
+ 238:'井原西鶴らが、町人などの現実の暮らしを題材に著した元禄期の小説の種類は？',
+ 240:'人形の操作と太夫の語り、三味線を組み合わせた芸能は？',
+ 241:'出雲阿国の踊りに始まり、役者の演技や舞踊で発展した演劇は？',
+ 242:'元禄期、上方で和事の演技を得意とした歌舞伎役者は？',
+ 243:'元禄期、江戸で荒事の演技を得意とした歌舞伎役者は？',
+ 244:'元禄期の俳人で「おくのほそ道」を著した人物は？',
+ 249:'江戸時代、町人の暮らし、役者、風景などの世相を題材とした絵画全体の総称は？',
+ 250:'糊で防染し、華やかな文様を染める、宮崎友禅斎にちなむ染色技法は？',
+ 253:'徳川吉宗が1721年、庶民の意見を幕府に届けるために設けた箱は？',
+ 254:'1742年にまとめられた、幕府の裁判や処罰の基準となる法令集は？',
+ 256:'田沼意次の時代にも重視された、商工業者などから徴収した営業に関わる税の名称は？',
+ 262:'江戸時代、村の農民が年貢軽減などを求めて集団で行動した運動全般は？',
+ 263:'江戸時代、米価高騰などで困窮した都市の人々が商家を壊すなどした民衆運動の呼び名は？',
+ 264:'商人が原料や道具を渡して農家などに自宅で製品を作らせた工業生産の仕組みは？',
+ 266:'19世紀初め、江戸を中心に町人の幅広い層へ広がった文化は？',
+ 267:'古事記・万葉集など日本の古典から日本固有の考え方を探究した江戸時代の学問は？',
+ 268:'「古事記伝」を著して国学を大成させた学者は？',
+ 270:'オランダの書物を通して西洋の医学や自然科学などを学んだ江戸時代の学問を、特に何という？',
+ 271:'1774年に杉田玄白らが刊行した西洋医学の人体解剖書の翻訳書は？',
+ 272:'江戸時代、主に庶民の子どもが地域で読み書きやそろばんを習った場は？',
+ 273:'江戸時代、各藩が主に藩士の子弟の教育のために設置した公的な学校は？',
+ 275:'1722年、大名に米を幕府へ納めさせる代わりに参勤交代の在府期間を短縮した制度は？',
+ 276:'毎年の収穫の増減にかかわらず一定の率で年貢を徴収する方法は？',
+ 277:'徳川吉宗の下で江戸町奉行として活躍した人物は？',
+ 278:'日常生活や産業などに実際に役立つ知識・技術を重んじる学問の一般的な呼び名は？',
+ 280:'貨幣を仲介として商品の売買や取引などが行われる経済は？',
+ 281:'土地を所有する者と、その土地を借りて耕す者の組み合わせは？',
+ 282:'一揆などで参加者が輪になって署名するなど、共同の意思を示すために用いた文書は？',
+ 283:'報徳の教えで、江戸後期の農村復興・財政再建を指導した人物は？',
+ 284:'17世紀初め、中国から琉球へさつまいもを持ち帰った人物は？',
+ 285:'徳川吉宗の時代、江戸でさつまいもの栽培・普及に尽力した蘭学者は？',
+ 286:'江戸時代、飢饉への備えの作物として琉球などを経て普及したいもは？',
+ 287:'江戸時代、干しあわび・ふかひれ・いりこなど中国へ輸出した乾燥海産物の総称は？',
+ 288:'田沼意次の時代、現在の千葉県北部の湖沼を開墾しようとした計画は？',
+ 289:'1783年、天明年間に関東・信濃地方などに大きな被害をもたらした火山の噴火は？',
+ 291:'1790年、幕府の学問所で朱子学以外を正学として講じることを禁じた政策は？',
+ 292:'寛政の改革で飢饉に備えるため、諸藩などに余分な米の備蓄を命じた制度は？',
+ 293:'1789年、旗本・御家人が札差に対して負っていた古い借金を帳消しにするなどした法令は？',
+ 294:'江戸で旗本・御家人の俸禄米を受け取って売却し、金融も行った商人は？',
+ 295:'1789年、国後島などでアイヌの人々が和人商人の扱いに抵抗した戦いは？',
+ 296:'米沢藩で倹約や産業振興などの藩政改革を進めた藩主は？',
+ 297:'熊本藩で財政再建や藩政改革を進め、「肥後の鳳凰」とも称された藩主は？',
+ 298:'江戸時代後期、幕府ではなく諸藩が自らの財政・行政を立て直すために行った改革の総称は？',
+ 299:'1792年、根室に来航して日本に通商を求めたロシアの使節は？',
+ 300:'江戸時代後期、ロシアに漂着した後、ラクスマンとともに帰国した日本人は？',
+ 301:'1804年に長崎に来航して通商を求めたロシアの使節は？',
+ 302:'1808年、イギリス艦が長崎港に侵入した事件は？',
+ 303:'1825年、近づく外国船を砲撃して追い払うよう幕府が命じた法令は？',
+ 304:'1837年、日本人漂流民を送り届けようとしたアメリカ商船が幕府側から砲撃を受けた事件は？',
+ 305:'1839年、幕府の異国船打払令などを批判した渡辺崋山や高野長英らが処罰された事件は？',
+ 306:'幕府の異国船打払令などを「慎機論」で批判し、蛮社の獄で処罰された蘭学者・元田原藩家老は？',
+ 307:'幕府の異国船打払令を「夢物語」で批判し、蛮社の獄で処罰された蘭学者は？',
+ 308:'江戸後期の水戸藩主で、内外の危機に対する海防強化を唱えた人物は？',
+ 312:'1843年、江戸・大坂周辺の大名領などを幕府の直轄地にしようとして出した命令は？',
+ 313:'天保の改革で江戸へ流入した農民などを農村へ戻そうとした政策は？',
+ 314:'石田梅岩に始まり、町人などに職業への誇りや生活道徳を説いた学問は？',
+ 315:'「万葉考」を著し、万葉集などの研究を通して国学を発展させた学者は？',
+ 316:'古い書物を広く収集し「群書類従」を編纂した江戸時代の学者は？',
+ 318:'「解体新書」の翻訳に参加し、後にその苦労を「蘭学事始」に記した蘭学者は？',
+ 319:'オランダ語の解読を中心となって進め、1774年の「解体新書」刊行時には序文・訳者名に名を出さなかった蘭学者は？',
+ 320:'エレキテルの修復、寒暖計の製作などで知られる江戸時代の学者は？',
+ 321:'全国各地を実測し、正確な日本全図の作成を進めた測量家は？',
+ 322:'「自然真営道」を著し、人々が平等に農耕を行う社会を理想とした思想家は？',
+ 323:'1838年に緒方洪庵が大坂で開いた、蘭学・医学の私塾は？',
+ 324:'1824年にシーボルトが長崎郊外に開いた医学・蘭学の塾は？',
+ 329:'絵画的な俳句をよみ、文人画家としても活躍した江戸中期の俳人は？',
+ 330:'農民の生活や弱いものへの共感をよんだ、「おらが春」で知られる俳人は？',
+ 331:'江戸時代後期、世の中や政治を風刺した短い詩歌の組み合わせは？',
+ 332:'浮世絵の中でも鈴木春信らの時代に完成した多色木版刷りの版画は？',
+ 337:'19世紀後半、日本の浮世絵などがヨーロッパの美術家に影響を及ぼした現象は？',
+ 338:'江戸時代、全国の人々が三重県の神宮への参詣を目的に出かけた旅は？'
+};
+function quizNormalizeChoice(t){return String(t||'').normalize('NFKC').replace(/[（(].*?[)）]/g,'').replace(/[\s・]/g,'')}
+function quizCompatible(d,x){
+ if(!x||x.id===d.id)return false;
+ let a=quizNormalizeChoice(d.t), b=quizNormalizeChoice(x.t);
+ if(!a||!b||a===b)return false;
+ if((d.id===64||d.id===112)&&(x.id===64||x.id===112))return false;
+ return true
+}
+function quizDifficultyOptions(d){
+ const ids=quizNarrow[d.id]||[];
+ const fromPools=(quizPoolById.get(d.id)||[]).flatMap(g=>g.ids);
+ const selected=[],names=new Set([quizNormalizeChoice(d.t)]);
+ for(const id of [...ids,...fromPools]){
+  const x=quizOptionById(id);
+  if(!quizCompatible(d,x)||names.has(quizNormalizeChoice(x.t)))continue;
+  selected.push(x);names.add(quizNormalizeChoice(x.t));if(selected.length===3)break
+ }
+ // Every current item has a curated exact set; fallback only covers future data.
+ if(selected.length!==3){const more=data.filter(x=>x.c===d.c&&quizCompatible(d,x)).sort((a,b)=>Number(b.u===d.u)-Number(a.u===d.u)||Math.abs(a.id-d.id)-Math.abs(b.id-d.id));for(const x of more){if(names.has(quizNormalizeChoice(x.t)))continue;selected.push(x);names.add(quizNormalizeChoice(x.t));if(selected.length===3)break}}
+ return [d,...selected]
+}
+function quiz31Prompt(d){return quizPromptOverrides[d.id]||d.q.replace(/[。？?]$/,'')+'は？'}
+
+function prompt4(d){return quizPromptOverrides[d.id]||d.q.replace(/[。？?]$/,"")+"は？"}
+
+function quiz31StatRow(level,id){
+ const r=st.quizQuestionStats?.[level]?.[id],lastLegacy=level==='advanced'?st.advancedQuiz?.last?.[id]:(st.quizLastAnswers?.[id]??st.listAnswers?.[id]);
+ const legacy=level==='advanced'?(typeof lastLegacy==='boolean'?lastLegacy:null):(typeof lastLegacy==='number'?lastLegacy===id:null);
+ return {attempts:Number.isFinite(r?.attempts)?r.attempts:0,correct:Number.isFinite(r?.correct)?r.correct:0,last:typeof r?.last==='boolean'?r.last:legacy,prior:typeof r?.prior==='boolean'?r.prior:null};
+}
+
+// Offline asynchronous friend challenge, versioned and independent of ordinary study records.
+// Load after data, prompt4, quizDifficultyOptions, advancedBank, then call friendChallenge36Init().
+const friendChallenge36 = (() => {
+  'use strict';
+  const VERSION='1', KEY='pr2-kindai-friend-challenge36-v1', COUNT=[5,10,20], LEVELS=['basic','advanced','mixed'];
+  const labels={basic:'基本',advanced:'上級',mixed:'基本＋上級'};
+  const $=s=>document.querySelector(s);
+  const escape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function digest(v){let n=2166136261;let x=String(v);for(let i=0;i<x.length;i++)n=Math.imul(n^x.charCodeAt(i),16777619);return(n>>>0).toString(36)}
+  function rng(seed){let v=seed>>>0;return()=>{v=(v+0x6D2B79F5)>>>0;let t=v;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
+  function shuffled(xs,rand){let a=[...xs];for(let i=a.length-1;i>0;i--){let j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+  function randomSeed(){try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]}catch{return Math.floor(Math.random()*4294967296)>>>0}}
+  function bankKeys(level){
+    const keys=[];
+    if(level!=='advanced')for(const item of data)if(Number.isInteger(item.id)&&item.id>=0)keys.push('b'+item.id);
+    if(level!=='basic')for(const item of advancedBank)if(Number.isInteger(item.id)&&item.id>=0)keys.push('a'+item.id);
+    return keys;
+  }
+  function getQuestion(key){
+    if(!/^[ab](0|[1-9]\d{0,4})$/.test(key))return null;
+    const id=Number(key.slice(1));
+    if(key[0]==='a'){
+      const q=advancedBank.find(x=>x.id===id);
+      if(!q||!Array.isArray(q.answers)||q.answers.length!==4)return null;
+      return {key,question:String(q.question),options:q.answers.map(String),correct:0,explanation:String(q.explanation||'')};
+    }
+    const d=data.find(x=>x.id===id);if(!d)return null;
+    const choices=quizDifficultyOptions(d);
+    const correct=choices.findIndex(x=>x.id===d.id);
+    if(choices.length!==4||correct===-1||new Set(choices.map(x=>x.t)).size!==4)return null;
+    return {key,question:String(prompt4(d)),options:choices.map(x=>String(x.t)),correct,explanation:String(d.e||'')};
+  }
+  function resolve(seed,keys){
+    const rand=rng(seed),out=[];
+    for(const key of keys){
+      const q=getQuestion(key);if(!q||new Set(q.options).size!==4)return null;
+      const order=shuffled([0,1,2,3],rand);
+      out.push({...q,options:order.map(i=>q.options[i]),correct:order.indexOf(q.correct)});
+    }
+    return out;
+  }
+  function checksum(questions){return digest(JSON.stringify(questions.map(q=>[q.key,q.question,q.options,q.correct])))}
+  function makeCode(level,count,seed=randomSeed()){
+    if(!LEVELS.includes(level)||!COUNT.includes(count))return null;
+    const pool=bankKeys(level);if(pool.length<count)return null;
+    // Mixed rounds intentionally include both types, even in five-question matches.
+    const keys=level==='mixed'
+      ?shuffled([...shuffled(pool.filter(x=>x[0]==='b'),rng(seed^0x2c5d2193)).slice(0,Math.ceil(count/2)),...shuffled(pool.filter(x=>x[0]==='a'),rng(seed^0x85ebca6b)).slice(0,Math.floor(count/2))],rng(seed^0x83d2e579))
+      :shuffled(pool,rng(seed^0x5f3759df)).slice(0,count);
+    const questions=resolve(seed,keys);if(!questions)return null;
+    return [VERSION,seed.toString(36),keys.join(','),checksum(questions)].join('.');
+  }
+  function parseCode(code){
+    if(typeof code!=='string'||code.length>240||!/^[0-9a-z.,]+$/.test(code))return null;
+    const p=code.split('.');if(p.length!==4||p[0]!==VERSION||!/^[0-9a-z]{1,7}$/.test(p[1])||!/^[0-9a-z]{1,7}$/.test(p[3]))return null;
+    const seed=parseInt(p[1],36);if(!Number.isInteger(seed)||seed<0||seed>4294967295||seed.toString(36)!==p[1])return null;
+    const keys=p[2].split(',');if(!COUNT.includes(keys.length)||new Set(keys).size!==keys.length)return null;
+    const questions=resolve(seed,keys);if(!questions||checksum(questions)!==p[3])return null;
+    const advanced=keys.every(x=>x[0]==='a'),basic=keys.every(x=>x[0]==='b');
+    return{code,seed,questions,level:advanced?'advanced':basic?'basic':'mixed'};
+  }
+  function parseAnswers(s,count){
+    if(typeof s!=='string'||s.length!==count||!/^[0-3]+$/.test(s))return null;
+    return[...s].map(Number)
+  }
+  function score(challenge,answers){return answers.reduce((n,a,i)=>n+(a===challenge.questions[i]?.correct?1:0),0)}
+  function parseHash(hash){
+    if(typeof hash!=='string'||hash.length>340)return{error:'対戦リンクが正しくありません。'};
+    let value=hash.replace(/^#/,'');if(!value)return{};
+    if(!value.startsWith('challenge='))return{};
+    const q=new URLSearchParams(value);
+    if([...q.keys()].some(k=>k!=='challenge'&&k!=='result'&&k!=='ms')||q.getAll('challenge').length!==1||q.getAll('result').length>1||q.getAll('ms').length>1||q.has('ms')&&!q.has('result'))return{error:'対戦リンクが正しくありません。'};
+    const challenge=parseCode(q.get('challenge'));
+    if(!challenge)return{error:'対戦リンクが無効か、問題の内容が更新されました。新しい対戦を作ってください。'};
+    let opponent=null;
+    if(q.has('result')){opponent=parseAnswers(q.get('result'),challenge.questions.length);if(!opponent)return{error:'結果リンクが正しくありません。',challenge};}
+    const ms=q.get('ms'),opponentMs=ms!==null&&/^\d{1,8}$/.test(ms)&&+ms<=86400000?+ms:null;
+    if(ms!==null&&opponentMs===null)return{error:'回答時間の記録が正しくありません。',challenge};
+    return{challenge,opponent,opponentMs};
+  }
+  function getStore(){
+    try{const raw=JSON.parse(localStorage.getItem(KEY)||'{}');return raw&&typeof raw==='object'&&!Array.isArray(raw)?raw:{}}catch{return{}}
+  }
+  let state={mode:'basic',count:10,challenge:null,opponent:null,answers:[],phase:'setup',error:'',notice:'',reveal:false,totalMs:0,pendingMs:0,trackingSince:null,opponentMs:null},initialized=false,copyCounter=0,active=false;
+  function savedAnswers(code,count){const s=getStore(),v=s[code];if(!v||typeof v.answers!=='string'||v.answers.length>count||!/^[0-3]*$/.test(v.answers))return[];return[...v.answers].map(Number)}
+  const MAX_MS=86400000;
+  function pauseTimer(){if(state.trackingSince!==null){state.pendingMs=Math.min(MAX_MS,state.pendingMs+Math.max(0,performance.now()-state.trackingSince));state.trackingSince=null}}
+  function startTimer(){if(active&&state.phase==='play'&&document.visibilityState==='visible'&&state.trackingSince===null)state.trackingSince=performance.now()}
+  function setActive(v){pauseTimer();active=!!v;if(state.phase==='play')save();startTimer()}
+  function secText(ms){return ms===null?'記録なし':(Math.round(ms/100)/10).toFixed(1)+'秒'}
+  function save(){
+    if(!state.challenge)return;
+    try{const s=getStore();s[state.challenge.code]={answers:state.answers.join(''),at:Date.now(),totalMs:state.totalMs,pendingMs:Math.round(state.pendingMs)};const ordered=Object.entries(s).filter(([k,v])=>k.length<240&&v&&typeof v.at==='number'&&typeof v.answers==='string').sort((a,b)=>b[1].at-a[1].at).slice(0,12);localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(ordered)))}catch{}
+  }
+  function readHash(){
+    pauseTimer();if(state.challenge&&state.phase==='play')save();const parsed=parseHash(location.hash);
+    state.error=parsed.error||'';
+    state.opponent=parsed.opponent||null;state.opponentMs=parsed.opponentMs??null;state.totalMs=0;state.pendingMs=0;state.trackingSince=null;state.notice='';state.reveal=false;
+    if(parsed.challenge){
+      state.challenge=parsed.challenge;state.mode=parsed.challenge.level;state.count=parsed.challenge.questions.length;state.answers=savedAnswers(parsed.challenge.code,state.count);const old=getStore()[parsed.challenge.code],ms=old?.totalMs;state.totalMs=Number.isFinite(ms)&&ms>=0&&ms<=MAX_MS?Math.round(ms):state.answers.length?null:0;state.pendingMs=Number.isFinite(old?.pendingMs)&&old.pendingMs>=0&&old.pendingMs<=MAX_MS?old.pendingMs:0;
+      state.phase=state.answers.length===state.count?'result':state.answers.length?'play':'ready';
+    }else{state.challenge=null;state.answers=[];state.phase='setup'}
+    startTimer();
+  }
+  function setHash(c){
+    try{const u=new URL(location.href);u.hash=c?'challenge='+c:'';history.replaceState(history.state,'',u.href)}catch{}
+  }
+  function link(result=false){const u=new URL(location.href);u.hash='challenge='+state.challenge.code+(result?'&result='+state.answers.join('')+(state.totalMs!==null?'&ms='+Math.round(state.totalMs):''):'');return u.href}
+  function linkRow(kind,text){
+    return '<div class="fc36-share"><label for="fc36-link-'+kind+'">'+escape(text)+'</label><div class="fc36-share-row"><input readonly aria-label="'+escape(text)+'" id="fc36-link-'+kind+'" value="'+escape(link(kind==='result'))+'"><button type="button" data-fc-copy="'+kind+'">コピー</button></div></div>';
+  }
+  function resetButton(){return '<button type="button" class="fc36-secondary" data-fc-action="new">新しい対戦を作る</button>'}
+  function playButton(){return '<button type="button" class="fc36-primary" data-fc-action="play">'+(state.answers.length?'対戦を続ける':'対戦スタート')+'</button>'}
+  function view(){
+    let html='<section class="fc36"><header class="fc36-header"><span class="fc36-eyebrow">友達と競う</span><h2>同じ問題で対戦</h2><p>同じ問題・同じ選択肢順で挑戦し、正解数を比べよう。</p></header>';
+    if(state.error)html+='<p role="alert" class="fc36-alert">'+escape(state.error)+'</p>';
+    if(state.phase==='setup'){
+      html+='<section class="fc36-card"><h3>新しい対戦</h3><p class="fc36-sub">問題数と難易度を選んで、友達に送る招待リンクを作成します。</p><div class="fc36-config"><fieldset><legend>難易度</legend><div class="fc36-choice-grid">'+LEVELS.map(x=>'<button type="button" data-fc-level="'+x+'" aria-pressed="'+(state.mode===x)+'">'+labels[x]+'</button>').join('')+'</div></fieldset><fieldset><legend>問題数</legend><div class="fc36-choice-grid">'+COUNT.map(n=>'<button type="button" data-fc-count="'+n+'" aria-pressed="'+(state.count===n)+'">'+n+'問</button>').join('')+'</div></fieldset></div><button type="button" class="fc36-primary" data-fc-action="create">対戦リンクを作る</button></section>';
+    }else if(state.challenge){
+      let ch=state.challenge,n=ch.questions.length;
+      html+='<div class="fc36-meta"><span>'+labels[ch.level]+'</span><span>'+n+'問</span><span>1問1点</span></div>';
+      if(state.phase==='ready'){
+        html+='<section class="fc36-card"><h3>対戦の準備ができたよ！</h3><p>まず招待リンクを友達に送ろう。別々の時間に解いても、問題は同じです。'+(state.opponent?'相手の結果も読み込みました。自分の対戦を終えると比較できます。':'')+'</p>'+linkRow('invite','招待リンク')+playButton()+resetButton()+'</section>';
+      }else if(state.phase==='play'){
+        let i=state.answers.length,q=ch.questions[i];
+        if(!q){state.phase='result';return view()}
+        html+='<section class="fc36-card fc36-play"><div class="fc36-qmeta"><strong>第'+(i+1)+'問</strong><span>'+i+' / '+n+'問回答済み</span></div><div class="fc36-meter" role="progressbar" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+i+'"><i style="width:'+Math.floor(i*100/n)+'%"></i></div><h3>'+escape(q.question)+'</h3><div class="fc36-answers">'+q.options.map((o,j)=>'<button type="button" data-fc-answer="'+j+'"><span>'+String.fromCharCode(65+j)+'</span><span>'+escape(o)+'</span></button>').join('')+'</div><p class="fc36-sub">選択すると次の問題に進みます。答え合わせは最後にできます。</p><details><summary>招待リンクを確認</summary>'+linkRow('invite','招待リンク')+'</details>'+resetButton()+'</section>';
+      }else{
+        const yours=score(ch,state.answers),their=state.opponent!==null?score(ch,state.opponent):null;
+        const comparison=their===null?'友達から結果リンクを受け取ると比較できます。':yours===their?'同点！':yours>their?'あなたの勝ち！':'友達の勝ち！';
+        html+='<section class="fc36-card fc36-result"><h3>対戦結果</h3><div class="fc36-scores"><div><small>あなた</small><strong>'+yours+'<em> / '+n+'</em></strong><span class="fc36-total-time">回答時間 '+secText(state.totalMs)+'</span></div><div><small>友達</small><strong>'+(their===null?'—':their+'<em> / '+n+'</em>')+'</strong><span class="fc36-total-time">回答時間 '+(their===null?'—':secText(state.opponentMs))+'</span></div></div><p class="fc36-comparison">'+escape(comparison)+'</p>'+linkRow('result','友達に送る結果リンク')+linkRow('invite','同じ問題の招待リンク')+'<button type="button" data-fc-action="review" aria-expanded="'+state.reveal+'" class="fc36-secondary">'+(state.reveal?'答え合わせを閉じる':'答え合わせを見る')+'</button>'+resetButton()+'</section>';
+        if(state.reveal)html+='<section class="fc36-card"><h3>答え合わせ</h3>'+ch.questions.map((q,i)=>'<article class="fc36-review"><h4>Q'+(i+1)+'　'+escape(q.question)+'</h4><p class="'+(state.answers[i]===q.correct?'fc36-right':'fc36-wrong')+'"><b>あなた：</b>'+escape(q.options[state.answers[i]])+'</p><p><b>正解：</b>'+escape(q.options[q.correct])+'</p><p>'+escape(q.explanation)+'</p></article>').join('')+'</section>';
+      }
+    }
+    return html+'<p id="fc36-notice" class="fc36-notice" aria-live="polite">'+escape(state.notice)+'</p><footer class="fc36-foot">対戦結果はそれぞれの端末で採点し、リンクで共有します。リアルタイム対戦や本人確認・改ざん防止はありません。対戦記録は通常の社会の学習記録に影響しません。</footer></section>';
+  }
+  function render(){const root=$('#friend36-root');if(root)root.innerHTML=view()}
+  function announce(text){state.notice=text;const n=$('#fc36-notice');if(n)n.textContent=text}
+  async function copy(kind){
+    if(!state.challenge||!['invite','result'].includes(kind)||kind==='result'&&state.phase!=='result')return;
+    const text=link(kind==='result'),token=++copyCounter;
+    try{if(!navigator.clipboard?.writeText)throw Error('clipboard unavailable');await navigator.clipboard.writeText(text);if(token===copyCounter)announce('リンクをコピーしました。友達に送ってね。')}
+    catch{const input=$('#fc36-link-'+kind);if(input){input.focus();input.select();try{input.setSelectionRange(0,input.value.length)}catch{}}
+      try{if(document.execCommand?.('copy')){if(token===copyCounter)announce('リンクをコピーしました。友達に送ってね。');return}}catch{}
+      if(token===copyCounter)announce('リンクを選択しました。長押しでコピーしてね。')}
+  }
+  function click(e){
+    const root=$('#friend36-root'),b=e.target.closest?.('button');if(!root||!b||!root.contains(b)||b.disabled)return;
+    if(b.hasAttribute('data-fc-copy')){copy(b.dataset.fcCopy);return}
+    if(b.hasAttribute('data-fc-level')&&state.phase==='setup'&&LEVELS.includes(b.dataset.fcLevel)){state.mode=b.dataset.fcLevel;render();return}
+    if(b.hasAttribute('data-fc-count')&&state.phase==='setup'&&COUNT.includes(+b.dataset.fcCount)){state.count=+b.dataset.fcCount;render();return}
+    if(b.hasAttribute('data-fc-answer')&&state.phase==='play'){
+      let n=+b.dataset.fcAnswer;if(!Number.isInteger(n)||n<0||n>3||!state.challenge||state.answers.length>=state.count)return;
+      pauseTimer();if(state.totalMs!==null)state.totalMs=Math.min(MAX_MS,Math.round(state.totalMs+state.pendingMs));state.pendingMs=0;state.answers.push(n);if(state.answers.length===state.count)state.phase='result';save();render();startTimer();return
+    }
+    const action=b.dataset.fcAction;
+    if(action==='create'&&state.phase==='setup'){let code=makeCode(state.mode,state.count);let ch=code&&parseCode(code);if(!ch){state.error='問題の作成に失敗しました。もう一度試してください。';render();return}state.challenge=ch;state.answers=[];state.opponent=null;state.opponentMs=null;state.totalMs=0;state.pendingMs=0;state.trackingSince=null;state.phase='ready';state.error='';state.notice='';setHash(code);save();render()}
+    else if(action==='play'&&state.phase==='ready'){state.phase='play';render();startTimer()}
+    else if(action==='review'&&state.phase==='result'){state.reveal=!state.reveal;render()}
+    else if(action==='new'){if(state.phase==='play'&&state.answers.length&&!confirm('途中の対戦を離れますか？ 元のリンクを開けば続けられます。'))return;pauseTimer();if(state.challenge&&state.phase==='play')save();state.challenge=null;state.opponent=null;state.opponentMs=null;state.totalMs=0;state.pendingMs=0;state.answers=[];state.error='';state.notice='';state.reveal=false;state.phase='setup';setHash(null);render()}
+  }
+  function init(){if(!initialized){initialized=true;document.addEventListener('click',click);window.addEventListener('hashchange',()=>{readHash();render()});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')startTimer();else{pauseTimer();if(state.phase==='play')save()}});window.addEventListener('pagehide',()=>{pauseTimer();if(state.phase==='play')save()})}readHash();render()}
+  return{view,init,makeCode,parseCode,parseHash,score,parseAnswers,resolve,setActive};
+})();
+function friendChallenge36View(){return friendChallenge36.view()}
+function friendChallenge36Init(){friendChallenge36.init()}
+
+function friendChallenge36Active(v){friendChallenge36.setActive(v)}
+
+/* 友達との学習記録共有：公開する内容の選択と確認を経由し、集計値だけをURL断片に格納する。 */
+const friend36Defs={b:'基本4択クイズ',a:'上級4択クイズ',e:'確認テスト',f:'単語カード'};
+const friend36Fields=Object.keys(friend36Defs);
+let friend36State={selected:new Set(['b','a','e']),nick:'',consent:false,consentPayload:'',link:'',status:'',incoming:null,error:'',importText:''};
+const friend36Escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const friend36Int=(n,max=1000000)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
+const friend36LocalInt=(n,max=1000000)=>Number.isFinite(n)?Math.max(0,Math.min(max,Math.floor(n))):0;
+const friend36NameOkay=n=>typeof n==='string'&&n===n.trim()&&n.length>0&&n.length<=48&&[...n].length<=24&&!/[\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]/i.test(n);
+
+function friend36LocalQuiz(level,ids){
+ let attempts=0,correct=0;
+ if(!Array.isArray(ids)||typeof quiz31StatRow!=='function')return [0,0];
+ for(const q of ids){const r=quiz31StatRow(level,q.id),a=friend36LocalInt(r?.attempts),c=friend36LocalInt(r?.correct,a);attempts+=a;correct+=c;}
+ return [friend36LocalInt(attempts),friend36LocalInt(correct,Math.min(1000000,attempts))];
+}
+function friend36Self(){
+ const rows=typeof data!=='undefined'&&Array.isArray(data)?data:[],advanced=typeof advancedBank!=='undefined'&&Array.isArray(advancedBank)?advancedBank:[];
+ const total=typeof exam29Total!=='undefined'&&Number.isSafeInteger(exam29Total)&&exam29Total>0&&exam29Total<=10000?exam29Total:100;
+ const recs=(typeof exam29State!=='undefined'&&Array.isArray(exam29State.records)?exam29State.records:[])
+  .filter(r=>r&&Number.isFinite(r.at)&&friend36Int(r.score,total)).slice().sort((a,b)=>a.at-b.at);
+ const scores=recs.map(r=>r.score),count=friend36LocalInt(scores.length),last=count?scores[scores.length-1]:null,best=count?scores.reduce((m,v)=>Math.max(m,v),0):null;
+ const ids=new Set(rows.map(q=>q.id)),known=new Set((typeof st!=='undefined'&&Array.isArray(st.known)?st.known:[]).filter(id=>ids.has(id))),wrong=new Set((typeof st!=='undefined'&&Array.isArray(st.wrong)?st.wrong:[]).filter(id=>ids.has(id)&&!known.has(id)));
+ return {b:friend36LocalQuiz('basic',rows),a:friend36LocalQuiz('advanced',advanced),e:[count,last,best,total],f:[known.size,wrong.size,ids.size]};
+}
+/* 共有URLは自己申告の集計データ。未知のキーや不正な型・値はすべて拒否する。 */
+function friend36Validate(raw){
+ if(!raw||typeof raw!=='object'||Array.isArray(raw)||raw.v!==1)return null;
+ const allowed=new Set(['v','n',...friend36Fields]),keys=Object.keys(raw);
+ if(keys.some(k=>!allowed.has(k))||keys.length<2||!friend36Fields.some(k=>Object.prototype.hasOwnProperty.call(raw,k)))return null;
+ const clean={v:1};
+ if(Object.prototype.hasOwnProperty.call(raw,'n')){
+  if(!friend36NameOkay(raw.n))return null;
+  clean.n=raw.n;
+ }
+ for(const k of ['b','a']){
+  if(!Object.prototype.hasOwnProperty.call(raw,k))continue;
+  const a=raw[k];if(!Array.isArray(a)||a.length!==2||!friend36Int(a[0])||!friend36Int(a[1],a[0]))return null;
+  clean[k]=[a[0],a[1]];
+ }
+ if(Object.prototype.hasOwnProperty.call(raw,'e')){
+  const a=raw.e;
+  if(!Array.isArray(a)||a.length!==4||!friend36Int(a[0])||!friend36Int(a[3],10000)||a[3]===0)return null;
+  if(a[0]===0?(a[1]!==null||a[2]!==null):(!friend36Int(a[1],a[3])||!friend36Int(a[2],a[3])||a[1]>a[2]))return null;
+  clean.e=[a[0],a[1],a[2],a[3]];
+ }
+ if(Object.prototype.hasOwnProperty.call(raw,'f')){
+  const a=raw.f;if(!Array.isArray(a)||a.length!==3||!friend36Int(a[2],100000)||!friend36Int(a[0],a[2])||!friend36Int(a[1],a[2])||a[0]+a[1]>a[2])return null;
+  clean.f=[a[0],a[1],a[2]];
+ }
+ return clean;
+}
+function friend36Token(raw){
+ const payload=friend36Validate(raw);if(!payload)throw new Error('invalid');
+ const bytes=new TextEncoder().encode(JSON.stringify(payload));let chars='';
+ for(const b of bytes)chars+=String.fromCharCode(b);
+ return btoa(chars).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function friend36Decode(hash){
+ if(typeof hash!=='string'||hash.length>1600||!/^#friend-record=[A-Za-z0-9_-]{1,1585}$/.test(hash))return null;
+ try{
+  const token=hash.slice(15);if(token.length%4===1)return null;
+  const bin=atob(token.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-token.length%4)%4));
+  const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));
+  const raw=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+  return friend36Validate(raw);
+ }catch(e){return null}
+}
+function friend36ReadImport(value){
+ const v=String(value??'').trim();if(v.length>2000)return null;
+ if(v.startsWith('#'))return friend36Decode(v);
+ try{
+  const u=new URL(v,location.href);
+  if(u.origin!==location.origin||!['http:','https:'].includes(u.protocol)||!/(^|\/)battle\.html$/.test(u.pathname))return null;
+  return friend36Decode(u.hash);
+ }catch(e){return null}
+}
+function friendShare36InitHash(){
+ if(typeof location==='undefined'||!location.hash.startsWith('#friend-record='))return false;
+ friend36State.incoming=friend36Decode(location.hash);
+ friend36State.error=friend36State.incoming?'':'共有リンクを読み込めませんでした。友達に新しいリンクを送ってもらってね。';
+ return true;
+}
+function friend36Payload(){
+ const p={v:1},summary=friend36Self(),nick=friend36State.nick.trim();
+ if(nick){if(!friend36NameOkay(nick))return null;p.n=nick}
+ for(const k of friend36State.selected)if(friend36Fields.includes(k))p[k]=summary[k];
+ return friend36Validate(p);
+}
+function friend36Num(n){return n.toLocaleString('ja-JP')}
+function friend36Metrics(k,a){
+ if(k==='b'||k==='a')return [a[0]?friend36Num(a[1])+' / '+friend36Num(a[0])+'問正解 · '+Math.round(100*a[1]/a[0])+'%':'回答記録なし'];
+ if(k==='e')return a[0]?[friend36Num(a[0])+'回受験','最新 '+a[1]+' / '+a[3]+'点','最高 '+a[2]+' / '+a[3]+'点']:['受験記録なし'];
+ return ['覚えた '+friend36Num(a[0])+'語','苦手 '+friend36Num(a[1])+'語','全 '+friend36Num(a[2])+'語'];
+}
+function friend36MetricList(k,a){return friend36Metrics(k,a).map(x=>'<span>'+friend36Escape(x)+'</span>').join('')}
+function friend36Preview(){
+ const payload=friend36Payload();
+ if(!payload)return '<p class="friend36-muted">共有したい項目を選択してね。ニックネームは24文字以内にしてください。</p>';
+ const selected=friend36Fields.filter(k=>payload[k]);
+ return '<div class="friend36-preview-name">'+friend36Escape(payload.n||'ニックネームなし')+'</div>'+selected.map(k=>'<div class="friend36-preview-row"><b>'+friend36Defs[k]+'</b><div>'+friend36MetricList(k,payload[k])+'</div></div>').join('');
+}
+function friend36Compare(){
+ const p=friend36State.incoming;
+ if(!p)return '';
+ const me=friend36Self(),rows=friend36Fields.filter(k=>Object.prototype.hasOwnProperty.call(p,k));
+ const other=friend36Escape(p.n||'友達');
+ return '<div class="friend36-box friend36-comparison"><div class="friend36-box-head"><div><small>受け取った集計</small><h3>自分と友達の記録を比較</h3></div><button type="button" data-friend36="close" class="friend36-clear">閉じる</button></div><div class="friend36-table" role="table" aria-label="学習記録の比較"><div class="friend36-table-head" role="row"><span role="columnheader">項目</span><span role="columnheader">自分</span><span role="columnheader">'+other+'</span></div>'+rows.map(k=>'<div class="friend36-comparison-row" role="row"><b role="rowheader">'+friend36Defs[k]+'</b><div role="cell">'+friend36MetricList(k,me[k])+'</div><div role="cell">'+friend36MetricList(k,p[k])+'</div></div>').join('')+'</div><p class="friend36-muted">共有された時点の集計です。本人の任意共有・自己申告で、ライブ同期や成績の証明ではありません。</p></div>';
+}
+function friend36LinkHtml(){
+ if(!friend36State.link)return '';
+ return '<div class="friend36-link"><label for="friend36-url">共有リンク（この文字列を受け取った人が記録を見られます）</label><input id="friend36-url" type="url" readonly value="'+friend36Escape(friend36State.link)+'" spellcheck="false"><div class="friend36-buttons"><button type="button" data-friend36="copy">リンクをコピー</button><button type="button" data-friend36="share" class="friend36-primary">共有メニュー</button></div><p class="friend36-muted">一度送ったリンクは取り消せません。知らない人に転送しないよう、友達に伝えてね。</p></div>';
+}
+function friendShare36View(){
+ // If other study activity changed these totals since the consent, require a new preview confirmation.
+ if(friend36State.consent&&friend36State.consentPayload!==JSON.stringify(friend36Payload())){friend36State.consent=false;friend36State.consentPayload='';friend36State.link='';friend36State.status='集計が変わったので、新しい内容を確認してね。';}
+ const checkboxRows=friend36Fields.map(k=>'<label class="friend36-choice"><input type="checkbox" data-friend36-field="'+k+'" '+(friend36State.selected.has(k)?'checked':'')+'><span><b>'+friend36Defs[k]+'</b><small>'+((k==='b'||k==='a')?'回答数・正解数（問題別記録の集計）':k==='e'?'受験回数・最新点・最高点':'覚えた語句数・苦手語句数')+'</small></span></label>').join('');
+ const enabled=!!friend36Payload()&&friend36State.consent;
+ return '<section id="friend-share36" class="friend36-wrap"><h2>友達と学習記録を共有</h2><p class="sub">送るのは選んだ集計だけ。アカウント登録やサーバー保存は不要だよ。</p>'+friend36Compare()+
+ '<div class="friend36-box"><h3>友達に自分の記録を送る</h3><p class="friend36-muted">共有リンクに成績を入れます。個別の回答・テストの記述・正解履歴などは含めません。共有しなければ他の人には見えません。</p><label class="friend36-label" for="friend36-nickname">ニックネーム（任意）</label><input class="friend36-input" id="friend36-nickname" type="text" value="'+friend36Escape(friend36State.nick)+'" placeholder="入力しなくてもOK" maxlength="48" autocomplete="off" spellcheck="false"><fieldset class="friend36-fields"><legend>共有する項目</legend>'+checkboxRows+'</fieldset>'+
+ '<div class="friend36-preview"><b>友達に表示される内容</b><div id="friend36-preview-content">'+friend36Preview()+'</div></div><label class="friend36-consent"><input id="friend36-consent" type="checkbox" '+(friend36State.consent?'checked':'')+'><span>上の内容を、リンクを受け取る友達に共有してよいことを確認しました。</span></label><button id="friend36-create" type="button" class="friend36-primary friend36-create" data-friend36="create" '+(enabled?'':'disabled')+'>共有リンクを作成</button><div id="friend36-link-area">'+friend36LinkHtml()+'</div><p id="friend36-status" class="friend36-status" role="status" aria-live="polite">'+friend36Escape(friend36State.status)+'</p></div>'+
+ '<div class="friend36-box"><h3>友達の記録を見る</h3><p class="friend36-muted">友達から届いたリンクを開くか、ここに貼り付けると、自分の記録と比較できます。</p><label class="friend36-label" for="friend36-import">友達から届いた共有リンク</label><input class="friend36-input" id="friend36-import" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="2000" placeholder="共有リンクを貼り付け" value="'+friend36Escape(friend36State.importText)+'"><button type="button" data-friend36="import" class="friend36-import">比較する</button><div id="friend36-error" class="friend36-error" role="status" aria-live="polite">'+friend36Escape(friend36State.error)+'</div></div></section>';
+}
+function friend36Render(){
+ const el=document.getElementById('friend-share36');if(el)el.outerHTML=friendShare36View();
+}
+function friend36Paint(){
+ const preview=document.getElementById('friend36-preview-content');if(preview)preview.innerHTML=friend36Preview();
+ const consent=document.getElementById('friend36-consent');if(consent)consent.checked=friend36State.consent;
+ const create=document.getElementById('friend36-create');if(create)create.disabled=!friend36State.consent||!friend36Payload();
+ const link=document.getElementById('friend36-link-area');if(link)link.innerHTML=friend36LinkHtml();
+ const status=document.getElementById('friend36-status');if(status)status.textContent=friend36State.status;
+}
+function friend36Invalidate(){
+ friend36State.consent=false;friend36State.consentPayload='';friend36State.link='';friend36State.status='';friend36Paint();
+}
+function friend36Create(){
+ if(!friend36State.consent)return;
+ const p=friend36Payload();if(!p)return;
+ if(friend36State.consentPayload!==JSON.stringify(p)){friend36Invalidate();friend36Status('集計が変わったので、新しい内容を確認してね。');return;}
+ try{
+  if(!['http:','https:'].includes(location.protocol))throw new Error('offline');
+  const u=new URL('battle.html',location.href);u.search='';u.hash='friend-record='+friend36Token(p);
+  friend36State.link=u.href;friend36State.status='共有リンクを作成したよ。まだ誰にも送信していません。';
+ }catch(e){friend36State.link='';friend36State.status='共有リンクを作成できませんでした。公開ページを開いてもう一度試してね。'}
+ friend36Paint();
+}
+function friend36CopyFallback(){
+ const el=document.getElementById('friend36-url');if(!el)return false;
+ el.focus();el.select();try{el.setSelectionRange(0,el.value.length)}catch(e){}
+ try{return document.execCommand('copy')}catch(e){return false}
+}
+function friend36Status(s){friend36State.status=s;const el=document.getElementById('friend36-status');if(el)el.textContent=s}
+async function friend36Copy(){
+ const link=friend36State.link;if(!link)return;
+ let ok=false;
+ try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(link);ok=true}}catch(e){}
+ if(!ok)ok=friend36CopyFallback();
+ friend36Status(ok?'共有リンクをコピーしたよ。友達に送ってね。':'リンクの欄を選択したよ。長押ししてコピーしてね。');
+}
+async function friend36Share(){
+ if(!friend36State.link)return;
+ if(typeof navigator.share==='function'){
+  try{await navigator.share({title:'学習記録を共有',text:'自分と友達の学習記録を比べよう！',url:friend36State.link});friend36Status('共有メニューが閉じました。');return}catch(e){if(e?.name==='AbortError')return}
+ }
+ await friend36Copy();
+}
+document.addEventListener('input',e=>{
+ const el=e.target;if(!el.closest('#friend-share36'))return;
+ if(el.id==='friend36-nickname'){friend36State.nick=el.value;friend36Invalidate()}
+ else if(el.id==='friend36-import'){friend36State.importText=el.value;friend36State.error='';const err=document.getElementById('friend36-error');if(err)err.textContent='';}
+});
+document.addEventListener('change',e=>{
+ const el=e.target;if(!el.closest('#friend-share36'))return;
+ if(el.hasAttribute('data-friend36-field')){
+  const k=el.dataset.friend36Field;if(!friend36Fields.includes(k))return;
+  if(el.checked)friend36State.selected.add(k);else friend36State.selected.delete(k);
+  friend36Invalidate();
+ }else if(el.id==='friend36-consent'){
+  friend36State.consent=el.checked;friend36State.consentPayload=el.checked?JSON.stringify(friend36Payload()):'';friend36State.status='';
+  if(!el.checked)friend36State.link='';
+  friend36Paint();
+ }
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('#friend-share36 [data-friend36]');if(!b||b.disabled)return;
+ switch(b.dataset.friend36){
+  case 'create':friend36Create();break;
+  case 'copy':friend36Copy();break;
+  case 'share':friend36Share();break;
+  case 'import':{
+   const p=friend36ReadImport(friend36State.importText);
+   if(p){friend36State.incoming=p;friend36State.error='';friend36Render();document.querySelector('.friend36-comparison')?.scrollIntoView({behavior:'smooth',block:'start'})}
+   else{friend36State.error='共有リンクを読み込めませんでした。正しい学習記録のリンクを貼り付けてね。';const err=document.getElementById('friend36-error');if(err)err.textContent=friend36State.error;}
+   break;
+  }
+  case 'close':friend36State.incoming=null;friend36State.error='';friend36State.importText='';if(location.hash.startsWith('#friend-record='))try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}friend36Render();break;
+ }
+});
+window.addEventListener('hashchange',()=>{
+ if(friendShare36InitHash()){
+  friend36Render();
+  window.dispatchEvent(new CustomEvent('friend-record-ready'));
+ }
+});
+
+// Real-time, invitation-only rooms. Study data is never sent to the service.
+const live36=(()=>{
+ const API='https://kindai-friend-battle.y-lab-4568.chatgpt.site',KEY='pr2-kindai-online-battle-v1';
+ const $=s=>document.querySelector(s), codePattern=/^[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{10}$/;
+ let session=null,room=null,roomCode='',nickname='',level='basic',count=10,size=2,notice='',busy=false,online=true,pollTimer=null,active=false,offset=0,review=false,seenState='',epoch=0;
+ try{const s=JSON.parse(sessionStorage.getItem(KEY)||'null');if(s&&codePattern.test(s.code)&&/^[a-f0-9]{48}$/.test(s.token)){session=s;roomCode=s.code}}catch{}
+ function readInvite(){const m=location.hash.match(/^#room=([23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{10})$/);if(m){roomCode=m[1];if(session&&session.code!==roomCode){session=null;room=null;seenState=''}return true}return false}
+ function persist(){try{if(session)sessionStorage.setItem(KEY,JSON.stringify(session));else sessionStorage.removeItem(KEY)}catch{}}
+ function url(){const u=new URL(location.href);u.hash='room='+roomCode;return u.href}
+ function showNotice(s){notice=s;const n=$('#live36-notice');if(n)n.textContent=s}
+ function clock(){const e=$('#live36-clock');if(!e||!room)return;const t=Math.max(0,Math.ceil((room.deadline-Date.now()-offset)/1000));e.textContent=t+'秒';e.classList.toggle('urgent',t<=10)}
+ function statusText(){return online?'接続中':'再接続中…'}
+ // Server-measured durations. Missing or old records must not look like a 0-second answer.
+ function seconds(ms){return typeof ms==='number'&&Number.isFinite(ms)&&ms>=0?(ms/1000).toLocaleString('ja-JP',{minimumFractionDigits:1,maximumFractionDigits:1})+'秒':'—'}
+
+ function render(){
+  const root=$('#live36-root');if(!root)return;
+  if(!API){root.innerHTML='<section class="live36-card"><h3>リアルタイム対戦</h3><p>オンライン接続サービスの公開準備中です。同じ問題で競う対戦・記録共有は使えます。</p></section>';return}
+  const opts=(values,chosen,attr)=>values.map(([v,t])=>'<button type="button" '+attr+'="'+v+'" aria-pressed="'+(v===chosen)+'" '+(busy?'disabled':'')+'>'+esc(t)+'</button>').join('');
+  let h='<section class="live36-card"><div class="live36-head"><div><h2>リアルタイム対戦</h2><p class="battle-sub">同じ問題を同時に解いて、正解数を競う。2〜8人用・オンライン</p></div>'+(room?'<span class="live36-status">'+statusText()+'</span>':'')+'</div>';
+  if(!room||!session){
+   h+='<label class="live36-label">ニックネーム（任意）<input id="live36-name" maxlength="16" autocomplete="off" placeholder="プレイヤー" value="'+esc(nickname)+'"></label><div class="live36-grid"><section><h3>部屋を作る</h3><p class="battle-sub">人数・難易度・問題数を選択</p><div class="live36-player-label">最大参加人数</div><div class="live36-choice live36-sizes">'+opts(Array.from({length:7},(_,i)=>[i+2,(i+2)+'人']),size,'data-live36-size')+'</div><div class="live36-player-label">難易度</div><div class="live36-choice">'+opts([['basic','基本'],['advanced','上級']],level,'data-live36-level')+'</div><div class="live36-player-label">問題数</div><div class="live36-choice">'+opts([[5,'5問'],[10,'10問'],[20,'20問']],count,'data-live36-count')+'</div><button class="battle-primary" data-live36-act="create" '+(busy?'disabled':'')+'>部屋を作成する</button></section><section><h3>友達の部屋に入る</h3><label class="live36-label">招待コード<input id="live36-code" class="live36-code-input" maxlength="10" autocomplete="off" autocapitalize="characters" value="'+esc(roomCode)+'" placeholder="10文字のコード"></label><button class="battle-primary" data-live36-act="join" '+(busy?'disabled':'')+'>参加する</button>'+(session?'<button data-live36-act="resume" '+(busy?'disabled':'')+'>前の部屋に戻る</button>':'')+'</section></div><p class="battle-sub">招待コードを知っている人だけが参加。実名不要。対戦ルームは24時間で期限切れになります。通常の学習記録とは別です。</p>';
+  }else{
+   const me=room.me,players=Array.isArray(room.players)?room.players:[],joined=players.map((p,i)=>({p,i})).filter(x=>x.p);
+   const capacity=Number.isInteger(room.capacity)?Math.max(2,Math.min(8,room.capacity)):Math.max(2,players.length);
+   const scoreAt=i=>Number.isFinite(room.scores?.[i])?room.scores[i]:0,playerName=i=>players[i]?.name||'プレイヤー'+(i+1);
+   const answered=i=>!!room.submitted?.[i],waiting=joined.filter(x=>!answered(x.i)).length,totalAt=i=>seconds(room.totalMs?.[i]),timed=joined.some(x=>totalAt(x.i)!=='—');
+   const canStart=me===0&&joined.length>=2&&!busy;
+   h+='<div class="live36-participant-head"><b>参加者 '+joined.length+'人'+(room.phase==='lobby'?' / 最大'+capacity+'人':'')+'</b>'+(room.phase==='question'||room.phase==='reveal'?'<small>'+String(joined.length-waiting)+' / '+joined.length+'人回答済み</small>':'')+'</div>';
+   h+='<div class="live36-score">'+joined.map(({p,i})=>'<div class="live36-player'+(i===me?' live36-me':'')+'"><small><span class="live36-player-name">'+esc(playerName(i))+'</span>'+(i===me?'<span class="live36-you">あなた</span>':'')+(i===0?'<span class="live36-host">ホスト</span>':'')+'</small><div><b>'+scoreAt(i)+'</b><small> / '+room.count+'問</small></div>'+(room.phase!=='lobby'?'<span class="live36-player-time"><small>合計回答時間</small><b>'+totalAt(i)+'</b></span>':'')+(room.phase==='reveal'&&Array.isArray(room.question?.elapsedMs)?'<span class="live36-current-time">今回 '+seconds(room.question.elapsedMs[i])+'</span>':'')+(room.phase==='question'||room.phase==='reveal'?'<span class="live36-answer-status'+(answered(i)?' live36-submitted':'')+'">'+(answered(i)?'回答済み':room.phase==='reveal'?'未回答':'回答中…')+'</span>':'')+'</div>').join('')+'</div>'+(room.phase==='question'||room.phase==='reveal'?'<p class="live36-time-note">'+(timed?'回答時間は答え合わせ時に合計へ反映。時間切れは45秒として計算します。':'この対戦には回答時間の記録がありません。')+'</p>':'');
+   if(room.phase==='lobby'){
+    h+='<div class="live36-invite"><p>招待コード</p><strong>'+esc(room.code)+'</strong><div class="battle-actions"><button data-live36-act="copy">招待リンクをコピー</button><button data-live36-act="share">共有する</button></div><input id="live36-link" readonly value="'+esc(url())+'" aria-label="招待リンク"></div><p class="live36-wait">'+(joined.length===capacity?'全員そろったよ！':joined.length>=2?'対戦できるよ！ あと'+Math.max(0,capacity-joined.length)+'人参加できます。':'友達の参加を待っています…')+'</p>'+(me===0?'<button data-live36-act="start" class="battle-primary" '+(!canStart?'disabled':'')+'>対戦スタート（'+joined.length+'人）</button><p class="battle-sub">2人以上ならいつでも開始できます。開始後は新しい参加者を追加できません。</p>':'<p class="battle-sub">部屋を作った友達が開始すると、自動で問題が表示されます。</p>');
+   }else if(room.phase==='question'||room.phase==='reveal'){
+    const q=room.question,revealed=room.phase==='reveal';
+    h+='<div class="live36-qmeta"><b>第'+room.index+'問 / '+room.count+'</b><span id="live36-clock"></span></div><div class="live36-progress"><i style="width:'+room.index/room.count*100+'%"></i></div><h3 class="live36-question">'+esc(q.text)+'</h3><div class="live36-answers">'+q.options.map((x,i)=>{const picked=room.mine===i,cls=revealed&&q.correct===i?' right':revealed&&picked?' wrong':picked?' picked':'';return '<button class="live36-answer'+cls+'" data-live36-answer="'+i+'" '+(revealed||answered(me)||busy?'disabled':'')+'><span>'+String.fromCharCode(65+i)+'</span>'+esc(x)+'</button>'}).join('')+'</div>';
+    if(revealed)h+='<div class="live36-feedback"><b>'+(room.mine===q.correct?'○ 正解！':room.mine===null?'時間切れ':'× 不正解')+'</b><p>正解：'+esc(q.options[q.correct])+'</p><p>'+esc(q.explanation)+'</p><small>まもなく次の問題へ</small></div>';else h+='<div class="live36-wait">'+(answered(me)?waiting?'回答済み。残り'+waiting+'人の回答を待っています…':'全員回答済み！':'45秒以内に回答しよう（'+(joined.length-waiting)+' / '+joined.length+'人回答済み）')+'</div>';
+   }else if(room.phase==='finished'){
+    const ranking=joined.map(({i})=>({i,score:scoreAt(i)})).sort((a,b)=>b.score-a.score||a.i-b.i);
+    ranking.forEach((x,i)=>{x.rank=i&&ranking[i-1].score===x.score?ranking[i-1].rank:i+1;x.tied=ranking.filter(y=>y.score===x.score).length>1});
+    const mine=ranking.find(x=>x.i===me)||{rank:ranking.length,score:scoreAt(me),tied:false};
+    const headline=ranking.length===2?(mine.tied?'引き分け！':mine.rank===1?'あなたの勝ち！':'友達の勝ち！'):(mine.rank===1?(mine.tied?'あなたが同点1位！':'あなたが1位！'):'あなたは第'+mine.rank+'位'+(mine.tied?'タイ':'')+'！');
+    h+='<div class="live36-final"><h3>'+headline+'</h3><p>'+mine.score+' / '+room.count+'問正解</p><p class="live36-own-time">あなたの合計回答時間 <strong>'+totalAt(me)+'</strong></p><div class="live36-ranking" role="list" aria-label="対戦順位">'+ranking.map(x=>'<div role="listitem" class="live36-rank-row'+(x.i===me?' live36-rank-me':'')+'"><b>'+x.rank+'位'+(x.tied?'タイ':'')+'</b><span>'+esc(playerName(x.i))+(x.i===me?' <small>あなた</small>':'')+'</span><div class="live36-rank-metrics"><strong>'+x.score+'問</strong><small>合計 '+totalAt(x.i)+'</small></div></div>').join('')+'</div><p class="live36-time-note">'+(timed?'回答時間は問題開始から回答までの合計（時間切れは45秒）。解説・待ち時間は含まず、順位は正解数だけで決まります。':'この対戦には回答時間の記録がありません。順位は正解数だけで決まります。')+'</p><button data-live36-act="review" aria-expanded="'+review+'">'+(review?'答え合わせを閉じる':'答え合わせを見る')+'</button></div>';
+    if(review)h+='<div class="live36-review">'+(room.history||[]).map(x=>{const answer=i=>Number.isInteger(x.answers?.[i])?x.options[x.answers[i]]:'未回答';return '<article><b>問'+x.number+'　'+(x.marks?.[me]?'○':x.answers?.[me]==null?'未回答':'×')+'</b><h4>'+esc(x.question)+'</h4><div class="live36-mark-list" aria-label="参加者ごとの解答結果">'+joined.map(({i})=>'<span class="live36-mark'+(x.marks?.[i]?' right':x.answers?.[i]==null?' skipped':' wrong')+'"><b>'+esc(playerName(i))+(i===me?'（自分）':'')+'</b><small>'+ (x.marks?.[i]?'○ 正解':x.answers?.[i]==null?'― 未回答':'× 不正解')+'</small>'+(Array.isArray(x.elapsedMs)?'<span class="live36-mark-time">'+seconds(x.elapsedMs[i])+'</span>':'')+'</span>').join('')+'</div><p>あなた：'+esc(answer(me))+'</p><p>正解：'+esc(x.options[x.correct])+'</p><p>'+esc(x.explanation)+'</p></article>'}).join('')+'</div>';
+   }else h+='<p class="live36-wait">部屋は閉じられました。</p>';
+   h+='<div class="battle-actions live36-bottom"><button data-live36-act="leave">'+(room.phase==='finished'||room.phase==='closed'?'新しい対戦へ':'退出する')+'</button>'+(room.me===0&&room.phase!=='closed'?'<button data-live36-act="close">部屋を閉じる</button>':'')+'</div>';
+  }
+  root.innerHTML=h+'<p id="live36-notice" role="status" class="live36-notice">'+esc(notice)+'</p></section>';clock()
+ }
+ async function request(action,body,timeout=9000){
+  const controller=new AbortController(),t=setTimeout(()=>controller.abort(),timeout);
+  try{const r=await fetch(API+'/api/'+action,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(body),signal:controller.signal,referrerPolicy:'no-referrer'});const data=await r.json().catch(()=>({error:'接続サービスから応答がありません。'}));if(!r.ok||data.error){const err=new Error(data.error||'接続に失敗しました。');err.status=r.status;throw err}return data}finally{clearTimeout(t)}
+ }
+ function apply(response,change=true){
+  const r=response.room;if(!r||!codePattern.test(r.code))throw Error('接続情報が不正です。');
+  if(response.token){session={code:r.code,token:response.token};persist()}
+  offset=r.serverNow-Date.now();
+  const sig=JSON.stringify({...r,serverNow:0});room=r;roomCode=r.code;
+  if(sig!==seenState||change){seenState=sig;render()}else clock();
+ }
+ async function act(action,extra={}){
+  if(busy)return;busy=true;notice='';const version=++epoch;render();
+  try{const b=action==='create'?{name:nickname,level,count,size}:action==='join'?{name:nickname,code:roomCode}:{...session,...extra};
+   const r=await request(action==='resume'?'state':action,b);
+   if(version!==epoch)return;online=true;busy=false;apply(r);
+   if(action==='create'||action==='join'){try{history.replaceState(history.state,'',url())}catch{}}
+   schedule();
+  }catch(e){if(version!==epoch)return;busy=false;online=false;notice=e.message||'接続できません。ネット接続を確認してください。';if(e.status===404&&session){session=null;room=null;persist()}render();schedule()}
+ }
+ async function poll(){
+  if(!active||!session||busy||!room||['finished','closed'].includes(room.phase))return schedule();
+  const version=epoch;
+  try{const r=await request('state',session,6000);if(version===epoch){const was=online;online=true;apply(r,!was);if(!was)showNotice('再接続しました。')}}
+  catch(e){if(version===epoch){online=false;if(e.status===404){session=null;room=null;persist();notice='部屋の有効期限が切れました。';render()}else showNotice('接続を確認しています…')}}
+  schedule()
+ }
+ function schedule(){clearTimeout(pollTimer);if(active&&session&&room&&!['finished','closed'].includes(room.phase))pollTimer=setTimeout(poll,1600)}
+ function leave(){epoch++;session=null;room=null;roomCode='';busy=false;review=false;notice='';seenState='';persist();clearTimeout(pollTimer);if(location.hash.startsWith('#room='))try{history.replaceState(history.state,'',location.pathname+location.search)}catch{}render()}
+ async function copy(share=false){let link=url();try{if(share&&navigator.share){await navigator.share({title:'歴史クイズ対戦',text:'一緒に歴史クイズをしよう！ 招待コード '+roomCode,url:link});return}if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(link);showNotice('招待リンクをコピーしました。友達に送ってね。')}catch(e){if(e.name==='AbortError')return;const el=$('#live36-link');el?.focus();el?.select();try{if(document.execCommand('copy')){showNotice('コピーしました。');return}}catch{}showNotice('リンクを選択しました。長押しでコピーしてね。')}}
+ document.addEventListener('input',e=>{if(e.target.id==='live36-name')nickname=e.target.value.slice(0,16);if(e.target.id==='live36-code'){roomCode=e.target.value.toUpperCase().replace(/[\s-]/g,'').slice(0,10);e.target.value=roomCode}});
+ document.addEventListener('click',e=>{const b=e.target.closest?.('#live36-root button');if(!b||b.disabled)return;const a=b.dataset.live36Act;if(b.dataset.live36Level){level=b.dataset.live36Level;render();return}if(b.dataset.live36Count){count=+b.dataset.live36Count;render();return}if(b.dataset.live36Size){size=Math.max(2,Math.min(8,+b.dataset.live36Size||2));render();return}if(b.dataset.live36Answer!==undefined){if(room?.phase==='question'&&!room.submitted[room.me])act('answer',{index:room.index,answer:+b.dataset.live36Answer});return}
+ if(a==='create')act('create');else if(a==='join'){if(!codePattern.test(roomCode))showNotice('招待コード（10文字）を確認してね。');else if(session?.code===roomCode)act('resume');else act('join')}else if(a==='resume')act('resume');else if(a==='start')act('start');else if(a==='copy')copy();else if(a==='share')copy(true);else if(a==='review'){review=!review;render()}else if(a==='leave'){if(!room||['finished','closed'].includes(room.phase)||confirm('この対戦から退出しますか？'))leave()}else if(a==='close'){if(confirm('部屋を閉じますか？ 友達も参加できなくなります。'))act('close')}});
+ setInterval(clock,250);
+ window.addEventListener('hashchange',()=>{if(readInvite()){render();window.dispatchEvent(new Event('friend-live-ready'))}});
+ readInvite();render();
+ return {activate(v){active=v;if(active&&session&&!room&&!busy&&API){act('resume')}else schedule()},readInvite,render};
+})();
+
+// Daily group challenge: no per-match link exchange. Each player chooses to participate once daily.
+const daily38=(()=>{
+ const API='https://kindai-friend-battle.y-lab-4568.chatgpt.site/api/friends/',KEY='pr2-kindai-friends-v1',TKEY='pr2-kindai-daily-clock-v1';
+ const $=s=>document.querySelector(s);let session=null,state=null,busy=false,active=false,consent=false,notice='',review=false,pastOpen=false,epoch=0,fetching=false,lastSig='',pending=0,since=null,clockKey='';
+ const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}},write=(k,v)=>{try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch{}};
+ function group(){const s=read(KEY);return s&&/^[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{10}$/.test(s.code)&&/^[a-f0-9]{48}$/.test(s.token)&&typeof s.me==='string'?s:null}
+ function auth(){return {code:session.code,token:session.token}}
+ function duration(ms){if(!Number.isFinite(ms))return '—';return (Math.round(ms/100)/10).toFixed(1)+'秒'}
+ function running(){return Boolean(active&&state?.question&&!busy&&document.visibilityState==='visible')}
+ function elapsed(){return Math.min(86400000,Math.max(0,pending+(since===null?0:performance.now()-since)))}
+ function pause(){if(since!==null){pending=elapsed();since=null}if(clockKey)write(TKEY,{key:clockKey,ms:Math.round(pending)})}
+ function resume(){if(running()&&since===null)since=performance.now()}
+ function updateClock(){const el=$('#daily38-elapsed');if(el&&state)el.textContent=duration(state.totalMs+elapsed());const reset=$('#daily38-reset');if(reset&&state){const left=Math.max(0,Math.ceil((state.resetAt-Date.now())/60000));reset.textContent=left?'次の更新まで '+Math.floor(left/60)+'時間'+(left%60)+'分':'新しい問題を準備中'}}
+ function setGroup(){const g=group(),changed=session?.token!==g?.token;if(changed){pause();epoch++;state=null;consent=false;review=false;pastOpen=false;lastSig='';clockKey='';pending=0;since=null}session=g;return changed}
+ async function call(action,body){
+  const c=new AbortController(),timer=setTimeout(()=>c.abort(),9000);
+  try{const r=await fetch(API+action,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify(body),signal:c.signal});const x=await r.json().catch(()=>({error:'接続サービスから応答がありません。'}));if(!r.ok||x.error){const e=new Error(x.error||'接続できませんでした。');e.status=r.status;throw e}return x}finally{clearTimeout(timer)}
+ }
+ function ordered(rows){return [...rows].sort((a,b)=>(b.score??-1)-(a.score??-1)||((a.totalMs??Infinity)-(b.totalMs??Infinity))||String(a.name).localeCompare(String(b.name),'ja'))}
+ function ranking(rows,count=10){
+  const list=ordered(rows);return '<div class="d38-scroll"><table class="d38-ranking"><thead><tr><th>順位</th><th>フレンド</th><th>正解数</th><th>回答時間</th></tr></thead><tbody>'+list.map(r=>{
+   const rank=r.score===null?'—':1+list.filter(x=>x.score!==null&&x.score>r.score).length,me=(r.id||r.member)===state.me;
+   return '<tr class="'+(me?'d38-me':'')+'"><td>'+rank+(rank!=='—'?'位':'')+'</td><th scope="row">'+esc(r.name)+(me?'<small>あなた</small>':'')+'</th><td>'+(r.score===null?'未完了':r.score+' / '+count)+'</td><td>'+duration(r.totalMs)+'</td></tr>'
+  }).join('')+'</tbody></table></div>';
+ }
+ function pastHtml(){
+  if(!state.past?.length)return '';
+  const days=[...new Set(state.past.map(r=>r.day))];
+  return '<details class="d38-card d38-past" '+(pastOpen?'open':'')+'><summary>過去6日間の対戦結果</summary>'+days.map(d=>'<h3>'+esc(d)+'</h3>'+ranking(state.past.filter(r=>r.day===d),10)).join('')+'</details>'
+ }
+ function render(){
+  const root=$('#daily38-root');if(!root)return;
+  if(!session){root.innerHTML='<section class="d38-card"><h2>デイリー対戦</h2><p>友達と一度フレンドコードでつながれば、毎日の対戦に招待リンクを送り直す必要はありません。</p><a class="d38-primary" href="./battle.html#friends">フレンドとつながる</a><p class="battle-sub">登録済みのフレンドグループに、毎日同じ問題が出るよ。誰でも好きな時間に1回挑戦できます。</p></section>';return}
+  let h='<section class="d38-card"><div class="d38-head"><div><span class="d38-badge">日本時間 毎日0時更新</span><h2>デイリー対戦</h2></div><button type="button" data-d38-act="refresh" '+(busy?'disabled':'')+'>更新</button></div>';
+  if(!state){h+='<p class="battle-sub">'+(busy?'接続中…':'今日の問題を読み込み中…')+'</p></section>';root.innerHTML=h+'<p role="status" id="daily38-notice" class="d38-notice">'+esc(notice)+'</p>';return}
+  h+='<p class="d38-date">'+esc(state.day)+' の対戦 <span id="daily38-reset"></span></p><div class="d38-summary"><span>基本5問＋上級5問</span><span>1日1回</span><span>同じ10問</span></div>';
+  if(!state.started){
+   h+='<p>好きな時間に始めよう。10問を解き終わると、その日の点数と合計回答時間がフレンドに表示されます。答え合わせは最後まで非表示です。</p><label class="d38-consent"><input type="checkbox" id="d38-consent" '+(consent?'checked':'')+'><span>この対戦の正解数・合計回答時間をフレンドグループに共有します。通常の学習記録は送信しません。</span></label><button class="d38-primary" data-d38-act="start" '+(!consent||busy?'disabled':'')+'>今日の対戦を始める</button>';
+  }else if(!state.finished&&state.question){
+   const q=state.question;h+='<div class="d38-qmeta"><b>問'+q.number+' / '+state.count+'</b><span>'+ (q.level==='advanced'?'上級':'基本')+'</span></div><div class="d38-track"><i style="width:'+Math.round(state.answered/state.count*100)+'%"></i></div><div class="d38-time">合計回答時間 <b id="daily38-elapsed">'+duration(state.totalMs+elapsed())+'</b></div><h3 class="d38-question">'+esc(q.text)+'</h3><div class="d38-answers">'+q.options.map((a,i)=>'<button type="button" data-d38-answer="'+i+'" '+(busy?'disabled':'')+'><span>'+String.fromCharCode(65+i)+'</span>'+esc(a)+'</button>').join('')+'</div><p class="battle-sub">回答すると次の問題に進みます。途中で閉じても、同じ日の続きから解けます。</p>';
+  }else if(state.finished){
+   h+='<div class="d38-finish"><span>今日の対戦 完了！</span><div><strong>'+state.score+'<small> / '+state.count+'問</small></strong><p>合計回答時間 <b>'+duration(state.totalMs)+'</b></p></div><p>今日の対戦は1回終了済み。次は午前0時に更新されます。</p><button data-d38-act="review" aria-expanded="'+review+'">'+(review?'答え合わせを閉じる':'答え合わせを見る')+'</button></div>';
+   if(review)h+='<div class="d38-review">'+(state.review||[]).map(q=>'<article><b class="'+(q.answer===q.correct?'right':'wrong')+'">問'+q.number+' '+(q.answer===q.correct?'○':'×')+'　'+duration(q.elapsedMs)+'</b><h4>'+esc(q.text)+'</h4><p>あなた：'+esc(q.options[q.answer])+'</p><p><b>正解：</b>'+esc(q.options[q.correct])+'</p><p>'+esc(q.explanation)+'</p></article>').join('')+'</div>';
+  }
+  h+='</section><section class="d38-card"><div class="d38-head"><div><h3>今日の順位表</h3><p class="battle-sub">終わった人の記録が自動で反映されます。同点は同順位。</p></div><span class="d38-badge">'+(state.leaderboard||[]).filter(r=>r.score!==null).length+'人完了</span></div>'+ranking(state.leaderboard||[],state.count)+'</section>'+pastHtml()+'<p class="battle-sub">回答時間はこの画面で答えるまでの時間の目安です。別のページに移動中の時間は含めません。順位は正解数で決まります。過去の結果は7日間表示されます。</p><p role="status" id="daily38-notice" class="d38-notice">'+esc(notice)+'</p>';
+  root.innerHTML=h;$('#daily38-root .d38-past')?.addEventListener('toggle',e=>{pastOpen=e.target.open});updateClock()
+ }
+ function apply(r){
+  if(!r||typeof r.day!=='string'||!Array.isArray(r.leaderboard)||r.me!==session?.me)throw Error('対戦情報が不正です。');
+  const key=r.question?session.me+':'+r.day+':'+r.question.number:'';
+  if(key!==clockKey){pause();clockKey=key;const old=read(TKEY);pending=old?.key===key&&Number.isFinite(old.ms)?Math.min(86400000,Math.max(0,old.ms)):0;since=null;if(!key)write(TKEY,null)}
+  const changedDay=state&&state.day!==r.day;if(changedDay){consent=false;review=false;pastOpen=false;notice='新しい日の問題に更新しました。'}
+  const sig=JSON.stringify({...r,serverNow:0});state=r;
+  if(sig!==lastSig){lastSig=sig;render()}else updateClock();resume();
+ }
+ async function refresh(force=false){
+  if(!active||busy||fetching||(!force&&document.visibilityState!=='visible'))return;
+  const changed=setGroup();if(!session){if(changed)render();return}
+  const e=epoch;fetching=true;
+  try{const r=await call('daily-status',auth());if(e!==epoch)return;if(notice.includes('接続'))notice='';apply(r)}
+  catch(err){if(e!==epoch)return;notice=err.message||'接続できません。オンラインで更新してね。';render()}
+  finally{fetching=false}
+ }
+ async function act(action,extra={}){
+  if(busy||!session||!state)return;pause();busy=true;notice='';const e=++epoch;render();
+  try{const r=await call(action,{...auth(),day:state.day,...extra});if(e!==epoch)return;busy=false;apply(r);render()}
+  catch(err){if(e!==epoch)return;busy=false;notice=err.message||'接続できませんでした。';render();resume();if(err.status===409)refresh(true)}
+ }
+ document.addEventListener('change',e=>{if(e.target.id==='d38-consent'){consent=e.target.checked;const b=$('[data-d38-act="start"]');if(b)b.disabled=!consent||busy}});
+ document.addEventListener('click',e=>{const b=e.target.closest?.('#daily38-root button');if(!b||b.disabled)return;const action=b.dataset.d38Act;
+  if(action==='refresh')refresh(true);
+  else if(action==='start'&&consent&&!state?.started)act('daily-start',{consent:true});
+  else if(action==='review'){review=!review;render()}
+  else if(b.dataset.d38Answer!==undefined&&state?.question&&!busy){const ms=Math.round(elapsed());act('daily-answer',{number:state.question.number,answer:+b.dataset.d38Answer,elapsedMs:ms})}
+ });
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){refresh();resume()}else pause()});window.addEventListener('pagehide',pause);
+ window.addEventListener('storage',e=>{if(e.key===KEY&&active){setGroup();render();refresh(true)}});
+ setInterval(()=>{if(active)updateClock()},250);setInterval(()=>{if(active)refresh()},15000);
+ setGroup();render();
+ return {activate(v){pause();active=!!v;if(active){setGroup();render();refresh(true);resume()}},refresh}
+})();
+
+// Invite-only timeline: no study events leave the device unless that category is explicitly enabled.
+const friend37=(()=>{
+ const API='https://kindai-friend-battle.y-lab-4568.chatgpt.site/api/friends/', KEY='pr2-kindai-friends-v1', STREAK='pr2-kindai-friends-streak-v1', TIME='pr2-kindai-friends-time-v1';
+ const CODES=/^[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{10}$/, TOKENS=/^[a-f0-9]{48}$/, keys=['correct','wrong','streak','time'], defaults={correct:false,wrong:false,streak:false,time:false};
+ const labels={correct:'正解した問題',wrong:'不正解だった問題',streak:'連続正解',time:'勉強時間'};
+ const E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}};
+ const write=(k,v)=>{try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+ const valid=s=>!!s&&CODES.test(s.code)&&TOKENS.test(s.token)&&typeof s.me==='string';
+ const prefs=v=>Object.fromEntries(keys.map(k=>[k,v?.[k]===true]));
+ let session=read(KEY);if(!valid(session))session=null;let state=null,busy=false,settingsOpen=false,notice='',fetching=false,epoch=0,questions=new Map(),loading=new Set(),lastActive=Date.now(),lastTick=Date.now(),timerSending=false,homeInitialized=false,summaryLimit=12;
+ let invite=(location.hash.match(/^#friends=([23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{10})$/)||[])[1]||'';
+ const qs=s=>document.querySelector(s),home=()=>qs('#friend37-home'),auth=()=>({code:session.code,token:session.token});
+ function groupLink(){return new URL('./battle.html#friends='+session.code,location.href).href}
+ function connectLink(){return new URL('./battle.html#friends',location.href).href}
+ function notify(text){notice=text;const n=qs('#f37-status');if(n)n.textContent=text}
+ function setSession(s){session=valid(s)?s:null;if(session)session.prefs=prefs(session.prefs);write(KEY,session)}
+ function syncSession(){const s=read(KEY),next=valid(s)?s:null;const changed=session?.token!==next?.token;session=next;if(session)session.prefs=prefs(session.prefs);if(changed){epoch++;state=null;questions.clear();loading.clear()}return changed}
+ async function call(action,body){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);
+  try{const r=await fetch(API+action,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(body),signal:c.signal,keepalive:action==='event'});const x=await r.json().catch(()=>({error:'接続サービスから応答がありません。'}));if(!r.ok||x.error){const err=new Error(x.error||'接続できませんでした。');err.status=r.status;throw err}return x}finally{clearTimeout(t)}
+ }
+ function updateState(r){
+  if(!session||r.me!==session.me)return;
+  state=r;const p=prefs(r.prefs);
+  if(JSON.stringify(p)!==JSON.stringify(session.prefs))setSession({...session,prefs:p});
+ }
+ function questionMarkup(level,id,automatic=false){
+  if(!session&&!automatic)return '';
+  const attr=' data-f37-level="'+E(level)+'" data-f37-id="'+Number(id)+'"';
+  return '<div class="f37-question"'+attr+(automatic?' data-f37-auto="1"':'')+'><div class="f37-question-body">'+(session?'<button type="button" data-f37-action="question"'+attr+'>この問題のフレンド記録を見る</button>':'<a href="'+E(connectLink())+'">フレンドの記録を共有する</a>')+'</div></div>';
+ }
+ function questionText(level,id){
+  const k=level+':'+id,rows=questions.get(k);
+  if(!session)return '<a href="'+E(connectLink())+'">フレンドと記録共有する</a>';
+  if(!rows)return '<button type="button" data-f37-action="question" data-f37-level="'+level+'" data-f37-id="'+id+'">フレンドのこの問題の記録</button>';
+  const others=rows.filter(r=>r.member!==session.me);
+  if(!others.length)return '<span>この問題のフレンド記録はまだありません</span>';
+  const ok=others.filter(r=>r.correct),ng=others.filter(r=>!r.correct);
+  return (ok.length?'<span class="f37-right">○ '+ok.map(r=>E(r.name)+'さん').join('・')+'が正解！</span>':'')+(ng.length?'<span class="f37-muted">× '+ng.map(r=>E(r.name)+'さん').join('・')+'が挑戦済み</span>':'');
+ }
+ function paintQuestions(){document.querySelectorAll('.f37-question').forEach(el=>{const key=el.dataset.f37Level+':'+el.dataset.f37Id;if(questions.has(key))el.querySelector('.f37-question-body').innerHTML=questionText(el.dataset.f37Level,+el.dataset.f37Id)})}
+ async function loadQuestion(level,id,force=false){
+  if(!session||!['basic','advanced'].includes(level)||!Number.isInteger(id)||id<0)return;
+  const key=level+':'+id;if(loading.has(key)||(!force&&questions.has(key)))return;
+  const currentEpoch=epoch;loading.add(key);
+  try{const r=await call('feed',{...auth(),level,qid:id});if(currentEpoch!==epoch)return;updateState(r);questions.set(key,Array.isArray(r.matched)?r.matched:[]);paintQuestions();paintFeed()}
+  catch(e){if(currentEpoch===epoch){document.querySelectorAll('.f37-question').forEach(el=>{if(el.dataset.f37Level===level&&+el.dataset.f37Id===id)el.querySelector('.f37-question-body').innerHTML='<span>オフライン・接続を確認してね。</span> <button type="button" data-f37-action="question" data-f37-level="'+level+'" data-f37-id="'+id+'">再試行</button>'})}}
+  finally{loading.delete(key)}
+ }
+ function mount(){
+  if(home()&&!homeInitialized){homeInitialized=true;home().innerHTML='<div class="f37-head"><div><span class="f37-eyebrow">フレンド</span><h2>友達の学習活動</h2></div><button type="button" data-f37-action="refresh" aria-label="学習活動を更新">更新</button></div><div id="f37-feed"></div><a class="f37-daily-link" href="./battle.html#daily">今日のデイリー対戦を開く（毎日更新）</a><div id="f37-settings"></div><p id="f37-status" role="status" class="f37-status"></p>';paintSettings();paintFeed();if(invite){setTimeout(()=>home()?.scrollIntoView({block:'center',behavior:'smooth'}),200)}refresh()}
+  if(!session)return;paintQuestions();
+  for(const el of document.querySelectorAll('.f37-question[data-f37-auto]')){loadQuestion(el.dataset.f37Level,+el.dataset.f37Id)}
+ }
+ function paintSettings(){
+  const el=qs('#f37-settings');if(!el)return;
+  if(!session){el.innerHTML='<div class="f37-setup"><p>フレンドコードでつながろう。共有は自分でONにした項目だけ。</p><label>ニックネーム（任意）<input id="f37-name" maxlength="16" autocomplete="off" placeholder="フレンド"></label><div class="f37-setup-grid"><button class="f37-primary" type="button" data-f37-action="create" '+(busy?'disabled':'')+'>フレンドコードを作る</button><label>友達から届いたコード<input id="f37-code" maxlength="10" autocapitalize="characters" autocomplete="off" value="'+E(invite)+'" placeholder="10文字"></label><button type="button" data-f37-action="join" '+(busy?'disabled':'')+'>コードでつながる</button></div><p class="f37-muted">アカウント登録不要・1グループ最大16人。コードは信頼できる友達にだけ送ってね。</p></div>';return}
+  if(invite&&invite!==session.code)settingsOpen=true;const p=prefs(session.prefs);const on=keys.filter(k=>p[k]).map(k=>labels[k]);
+  el.innerHTML='<div class="f37-connected">'+(invite&&invite!==session.code?'<p class="f37-muted">別のグループへの招待です。今のグループから退出すると、届いたコードで参加できます。</p>':'')+'<div class="f37-connect-top"><span>あなた：<b>'+E(session.name)+'</b></span><span class="f37-pill '+(on.length?'on':'')+'">'+(on.length?'共有ON':'共有OFF')+'</span></div><details id="f37-preferences" '+(settingsOpen?'open':'')+'><summary>フレンドコード・共有設定</summary><div class="f37-invite"><label>フレンドコード</label><strong>'+E(session.code)+'</strong><div class="f37-row"><button type="button" data-f37-action="copy">招待リンクをコピー</button><button type="button" data-f37-action="share">共有する</button></div><input id="f37-invite-link" readonly value="'+E(groupLink())+'" aria-label="フレンド招待リンク"></div><fieldset class="f37-prefs"><legend>自動で友達に共有する活動</legend>'+keys.map(k=>'<label><input type="checkbox" data-f37-pref="'+k+'" '+(p[k]?'checked':'')+'><span>'+labels[k]+'</span></label>').join('')+'</fieldset><p class="f37-muted">共有ONにした後のオンライン学習活動だけが送られます。勉強時間は学習画面の利用時間の目安です。OFFにした項目は過去のタイムラインからも消えます。</p><button class="f37-primary" type="button" data-f37-action="save" '+(busy?'disabled':'')+'>共有設定を保存</button><p class="f37-muted">このグループから退出すると、共有した活動も削除されます。</p><button class="f37-leave" type="button" data-f37-action="leave">フレンドグループから退出</button></details></div>';
+  qs('#f37-preferences')?.addEventListener('toggle',e=>{settingsOpen=e.target.open});
+ }
+ function niceTime(at){const m=Math.max(0,Math.round((Date.now()-at)/60000));if(m<1)return 'たった今';if(m<60)return m+'分前';if(m<1440)return Math.floor(m/60)+'時間前';return new Date(at).toLocaleDateString('ja-JP',{month:'numeric',day:'numeric'})}
+ function eventView(e){
+  const own=e.member===session?.me,name=own?'あなた':E(e.name)+'さん',level=e.level==='advanced'?'上級':'基本',at=niceTime(e.at),kind=e.kind;
+  let title='',extra='',mark='',cls='';
+  if(kind==='question'){mark=e.correct?'○':'×';cls=e.correct?'right':'wrong';title=name+'が'+level+'クイズに'+(e.correct?'正解！':'挑戦したよ');extra=E(e.question||'')}
+  else if(kind==='streak'){mark='連';cls='streak';title=name+'が'+level+' '+Number(e.value)+'問連続正解！';extra='連続正解の記録'}
+  else if(kind==='time'){mark='時';cls='time';title=name+'が'+Number(e.value)+'分勉強したよ！';extra='その日の学習時間（目安）'}
+  else return '';
+  return '<article class="f37-event"><span class="f37-mark '+cls+'">'+mark+'</span><div><div class="f37-event-title">'+title+'</div>'+(extra?'<p>'+extra+'</p>':'')+'</div><time>'+E(at)+'</time></article>'
+ }
+ function paintFeed(){
+  const el=qs('#f37-feed');if(!el)return;
+  if(!session){el.innerHTML='<div class="f37-empty">友達とつながると、正解した問題・連続正解・学習時間がここに表示されるよ。</div>';return}
+  const rows=state?.events||[],members=state?.members||[],nameRow=members.filter(m=>m.id!==session.me).map(m=>E(m.name));
+  el.innerHTML='<div class="f37-group-line"><b>フレンド '+Math.max(0,members.length-1)+'人</b>'+(nameRow.length?'<span>'+nameRow.join('・')+'</span>':'<span>招待リンクを送って友達を追加しよう</span>')+'</div>'+(rows.length?'<div class="f37-feed-list">'+rows.slice(0,summaryLimit).map(eventView).join('')+'</div>'+(rows.length>summaryLimit?'<button class="f37-more" data-f37-action="more">もっと見る</button>':''):'<div class="f37-empty">まだ共有された活動はないよ。設定をONにして勉強を始めよう。</div>')+'<p class="f37-muted f37-feed-note">このグループの7日間の活動のみ表示・学習記録とは別の共有情報</p>'
+ }
+ async function refresh(force=false){
+  if(!session||fetching||(!force&&(!home()||home()?.closest('[hidden]'))))return;
+  const e=epoch;fetching=true;
+  try{const r=await call('feed',auth());if(e!==epoch)return;updateState(r);paintFeed();if(notice.includes('接続'))notify('');}
+  catch(err){if(e!==epoch)return;if(err.status===403){setSession(null);state=null;paintSettings();paintFeed();notify('参加情報が無効になりました。もう一度つながってね。')}else notify('接続できません。オンラインになったら更新してね。')}
+  finally{fetching=false}
+ }
+ async function transition(action,body){
+  if(busy)return;busy=true;notify('接続中…');
+  try{
+   const r=await call(action,body);
+   if(action==='create'||action==='join'){epoch++;setSession(r);state=null;questions.clear();write(STREAK,null);write(TIME,null);settingsOpen=true;invite='';if(location.hash.startsWith('#friends='))history.replaceState(history.state,'','#friends');paintSettings();paintFeed();notify('フレンドグループにつながったよ。自分が共有したい項目を選んでね。');await refresh()}
+   else if(action==='prefs'){
+    const previous=prefs(session.prefs);updateState(r);if(!r.prefs.streak||!previous.streak)write(STREAK,null);if(!r.prefs.time||!previous.time){write(TIME,null);lastTick=Date.now();lastActive=Date.now()}settingsOpen=true;paintSettings();paintFeed();notify('共有設定を保存しました。');
+   }else if(action==='leave'){epoch++;setSession(null);state=null;questions.clear();write(STREAK,null);write(TIME,null);settingsOpen=false;paintSettings();paintFeed();notify('グループから退出し、共有した活動を削除しました。')}
+  }catch(err){notify(err.message||'接続できませんでした。')}
+  finally{busy=false;document.querySelectorAll('#f37-settings [data-f37-action]').forEach(b=>b.disabled=false)}
+ }
+ function randomId(){return Array.from(crypto.getRandomValues(new Uint8Array(12)),v=>v.toString(16).padStart(2,'0')).join('')}
+ function send(event){if(!session)return Promise.resolve(false);const e=epoch;return call('event',{...auth(),event}).then(r=>{if(e===epoch&&r.accepted){questions.clear();return true}return false}).catch(()=>false)}
+ function onAnswer(level,id,ok){
+  syncSession();if(!session)return;const p=prefs(session.prefs);
+  if(p[ok?'correct':'wrong'])send({kind:'question',level,qid:id,correct:!!ok,id:randomId()});
+  if(p.streak){const r=read(STREAK)||{},s=r.group===session.code?r:{group:session.code,basic:0,advanced:0};s[level]=ok?Math.max(0,Number(s[level])||0)+1:0;write(STREAK,s);const k=s[level];if(ok&&(k===3||k===5||k>=10&&k%5===0))send({kind:'streak',level,value:k,id:randomId()})}
+  lastActive=Date.now();
+ }
+ function timeTick(){
+  const now=Date.now(),delta=Math.min(6,Math.max(0,(now-lastTick)/1000));lastTick=now;
+  if(!/\/society(?:\.html)?$/.test(location.pathname)||document.visibilityState!=='visible'||now-lastActive>120000)return;
+  syncSession();if(!session||!session.prefs.time)return;
+  const day=new Date(now+9*3600000).toISOString().slice(0,10),raw=read(TIME)||{},t=raw.group===session.code&&raw.day===day?raw:{group:session.code,day,seconds:0,sent:0,at:0};
+  if(now-t.at<4000)return;
+  t.seconds=Math.min(86400,(Number(t.seconds)||0)+delta);t.at=now;write(TIME,t);
+  const minutes=Math.floor(t.seconds/60);if(minutes>t.sent&&!timerSending){
+   timerSending=true;send({kind:'time',day,value:minutes}).then(ok=>{if(ok){const r=read(TIME);if(r?.group===t.group&&r.day===day){r.sent=Math.max(r.sent||0,minutes);write(TIME,r)}}}).finally(()=>timerSending=false)
+  }
+ }
+ async function copy(share){if(!session)return;const url=groupLink();try{if(share&&navigator.share){await navigator.share({title:'歴史学習フレンド',text:'一緒に歴史の勉強をしよう！',url});return}await navigator.clipboard.writeText(url);notify('招待リンクをコピーしました。友達に送ってね。')}catch(e){if(e.name==='AbortError')return;const el=qs('#f37-invite-link');el?.focus();el?.select();try{if(document.execCommand('copy')){notify('招待リンクをコピーしました。');return}}catch{}notify('リンクを選択しました。長押しでコピーしてね。')}}
+ document.addEventListener('click',e=>{
+  const b=e.target.closest?.('[data-f37-action]');if(!b||b.disabled)return;const act=b.dataset.f37Action;
+  if(act==='question'){loadQuestion(b.dataset.f37Level,+b.dataset.f37Id,true);return}
+  if(!b.closest('#friend37-home'))return;
+  if(act==='refresh'){refresh(true);return}
+  if(act==='more'){summaryLimit+=12;paintFeed();return}
+  if(act==='create'||act==='join'){
+   if(busy||session)return;const name=qs('#f37-name')?.value||'',code=(qs('#f37-code')?.value||'').trim().toUpperCase().replace(/\s|-/g,'');
+   if(act==='join'&&!CODES.test(code)){notify('10文字のフレンドコードを確認してね。');return}
+   b.disabled=true;transition(act,{name,...(act==='join'?{code}:{})});return
+  }
+  if(!session)return;
+  if(act==='save'){if(busy)return;const p=Object.fromEntries(keys.map(k=>[k,!!qs('[data-f37-pref="'+k+'"]')?.checked]));b.disabled=true;transition('prefs',{...auth(),prefs:p})}
+  else if(act==='leave'&&!busy&&confirm('グループを退出して、あなたが共有した活動を削除しますか？'))transition('leave',auth());
+  else if(act==='copy'||act==='share')copy(act==='share')
+ });
+ for(const event of ['pointerdown','keydown','scroll','touchstart'])window.addEventListener(event,()=>{lastActive=Date.now()},{passive:true});
+ window.addEventListener('storage',e=>{if(e.key===KEY){const changed=syncSession();if(changed||home()){paintSettings();paintFeed();refresh()}mount()}});
+ window.addEventListener('hashchange',()=>{const code=(location.hash.match(/^#friends=([23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{10})$/)||[])[1]||'';if(code){invite=code;settingsOpen=true;paintSettings();paintFeed();refresh(true)}});
+ window.addEventListener('pageshow',()=>{if(syncSession()){paintSettings();paintFeed()}mount();refresh()});
+ document.addEventListener('visibilitychange',()=>{lastTick=Date.now();if(document.visibilityState==='visible'){lastActive=Date.now();refresh();if(session)for(const q of document.querySelectorAll('.f37-question[data-f37-auto]'))loadQuestion(q.dataset.f37Level,+q.dataset.f37Id,true)}});
+ setInterval(timeTick,5000);
+ setInterval(()=>{if(document.visibilityState!=='visible')return;if(home()&&!home().closest('[hidden]'))refresh();else if(session)for(const q of document.querySelectorAll('.f37-question[data-f37-auto]'))loadQuestion(q.dataset.f37Level,+q.dataset.f37Id,true)},15000);
+ return {mount,questionMarkup,onAnswer,open(){mount();refresh(true)}};
+})();
+function friend37Answer(level,id,ok){friend37.onAnswer(level,id,ok)}
+function friend37Question(level,id,auto=false){return friend37.questionMarkup(level,id,auto)}
+function friend37Mount(){friend37.mount()}
+function friend37Open(){friend37.open()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',friend37Mount);else friend37Mount();
+
+let battleMode='live';
+function battleSelect(mode){if(!['live','challenge','records','daily'].includes(mode))return;battleMode=mode;document.querySelectorAll('[data-battle-mode]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.battleMode===mode)));document.querySelectorAll('.battle-mode').forEach(s=>s.hidden=s.dataset.mode!==mode);live36.activate(mode==='live');friendChallenge36Active(mode==='challenge');daily38.activate(mode==='daily');if(mode==='records'){battleReadStudy();friend36Render();friend37Open()}}
+function battleRoute(){if(location.hash.startsWith('#friend-record=')){friendShare36InitHash();battleSelect('records')}else if(location.hash.startsWith('#challenge=')){battleSelect('challenge')}else if(location.hash.startsWith('#room=')){battleSelect('live')}else if(location.hash==='#daily'){battleSelect('daily')}else if(location.hash==='#friends'||location.hash.startsWith('#friends=')){battleSelect('records')}else battleSelect(battleMode)}
+document.getElementById('battle-share-root').innerHTML=friendShare36View();friendChallenge36Init();battleRoute();
+document.querySelector('.battle-nav').addEventListener('click',e=>{const b=e.target.closest('[data-battle-mode]');if(b){const mode=b.dataset.battleMode;try{if(mode==='daily')history.replaceState(history.state,'','#daily');else if(mode==='records'&&!location.hash.startsWith('#friend-record='))history.replaceState(history.state,'','#friends');else if(location.hash==='#daily'||location.hash==='#friends')history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}battleSelect(mode);window.scrollTo({top:0,behavior:'instant'})}});
+window.addEventListener('friend-record-ready',()=>battleSelect('records'));window.addEventListener('friend-live-ready',()=>battleSelect('live'));window.addEventListener('hashchange',battleRoute);
+window.addEventListener('pageshow',()=>{if(battleMode==='records'){battleReadStudy();friend36Render()}});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='127.0.0.1'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
