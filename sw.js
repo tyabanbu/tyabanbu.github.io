@@ -1,4 +1,4 @@
-const CACHE='kindai-studio-v38';
+const CACHE='kindai-studio-v39';
 const RELEASE=Number(CACHE.match(/v(\d+)$/)[1]);
 const ROOT=new URL('./',self.location.href);const HOME=new URL('index.html',ROOT).href;const SOCIETY=new URL('society.html',ROOT).href;const BATTLE=new URL('battle.html',ROOT).href;
 async function freshPage(url){const versioned=new URL(url);versioned.searchParams.set('__study_cache',String(RELEASE));const response=await fetch(versioned.href,{cache:'no-store'});if(!response.ok)throw new Error('Page unavailable');const html=await response.clone().text();if(!html.includes('<meta name="app-version" content="'+RELEASE+'">'))throw new Error('Waiting for matching site release');return response}
