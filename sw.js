@@ -1,4 +1,4 @@
-const CACHE='kindai-studio-v25';
+const CACHE='kindai-studio-v26';
 const ROOT=new URL('./',self.location.href);const HOME=new URL('index.html',ROOT).href;const SOCIETY=new URL('society.html',ROOT).href;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll([ROOT.href,HOME,SOCIETY])));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('kindai-studio-')&&k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim()});
