@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="app-version" content="36"><meta name="theme-color" content="#f3f6fa"><meta name="description" content="教科ごとの学習教材を開ける学習ホーム"><title>学習ホーム | 学習スタジオ</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="app-version" content="37"><meta name="theme-color" content="#f3f6fa"><meta name="description" content="教科ごとの学習教材を開ける学習ホーム"><title>学習ホーム | 学習スタジオ</title>
 <style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;color:#17293d;background:#f3f6fa;font-size:16px;line-height:1.7;--navy:#17293d;--muted:#53677d;--border:#dbe3ec}*{box-sizing:border-box}body{margin:0}a{color:inherit}header{background:#fff;border-bottom:1px solid var(--border)}.top{max-width:1000px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 28px}.brand{font-size:1rem;font-weight:800;display:flex;align-items:center;gap:10px}.brand svg{width:31px;height:31px;color:#263d56}.top-label{font-size:.88rem;color:var(--muted)}main{max-width:1000px;margin:auto;padding:46px 28px 56px}.hero{margin:0 0 32px}.hero h1{font-size:clamp(1.85rem,4vw,2.55rem);letter-spacing:.025em;line-height:1.3;margin:0 0 11px}.hero p{color:var(--muted);margin:0;max-width:45em}.section-label{font-size:1rem;margin:0 0 13px;font-weight:750;letter-spacing:.06em}.subject{background:white;border:1px solid #cdd9e4;border-radius:16px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 280px;box-shadow:0 6px 24px #23374d08}.subject-main{padding:30px 32px}.tag{display:inline-block;color:#274b6c;background:#edf3f8;border:1px solid #d7e3ef;border-radius:6px;padding:3px 10px;font-size:.84rem;font-weight:750;margin-bottom:13px}.subject h2{font-size:clamp(1.38rem,2.7vw,1.9rem);line-height:1.4;margin:0 0 9px;letter-spacing:.015em}.subject p{color:var(--muted);margin:0 0 19px}.topics{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin:0 0 21px;padding:0}.topics li{font-size:.8rem;border:1px solid var(--border);color:#40566b;border-radius:5px;padding:4px 8px;white-space:nowrap}.open{display:inline-flex;justify-content:center;align-items:center;background:var(--navy);color:#fff;text-decoration:none;padding:12px 25px;min-height:49px;border-radius:8px;font-weight:750}.open:hover{background:#294963}.open:focus-visible{outline:3px solid #7c9fc3;outline-offset:4px}.subject-art{background:#e9f0f7;border-left:1px solid #dbe3ec;display:flex;align-items:center;justify-content:center;padding:24px;color:#59738e}.subject-art svg{width:100%;max-width:215px;height:auto}.progress{margin-top:19px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--border);border-radius:12px;background:white;overflow:hidden}.stat{min-width:0;padding:19px 24px}.stat+.stat{border-left:1px solid var(--border)}.stat small{font-size:.86rem;color:var(--muted);display:block}.stat strong{font-size:clamp(1.4rem,3vw,1.85rem);font-weight:800;line-height:1.4;font-variant-numeric:tabular-nums}.stat span{font-size:.85rem;color:var(--muted);margin-left:3px}.progress-note{font-size:.83rem;color:var(--muted);margin:10px 0 0}.footer{font-size:.83rem;color:#667b90;text-align:center;padding:14px 20px 28px}
 @media(max-width:630px){.top{padding:12px 19px}.top-label{font-size:.78rem}.brand{font-size:.95rem}.brand svg{width:26px;height:26px}main{padding:30px 18px 36px}.hero{margin-bottom:25px}.hero p{font-size:.94rem}.subject{grid-template-columns:1fr}.subject-main{padding:23px 21px}.subject-art{display:none}.open{width:100%}.stat{padding:13px 10px}.stat small{font-size:.76rem}.stat span{font-size:.74rem}.progress-note{font-size:.79rem}}
@@ -8,11 +8,14 @@
 .app-update-check{border:1px solid #cedbe8;border-radius:7px;background:#fff;color:#263d56;font:inherit;font-size:13px;font-weight:730;min-height:35px;padding:6px 10px;white-space:nowrap;cursor:pointer}.app-update-check:disabled{opacity:.65}.app-update-banner[hidden],.app-update-banner [hidden]{display:none!important}.app-update-banner{position:fixed;z-index:20000;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;transform:translateX(-50%);width:min(94vw,560px);border:1px solid #b8cbe0;background:#fff;border-radius:12px;box-shadow:0 10px 36px #152c4540;padding:14px 15px;color:#17293d;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.app-update-banner p{margin:0;font-size:14px;font-weight:650;line-height:1.5;flex:1 1 210px}.app-update-actions{display:flex;gap:7px;flex:0 0 auto}.app-update-actions button{font:inherit;font-size:13px;font-weight:750;border:1px solid #cedbe8;border-radius:7px;min-height:38px;padding:7px 12px;background:#fff;color:#263d56;cursor:pointer}.app-update-actions #app-update-now{background:#1d3951;color:white;border-color:#1d3951}.app-update-check:focus-visible,.app-update-actions button:focus-visible{outline:3px solid #7197bb;outline-offset:2px}
 .home-open-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}.open.open-exam{background:#fff;color:#2b5276;border:1px solid #9fb7ce}.open.open-exam:hover{background:#eaf3fb}@media(max-width:630px){.home-open-actions{display:grid;grid-template-columns:1fr;gap:8px}}
 .open.open-battle{background:#e6f2eb;color:#235d46;border:1px solid #a8cbbb}.open.open-battle:hover{background:#d9ecdf}
+#friends{scroll-margin-top:16px}.f37-home{background:#fff;border:1px solid #d0dce5;border-radius:15px;padding:18px;margin-top:18px;color:#243d50}.f37-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}.f37-head h2{font-size:1.3rem;line-height:1.3;margin:3px 0 0}.f37-eyebrow{font-size:.78rem;font-weight:750;color:#5a778d;letter-spacing:.06em}.f37-home button,.f37-question button{font:inherit;min-height:42px;border:1px solid #bfcfdb;border-radius:8px;background:#fff;color:#2d526f;font-weight:700;cursor:pointer;padding:7px 12px;white-space:normal}.f37-home button:disabled{opacity:.55;cursor:not-allowed}.f37-home button.f37-primary{background:#325b79;color:white;border-color:#325b79}.f37-home input:not([type=checkbox]){font:inherit;border:1px solid #bfd0de;border-radius:8px;min-height:44px;padding:9px 11px;background:#fbfcfe;width:100%;min-width:0;box-sizing:border-box;color:#263e52}.f37-home label{font-size:.86rem;font-weight:650;display:flex;flex-direction:column;gap:4px;color:#3d5b70}.f37-empty{background:#f2f6fa;border:1px dashed #cad8e3;border-radius:9px;color:#597084;padding:16px 14px;font-size:.89rem;line-height:1.65}.f37-setup{margin-top:14px;padding:14px 0 0;border-top:1px solid #e1e8ee}.f37-setup>p:first-child{margin:4px 0 12px}.f37-setup-grid{display:grid;grid-template-columns:1fr 1fr auto;gap:9px;align-items:end;margin:12px 0}.f37-muted{font-size:.79rem;color:#60788b;line-height:1.6;margin:8px 0}.f37-connected{border-top:1px solid #dce6ed;margin-top:12px;padding-top:12px}.f37-connect-top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}.f37-pill{font-weight:750;font-size:.76rem;background:#edf1f4;color:#617386;padding:4px 8px;border-radius:999px}.f37-pill.on{background:#e6f5ed;color:#237353}.f37-connected details{margin:10px 0 2px}.f37-connected summary{cursor:pointer;color:#325b78;font-weight:750}.f37-invite{background:#f4f8fb;border:1px solid #d5e1ea;border-radius:9px;margin:11px 0;padding:12px;text-align:center}.f37-invite>strong{display:block;letter-spacing:.12em;font-size:1.45rem;margin:4px 0 10px;color:#234c6a;overflow-wrap:anywhere}.f37-invite input{font-size:.77rem!important;margin-top:7px}.f37-row{display:flex;gap:8px;flex-wrap:wrap}.f37-row button{flex:1}.f37-prefs{display:grid;grid-template-columns:1fr 1fr;gap:7px;border:0;padding:0;margin:12px 0}.f37-prefs legend{font-weight:750;margin-bottom:6px}.f37-prefs label{display:flex;flex-direction:row;align-items:center;gap:8px;background:#f8fafc;border:1px solid #d6e1e9;border-radius:7px;padding:10px}.f37-prefs input{width:18px;height:18px;accent-color:#315d7e}.f37-home .f37-leave{background:#fff;color:#a34b42;border-color:#e0c9c4;font-size:.8rem}.f37-status{font-size:.84rem;color:#4c6f85;line-height:1.55;margin:8px 0 0}.f37-status:empty{display:none}.f37-group-line{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;margin:6px 0 10px;font-size:.86rem}.f37-group-line span{color:#688093;font-size:.79rem;overflow-wrap:anywhere}.f37-feed-list{border-top:1px solid #e1e8ee;max-height:420px;overflow:auto}.f37-event{display:grid;grid-template-columns:36px 1fr auto;align-items:start;gap:10px;padding:12px 0;border-bottom:1px solid #e1e8ee}.f37-mark{width:33px;height:33px;display:grid;place-items:center;background:#eaf0f5;color:#426580;border-radius:9px;font-size:.98rem;font-weight:850}.f37-mark.right{background:#e4f5eb;color:#23834e;font-size:1.25rem}.f37-mark.wrong{background:#fceeed;color:#bb4a42;font-size:1.2rem}.f37-mark.streak{background:#fff0d8;color:#a36b23}.f37-mark.time{background:#e7effb;color:#3565a2}.f37-event-title{font-size:.92rem;font-weight:750;line-height:1.45;overflow-wrap:anywhere}.f37-event p{font-size:.83rem;line-height:1.55;color:#516a7f;margin:3px 0 0;overflow-wrap:anywhere}.f37-event time{font-size:.72rem;color:#718596;white-space:nowrap;margin-top:4px}.f37-home .f37-more{width:100%;margin-top:8px;font-size:.83rem}.f37-feed-note{margin-top:7px}.f37-question{margin:6px 0 12px;padding:8px 10px;border:1px solid #d6e4ed;border-radius:8px;background:#f6f9fc;font-size:.8rem}.f37-question-body{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap;color:#5b748a}.f37-question a{color:#315b7c;font-weight:750}.f37-question button{font-size:.75rem;min-height:32px;padding:5px 8px}.f37-right{color:#1c8350;font-weight:750}.f37-quiz-link{display:inline-block;text-decoration:none;color:#365f81;font-size:.82rem;font-weight:700;background:#f2f7fa;border:1px solid #d3e0e8;padding:7px 10px;border-radius:7px;margin:5px 0 10px}
+@media(max-width:600px){.f37-home{padding:14px}.f37-setup-grid{grid-template-columns:1fr auto}.f37-setup-grid>.f37-primary{grid-column:1/-1}.f37-event{grid-template-columns:30px 1fr auto;gap:7px}.f37-mark{width:29px;height:29px}.f37-event-title{font-size:.87rem}.f37-event p{font-size:.78rem}.f37-event time{font-size:.65rem}.f37-prefs label{font-size:.78rem;padding:8px}}
+
 </style></head><body>
 <header><div class="top"><div class="brand"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="6" stroke="currentColor" stroke-width="2"/><path d="M10 10.5c2.3-.7 4.1-.2 6 1.3 1.9-1.5 3.7-2 6-1.3v10c-2.3-.7-4.1-.2-6 1.3-1.9-1.5-3.7-2-6-1.3zM16 12v9.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>学習スタジオ</div><button type="button" class="app-update-check" id="app-update-check">更新を確認</button></div></header>
 <main><section class="hero"><h1>学習ホーム</h1><p>勉強したい教科を選んで、学習を始めよう。</p></section>
 <section aria-labelledby="subject-title"><h2 class="section-label" id="subject-title">教科・教材</h2><article class="subject"><div class="subject-main"><span class="tag">社会 · 歴史</span><h2>近代世界と日本<br>完全攻略スタジオ</h2><p>教科書から問題演習まで、近世・近代史をまとめて攻略。</p><ul class="topics"><li>赤シート</li><li>関係図・年表</li><li>4択クイズ</li><li>先生モード・手書き地図</li><li>つながりゲーム</li><li>確認テスト</li><li>全12タブ</li></ul><div class="home-open-actions"><a class="open" href="./society.html">社会の学習を始める</a><a class="open open-exam" href="./society.html#exam">確認テストを開く</a><a class="open open-battle" href="./battle.html">友達と対戦・記録共有</a></div></div><div class="subject-art" aria-hidden="true"><svg viewBox="0 0 232 192" fill="none"><circle cx="114" cy="81" r="58" stroke="currentColor" stroke-width="1.8"/><ellipse cx="114" cy="81" rx="26" ry="58" stroke="currentColor" stroke-width="1.4"/><path d="M56 81h116M66 50h96M66 111h96M114 23v116" stroke="currentColor" stroke-width="1.3"/><path d="M29 155h174" stroke="#8ca3ba" stroke-width="2" stroke-linecap="round"/><g stroke="#476582" stroke-width="2" fill="#e9f0f7"><circle cx="40" cy="155" r="5"/><circle cx="89" cy="155" r="5"/><circle cx="138" cy="155" r="5"/><circle cx="192" cy="155" r="5"/></g><path d="M40 166v9m49-9v9m49-9v9m54-9v9" stroke="#8ca3ba" stroke-width="1.7" stroke-linecap="round"/></svg></div></article></section>
-<section aria-label="社会の学習記録"><div class="progress"><div class="stat"><small>覚えた語句</small><strong id="known">0</strong><span>語</span></div><div class="stat"><small>苦手な語句</small><strong id="wrong">0</strong><span>語</span></div><div class="stat"><small>4択などの正答率</small><strong id="accuracy">—</strong></div></div><p class="progress-note">社会の学習記録は、このブラウザに保存されています。</p></section></main><footer class="footer">学習スタジオ</footer>
+<section id="friends"><div class="f37-home" id="friend37-home" aria-label="友達の学習活動"></div></section><section aria-label="社会の学習記録"><div class="progress"><div class="stat"><small>覚えた語句</small><strong id="known">0</strong><span>語</span></div><div class="stat"><small>苦手な語句</small><strong id="wrong">0</strong><span>語</span></div><div class="stat"><small>4択などの正答率</small><strong id="accuracy">—</strong></div></div><p class="progress-note">社会の学習記録は、このブラウザに保存されています。</p></section></main><footer class="footer">学習スタジオ</footer>
 <script>function showProgress(){try{const s=JSON.parse(localStorage.getItem('kindai-v1')||'{}');document.getElementById('known').textContent=Array.isArray(s.known)?s.known.length:0;document.getElementById('wrong').textContent=Array.isArray(s.wrong)?s.wrong.length:0;document.getElementById('accuracy').textContent=s.attempts>0?Math.round(s.correct/s.attempts*100)+'%':'—'}catch{}}showProgress();window.addEventListener('pageshow',showProgress);</script>
 <div class="app-update-banner" id="app-update-banner" hidden><p id="app-update-notice" role="status" aria-live="polite"></p><div class="app-update-actions"><button type="button" id="app-update-now" hidden>更新する</button><button type="button" id="app-update-later">閉じる</button></div></div><script>(()=>{
   if(!['http:','https:'].includes(location.protocol))return;
@@ -53,4 +56,148 @@
   window.addEventListener('focus',()=>check(false,true));window.addEventListener('online',()=>{lastCheck=0;check(false,true)});
   setInterval(()=>check(false,false),60000);check(false,true);
 })();
+</script><script>// Invite-only timeline: no study events leave the device unless that category is explicitly enabled.
+const friend37=(()=>{
+ const API='https://kindai-friend-battle.y-lab-4568.chatgpt.site/api/friends/', KEY='kindai-friends-v1', STREAK='kindai-friends-streak-v1', TIME='kindai-friends-time-v1';
+ const CODES=/^[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{10}$/, TOKENS=/^[a-f0-9]{48}$/, keys=['correct','wrong','streak','time'], defaults={correct:false,wrong:false,streak:false,time:false};
+ const labels={correct:'正解した問題',wrong:'不正解だった問題',streak:'連続正解',time:'勉強時間'};
+ const E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}};
+ const write=(k,v)=>{try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+ const valid=s=>!!s&&CODES.test(s.code)&&TOKENS.test(s.token)&&typeof s.me==='string';
+ const prefs=v=>Object.fromEntries(keys.map(k=>[k,v?.[k]===true]));
+ let session=read(KEY);if(!valid(session))session=null;let state=null,busy=false,settingsOpen=false,notice='',fetching=false,epoch=0,questions=new Map(),loading=new Set(),lastActive=Date.now(),lastTick=Date.now(),timerSending=false,homeInitialized=false,summaryLimit=12;
+ let invite=(location.hash.match(/^#friends=([23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{10})$/)||[])[1]||'';
+ const qs=s=>document.querySelector(s),home=()=>qs('#friend37-home'),auth=()=>({code:session.code,token:session.token});
+ function groupLink(){return new URL('./index.html#friends='+session.code,location.href).href}
+ function connectLink(){return new URL('./index.html#friends',location.href).href}
+ function notify(text){notice=text;const n=qs('#f37-status');if(n)n.textContent=text}
+ function setSession(s){session=valid(s)?s:null;if(session)session.prefs=prefs(session.prefs);write(KEY,session)}
+ function syncSession(){const s=read(KEY),next=valid(s)?s:null;const changed=session?.token!==next?.token;session=next;if(session)session.prefs=prefs(session.prefs);if(changed){epoch++;state=null;questions.clear();loading.clear()}return changed}
+ async function call(action,body){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);
+  try{const r=await fetch(API+action,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(body),signal:c.signal,keepalive:action==='event'});const x=await r.json().catch(()=>({error:'接続サービスから応答がありません。'}));if(!r.ok||x.error){const err=new Error(x.error||'接続できませんでした。');err.status=r.status;throw err}return x}finally{clearTimeout(t)}
+ }
+ function updateState(r){
+  if(!session||r.me!==session.me)return;
+  state=r;const p=prefs(r.prefs);
+  if(JSON.stringify(p)!==JSON.stringify(session.prefs))setSession({...session,prefs:p});
+ }
+ function questionMarkup(level,id,automatic=false){
+  if(!session&&!automatic)return '';
+  const attr=' data-f37-level="'+E(level)+'" data-f37-id="'+Number(id)+'"';
+  return '<div class="f37-question"'+attr+(automatic?' data-f37-auto="1"':'')+'><div class="f37-question-body">'+(session?'<button type="button" data-f37-action="question"'+attr+'>この問題のフレンド記録を見る</button>':'<a href="'+E(connectLink())+'">フレンドの記録を共有する</a>')+'</div></div>';
+ }
+ function questionText(level,id){
+  const k=level+':'+id,rows=questions.get(k);
+  if(!session)return '<a href="'+E(connectLink())+'">フレンドと記録共有する</a>';
+  if(!rows)return '<button type="button" data-f37-action="question" data-f37-level="'+level+'" data-f37-id="'+id+'">フレンドのこの問題の記録</button>';
+  const others=rows.filter(r=>r.member!==session.me);
+  if(!others.length)return '<span>この問題のフレンド記録はまだありません</span>';
+  const ok=others.filter(r=>r.correct),ng=others.filter(r=>!r.correct);
+  return (ok.length?'<span class="f37-right">○ '+ok.map(r=>E(r.name)+'さん').join('・')+'が正解！</span>':'')+(ng.length?'<span class="f37-muted">× '+ng.map(r=>E(r.name)+'さん').join('・')+'が挑戦済み</span>':'');
+ }
+ function paintQuestions(){document.querySelectorAll('.f37-question').forEach(el=>{const key=el.dataset.f37Level+':'+el.dataset.f37Id;if(questions.has(key))el.querySelector('.f37-question-body').innerHTML=questionText(el.dataset.f37Level,+el.dataset.f37Id)})}
+ async function loadQuestion(level,id,force=false){
+  if(!session||!['basic','advanced'].includes(level)||!Number.isInteger(id)||id<0)return;
+  const key=level+':'+id;if(loading.has(key)||(!force&&questions.has(key)))return;
+  const currentEpoch=epoch;loading.add(key);
+  try{const r=await call('feed',{...auth(),level,qid:id});if(currentEpoch!==epoch)return;updateState(r);questions.set(key,Array.isArray(r.matched)?r.matched:[]);paintQuestions();paintFeed()}
+  catch(e){if(currentEpoch===epoch){document.querySelectorAll('.f37-question').forEach(el=>{if(el.dataset.f37Level===level&&+el.dataset.f37Id===id)el.querySelector('.f37-question-body').innerHTML='<span>オフライン・接続を確認してね。</span> <button type="button" data-f37-action="question" data-f37-level="'+level+'" data-f37-id="'+id+'">再試行</button>'})}}
+  finally{loading.delete(key)}
+ }
+ function mount(){
+  if(home()&&!homeInitialized){homeInitialized=true;home().innerHTML='<div class="f37-head"><div><span class="f37-eyebrow">フレンド</span><h2>友達の学習活動</h2></div><button type="button" data-f37-action="refresh" aria-label="学習活動を更新">更新</button></div><div id="f37-feed"></div><div id="f37-settings"></div><p id="f37-status" role="status" class="f37-status"></p>';paintSettings();paintFeed();if(invite){setTimeout(()=>home()?.scrollIntoView({block:'center',behavior:'smooth'}),200)}refresh()}
+  if(!session)return;paintQuestions();
+  for(const el of document.querySelectorAll('.f37-question[data-f37-auto]')){loadQuestion(el.dataset.f37Level,+el.dataset.f37Id)}
+ }
+ function paintSettings(){
+  const el=qs('#f37-settings');if(!el)return;
+  if(!session){el.innerHTML='<div class="f37-setup"><p>フレンドコードでつながろう。共有は自分でONにした項目だけ。</p><label>ニックネーム（任意）<input id="f37-name" maxlength="16" autocomplete="off" placeholder="フレンド"></label><div class="f37-setup-grid"><button class="f37-primary" type="button" data-f37-action="create" '+(busy?'disabled':'')+'>フレンドコードを作る</button><label>友達から届いたコード<input id="f37-code" maxlength="10" autocapitalize="characters" autocomplete="off" value="'+E(invite)+'" placeholder="10文字"></label><button type="button" data-f37-action="join" '+(busy?'disabled':'')+'>コードでつながる</button></div><p class="f37-muted">アカウント登録不要・1グループ最大16人。コードは信頼できる友達にだけ送ってね。</p></div>';return}
+  if(invite&&invite!==session.code)settingsOpen=true;const p=prefs(session.prefs);const on=keys.filter(k=>p[k]).map(k=>labels[k]);
+  el.innerHTML='<div class="f37-connected">'+(invite&&invite!==session.code?'<p class="f37-muted">別のグループへの招待です。今のグループから退出すると、届いたコードで参加できます。</p>':'')+'<div class="f37-connect-top"><span>あなた：<b>'+E(session.name)+'</b></span><span class="f37-pill '+(on.length?'on':'')+'">'+(on.length?'共有ON':'共有OFF')+'</span></div><details id="f37-preferences" '+(settingsOpen?'open':'')+'><summary>フレンドコード・共有設定</summary><div class="f37-invite"><label>フレンドコード</label><strong>'+E(session.code)+'</strong><div class="f37-row"><button type="button" data-f37-action="copy">招待リンクをコピー</button><button type="button" data-f37-action="share">共有する</button></div><input id="f37-invite-link" readonly value="'+E(groupLink())+'" aria-label="フレンド招待リンク"></div><fieldset class="f37-prefs"><legend>自動で友達に共有する活動</legend>'+keys.map(k=>'<label><input type="checkbox" data-f37-pref="'+k+'" '+(p[k]?'checked':'')+'><span>'+labels[k]+'</span></label>').join('')+'</fieldset><p class="f37-muted">共有ONにした後のオンライン学習活動だけが送られます。勉強時間は学習画面の利用時間の目安です。OFFにした項目は過去のタイムラインからも消えます。</p><button class="f37-primary" type="button" data-f37-action="save" '+(busy?'disabled':'')+'>共有設定を保存</button><p class="f37-muted">このグループから退出すると、共有した活動も削除されます。</p><button class="f37-leave" type="button" data-f37-action="leave">フレンドグループから退出</button></details></div>';
+  qs('#f37-preferences')?.addEventListener('toggle',e=>{settingsOpen=e.target.open});
+ }
+ function niceTime(at){const m=Math.max(0,Math.round((Date.now()-at)/60000));if(m<1)return 'たった今';if(m<60)return m+'分前';if(m<1440)return Math.floor(m/60)+'時間前';return new Date(at).toLocaleDateString('ja-JP',{month:'numeric',day:'numeric'})}
+ function eventView(e){
+  const own=e.member===session?.me,name=own?'あなた':E(e.name)+'さん',level=e.level==='advanced'?'上級':'基本',at=niceTime(e.at),kind=e.kind;
+  let title='',extra='',mark='',cls='';
+  if(kind==='question'){mark=e.correct?'○':'×';cls=e.correct?'right':'wrong';title=name+'が'+level+'クイズに'+(e.correct?'正解！':'挑戦したよ');extra=E(e.question||'')}
+  else if(kind==='streak'){mark='連';cls='streak';title=name+'が'+level+' '+Number(e.value)+'問連続正解！';extra='連続正解の記録'}
+  else if(kind==='time'){mark='時';cls='time';title=name+'が'+Number(e.value)+'分勉強したよ！';extra='その日の学習時間（目安）'}
+  else return '';
+  return '<article class="f37-event"><span class="f37-mark '+cls+'">'+mark+'</span><div><div class="f37-event-title">'+title+'</div>'+(extra?'<p>'+extra+'</p>':'')+'</div><time>'+E(at)+'</time></article>'
+ }
+ function paintFeed(){
+  const el=qs('#f37-feed');if(!el)return;
+  if(!session){el.innerHTML='<div class="f37-empty">友達とつながると、正解した問題・連続正解・学習時間がここに表示されるよ。</div>';return}
+  const rows=state?.events||[],members=state?.members||[],nameRow=members.filter(m=>m.id!==session.me).map(m=>E(m.name));
+  el.innerHTML='<div class="f37-group-line"><b>フレンド '+Math.max(0,members.length-1)+'人</b>'+(nameRow.length?'<span>'+nameRow.join('・')+'</span>':'<span>招待リンクを送って友達を追加しよう</span>')+'</div>'+(rows.length?'<div class="f37-feed-list">'+rows.slice(0,summaryLimit).map(eventView).join('')+'</div>'+(rows.length>summaryLimit?'<button class="f37-more" data-f37-action="more">もっと見る</button>':''):'<div class="f37-empty">まだ共有された活動はないよ。設定をONにして勉強を始めよう。</div>')+'<p class="f37-muted f37-feed-note">このグループの7日間の活動のみ表示・学習記録とは別の共有情報</p>'
+ }
+ async function refresh(force=false){
+  if(!session||fetching||(!home()&&!force))return;
+  const e=epoch;fetching=true;
+  try{const r=await call('feed',auth());if(e!==epoch)return;updateState(r);paintFeed();if(notice.includes('接続'))notify('');}
+  catch(err){if(e!==epoch)return;if(err.status===403){setSession(null);state=null;paintSettings();paintFeed();notify('参加情報が無効になりました。もう一度つながってね。')}else notify('接続できません。オンラインになったら更新してね。')}
+  finally{fetching=false}
+ }
+ async function transition(action,body){
+  if(busy)return;busy=true;notify('接続中…');
+  try{
+   const r=await call(action,body);
+   if(action==='create'||action==='join'){epoch++;setSession(r);state=null;questions.clear();write(STREAK,null);write(TIME,null);settingsOpen=true;invite='';if(location.hash.startsWith('#friends='))history.replaceState(history.state,'','#friends');paintSettings();paintFeed();notify('フレンドグループにつながったよ。自分が共有したい項目を選んでね。');await refresh()}
+   else if(action==='prefs'){
+    const previous=prefs(session.prefs);updateState(r);if(!r.prefs.streak||!previous.streak)write(STREAK,null);if(!r.prefs.time||!previous.time){write(TIME,null);lastTick=Date.now();lastActive=Date.now()}settingsOpen=true;paintSettings();paintFeed();notify('共有設定を保存しました。');
+   }else if(action==='leave'){epoch++;setSession(null);state=null;questions.clear();write(STREAK,null);write(TIME,null);settingsOpen=false;paintSettings();paintFeed();notify('グループから退出し、共有した活動を削除しました。')}
+  }catch(err){notify(err.message||'接続できませんでした。')}
+  finally{busy=false;document.querySelectorAll('#f37-settings [data-f37-action]').forEach(b=>b.disabled=false)}
+ }
+ function randomId(){return Array.from(crypto.getRandomValues(new Uint8Array(12)),v=>v.toString(16).padStart(2,'0')).join('')}
+ function send(event){if(!session)return Promise.resolve(false);const e=epoch;return call('event',{...auth(),event}).then(r=>{if(e===epoch&&r.accepted){questions.clear();return true}return false}).catch(()=>false)}
+ function onAnswer(level,id,ok){
+  syncSession();if(!session)return;const p=prefs(session.prefs);
+  if(p[ok?'correct':'wrong'])send({kind:'question',level,qid:id,correct:!!ok,id:randomId()});
+  if(p.streak){const r=read(STREAK)||{},s=r.group===session.code?r:{group:session.code,basic:0,advanced:0};s[level]=ok?Math.max(0,Number(s[level])||0)+1:0;write(STREAK,s);const k=s[level];if(ok&&(k===3||k===5||k>=10&&k%5===0))send({kind:'streak',level,value:k,id:randomId()})}
+  lastActive=Date.now();
+ }
+ function timeTick(){
+  const now=Date.now(),delta=Math.min(6,Math.max(0,(now-lastTick)/1000));lastTick=now;
+  if(!/\/society(?:\.html)?$/.test(location.pathname)||document.visibilityState!=='visible'||now-lastActive>120000)return;
+  syncSession();if(!session||!session.prefs.time)return;
+  const day=new Date(now+9*3600000).toISOString().slice(0,10),raw=read(TIME)||{},t=raw.group===session.code&&raw.day===day?raw:{group:session.code,day,seconds:0,sent:0,at:0};
+  if(now-t.at<4000)return;
+  t.seconds=Math.min(86400,(Number(t.seconds)||0)+delta);t.at=now;write(TIME,t);
+  const minutes=Math.floor(t.seconds/60);if(minutes>t.sent&&!timerSending){
+   timerSending=true;send({kind:'time',day,value:minutes}).then(ok=>{if(ok){const r=read(TIME);if(r?.group===t.group&&r.day===day){r.sent=Math.max(r.sent||0,minutes);write(TIME,r)}}}).finally(()=>timerSending=false)
+  }
+ }
+ async function copy(share){if(!session)return;const url=groupLink();try{if(share&&navigator.share){await navigator.share({title:'歴史学習フレンド',text:'一緒に歴史の勉強をしよう！',url});return}await navigator.clipboard.writeText(url);notify('招待リンクをコピーしました。友達に送ってね。')}catch(e){if(e.name==='AbortError')return;const el=qs('#f37-invite-link');el?.focus();el?.select();try{if(document.execCommand('copy')){notify('招待リンクをコピーしました。');return}}catch{}notify('リンクを選択しました。長押しでコピーしてね。')}}
+ document.addEventListener('click',e=>{
+  const b=e.target.closest?.('[data-f37-action]');if(!b||b.disabled)return;const act=b.dataset.f37Action;
+  if(act==='question'){loadQuestion(b.dataset.f37Level,+b.dataset.f37Id,true);return}
+  if(!b.closest('#friend37-home'))return;
+  if(act==='refresh'){refresh(true);return}
+  if(act==='more'){summaryLimit+=12;paintFeed();return}
+  if(act==='create'||act==='join'){
+   if(busy||session)return;const name=qs('#f37-name')?.value||'',code=(qs('#f37-code')?.value||'').trim().toUpperCase().replace(/\s|-/g,'');
+   if(act==='join'&&!CODES.test(code)){notify('10文字のフレンドコードを確認してね。');return}
+   b.disabled=true;transition(act,{name,...(act==='join'?{code}:{})});return
+  }
+  if(!session)return;
+  if(act==='save'){if(busy)return;const p=Object.fromEntries(keys.map(k=>[k,!!qs('[data-f37-pref="'+k+'"]')?.checked]));b.disabled=true;transition('prefs',{...auth(),prefs:p})}
+  else if(act==='leave'&&!busy&&confirm('グループを退出して、あなたが共有した活動を削除しますか？'))transition('leave',auth());
+  else if(act==='copy'||act==='share')copy(act==='share')
+ });
+ for(const event of ['pointerdown','keydown','scroll','touchstart'])window.addEventListener(event,()=>{lastActive=Date.now()},{passive:true});
+ window.addEventListener('storage',e=>{if(e.key===KEY){const changed=syncSession();if(changed||home()){paintSettings();paintFeed();refresh()}mount()}});
+ window.addEventListener('pageshow',()=>{if(syncSession()){paintSettings();paintFeed()}mount();refresh()});
+ document.addEventListener('visibilitychange',()=>{lastTick=Date.now();if(document.visibilityState==='visible'){lastActive=Date.now();refresh();if(session)for(const q of document.querySelectorAll('.f37-question[data-f37-auto]'))loadQuestion(q.dataset.f37Level,+q.dataset.f37Id,true)}});
+ setInterval(timeTick,5000);
+ setInterval(()=>{if(document.visibilityState!=='visible')return;if(home())refresh();else if(session)for(const q of document.querySelectorAll('.f37-question[data-f37-auto]'))loadQuestion(q.dataset.f37Level,+q.dataset.f37Id,true)},15000);
+ return {mount,questionMarkup,onAnswer};
+})();
+function friend37Answer(level,id,ok){friend37.onAnswer(level,id,ok)}
+function friend37Question(level,id,auto=false){return friend37.questionMarkup(level,id,auto)}
+function friend37Mount(){friend37.mount()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',friend37Mount);else friend37Mount();
 </script></body></html>
