@@ -1,0 +1,57 @@
+name: PRのプレビュー
+
+# リポジトリ内のブランチからのPR: 自動で公開・更新・削除する。
+# フォークからのPR: 書き込み権限が無いので自動では動かない。中身を確認してから、
+#   Actions → PRのプレビュー → Run workflow で PR番号を入れると公開できる。
+# どちらの場合も、サイトのファイルはコピーするだけで、実行はしない。
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: プレビューするPRの番号
+        required: true
+        type: number
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number || inputs.pr }}
+  cancel-in-progress: false
+
+env:
+  PR: ${{ github.event.pull_request.number || inputs.pr }}
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  preview:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: プレビューを削除
+        if: github.event.action == 'closed'
+        run: bash .github/scripts/publish.sh remove "$PR"
+
+      - name: プレビューを公開
+        if: github.event.action != 'closed'
+        run: |
+          sha=$(gh pr view "$PR" --json headRefOid --jq .headRefOid)
+          git fetch --quiet --depth=1 origin "$sha"
+          bash .github/scripts/publish.sh preview "$sha" "$PR"
+          echo "SHA=$sha" >> "$GITHUB_ENV"
+
+      - name: PRにURLを書く
+        if: github.event.action != 'closed'
+        run: |
+          owner=${GITHUB_REPOSITORY%%/*}
+          name=${GITHUB_REPOSITORY#*/}
+          base="https://${owner,,}.github.io"
+          if [[ ${name,,} != "${owner,,}.github.io" ]]; then base="$base/$name"; fi
+          gh pr comment "$PR" --edit-last --create-if-none --body "プレビュー: $base/pr-preview-$PR/
+
+          コミット ${SHA:0:7} の内容です。表示されるまで1〜2分かかることがあります。学習記録は本番とは別に保存されます。"
