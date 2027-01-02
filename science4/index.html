@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#176b64"><title>小4 理科スタジオ</title>
+<style>
+:root{color-scheme:light;--ink:#233b42;--muted:#657a7b;--teal:#176b64;--bg:#f1f6f5;--line:#d5e3e1;--pink:#922c61;--green:#176b43;--orange:#a54f16}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Hiragino Sans",Meiryo,sans-serif}button,select{font:inherit;color:inherit;touch-action:manipulation}button{cursor:pointer;border:1px solid var(--line);background:white;padding:11px 16px;border-radius:12px;font-weight:690}button:focus-visible,select:focus-visible{outline:3px solid #138b7a;outline-offset:3px}button[disabled]{opacity:.5;cursor:default}header{background:#fff;border-bottom:1px solid var(--line)}.wrap{max-width:1040px;margin:auto;padding:20px clamp(14px,4vw,32px)}header .wrap{padding-bottom:12px}.eyebrow{color:var(--teal);font-size:12px;letter-spacing:.12em;font-weight:800}h1{font-size:clamp(25px,5vw,40px);line-height:1.2;margin:8px 0 6px}h2{line-height:1.4;margin:0 0 12px}p{margin:8px 0}.muted,small{color:var(--muted)}.hero{display:flex;align-items:center;justify-content:space-between;gap:14px}.heroart{width:92px;height:92px;flex:none;background:#dfeeea;border-radius:24px;display:grid;place-items:center}nav{display:flex;gap:6px;overflow:auto;padding:4px 0;scrollbar-width:thin}nav button{white-space:nowrap;flex:1;border:0;background:#f3f7f6;padding:10px 12px;font-size:14px}nav button.active,.primary{background:var(--teal);color:#fff;border-color:var(--teal)}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(15px,3vw,26px);margin-bottom:16px;box-shadow:0 3px 12px #213e3d08}.toolbar,.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}.toolbar{margin-bottom:16px}select{background:white;border:1px solid var(--line);border-radius:12px;padding:11px;max-width:100%;flex:1}.tag{background:#e3f0eb;color:#25675b;border-radius:8px;padding:3px 9px;font-size:13px;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:12px}.unit{min-height:114px;text-align:left;border-radius:15px;padding:18px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between}.unit strong{font-size:18px}.unit small{font-weight:normal}.fact{border-top:1px solid var(--line);padding:14px 0}.fact:first-of-type{border:0}.word{display:inline;padding:1px 6px;background:#f9ddea;color:var(--pink);border:0;border-radius:5px;font-weight:bold;font-size:inherit;line-height:1.65}.red .word:not(.shown){color:transparent;background:#e9929b;user-select:none}.fact strong{color:var(--green)}.hint{color:var(--orange);font-size:13px;font-weight:700}.large{font-size:clamp(19px,4.6vw,27px);font-weight:720}.flash{display:grid;place-items:center;min-height:210px;width:100%;text-align:center;padding:22px;margin:13px 0;background:#f5faf8;border:2px solid #d4e9e2}.flash span{display:block}.option{display:flex;align-items:center;gap:12px;text-align:left;width:100%;margin:10px 0;min-height:52px}.letter{background:#e7f1ef;min-width:30px;height:30px;border-radius:8px;display:grid;place-items:center}.option.good{background:#dff3e3;border-color:#6da980}.option.bad{background:#fff0e9;border-color:#d18a6a}.feedback{padding:15px;background:#f1f5f4;border-radius:12px;margin:12px 0}.bar{background:#e7efed;height:9px;border-radius:20px;overflow:hidden;margin:12px 0}.bar i{display:block;background:#3b927c;height:100%;border-radius:20px}.score{font-size:44px;color:var(--teal);font-weight:800}.stat{padding:15px;border:1px solid var(--line);border-radius:14px}.stat strong{display:block;font-size:27px;color:var(--teal)}.review{border-top:1px solid var(--line);padding:12px 0}.right{color:#176b43;font-weight:bold}.wrong{color:#a3462b;font-weight:bold}.notice{background:#eff7f2;border-left:4px solid #79b9a2;padding:12px;border-radius:8px}.foot{font-size:12px;line-height:1.65;color:var(--muted);padding-top:0}a{color:var(--teal)}.sticky-actions{display:flex;gap:10px;flex-wrap:wrap}.sticky-actions button{flex:1}.danger{color:#9a392a}.screenreader{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}
+@media(max-width:480px){.heroart{width:62px;height:62px}.heroart svg{width:47px}.wrap{padding:14px 12px}nav button{padding:10px}.panel{border-radius:14px}.toolbar>select{min-width:160px}.sticky-actions{position:sticky;bottom:10px;background:#fff;padding:5px;border-radius:14px;box-shadow:0 2px 16px #234b4930}.hero p{font-size:13px}}
+</style></head><body><header><div class="wrap"><div class="hero"><div><div class="eyebrow">SCIENCE / GRADE 4</div><h1>小4 理科スタジオ</h1><p class="muted">見て、考えて、できるようになる。</p></div><div class="heroart" aria-hidden="true"><svg width="70" viewBox="0 0 100 100"><path fill="#fff" stroke="#176b64" stroke-width="4" d="M40 13h20v25l24 37q6 12-8 12H24q-14 0-8-12l24-37Z"/><path fill="#82c6b1" d="M31 59h38l13 22H18Z"/><circle cx="51" cy="69" r="5" fill="#fff"/><circle cx="63" cy="78" r="3" fill="#fff"/><path stroke="#176b64" stroke-width="4" stroke-linecap="round" d="M34 13h32"/></svg></div></div><nav aria-label="学習メニュー" id="nav"></nav></div></header>
+<main class="wrap" id="main" tabindex="-1"></main><footer class="wrap foot">内容の範囲：<a href="https://www.mext.go.jp/content/20211020-mxt_kyoiku02-100002607_05.pdf" target="_blank" rel="noopener">文部科学省 小学校学習指導要領解説（理科）</a>の第4学年に準拠したオリジナル教材です。教科書の出版社によって単元の順番は異なります。<br>実験は先生やおうちの人と安全を確認して行いましょう。記録はこの端末のブラウザに保存されます。</footer>
+<script>
+'use strict';
+const units=[
+{title:'季節と生き物', icon:'01', summary:'春・夏・秋・冬で、植物や動物はどう変わる？', facts:[
+['気温','空気のあたたかさ','同じ場所で季節ごとの気温を比べると、生き物の変化と関係が見えてくる。','植物や動物の様子を比べるとき、いっしょに調べるとよいのは？',['気温','観察者の名前','校庭の広さ','時計の形']],
+['春','植物の芽が出たり、動物が活動し始めたりする季節','春は冬よりあたたかくなっていく。','冬から春になると、よく見られる変化は？',['植物の芽が出る','すべての昆虫が冬眠する','気温がいつも低くなる','植物がすべて枯れる']],
+['夏','植物がよく成長し、多くの動物が活発になる季節','日当たりや水分も植物の成長に関係する。','多くの植物が大きく成長する季節は？',['夏','冬','どの季節も必ず同じ','季節とまったく関係ない']],
+['秋〜冬','気温が下がり、葉を落とす木や冬ごしをする動物が見られる','冬ごしの方法は生き物によってちがう。','季節の変化を確かめる観察方法は？',['同じ木を一年を通して観察する','毎回べつの木を一度だけ見る','夏だけ毎日見る','写真を見ずに想像する']]
+]},
+{title:'人の体と運動',icon:'02',summary:'うでや足が曲がるしくみを調べよう。',facts:[
+['骨（ほね）','体を支えるかたい部分','体には多くの骨があり、体を支えたり守ったりする。','体を支えるかたい部分は？',['骨','皮ふ','血液','汗']],
+['関節（かんせつ）','骨と骨のつなぎ目','ひじやひざには関節があり、体を曲げられる。','ひじが曲がるのは、骨と骨のつなぎ目に何があるから？',['関節','心臓','胃','肺']],
+['筋肉（きんにく）','縮むことで骨を動かす部分','うでを曲げるときと伸ばすときでは、使う筋肉が変わる。','うでを動かすとき、骨を引っぱるのは？',['筋肉','髪の毛','皮ふだけ','つめ']],
+['運動','骨・関節・筋肉が協力して体を動かすこと','人だけでなく、イヌやネコにも骨や筋肉がある。','うでを曲げ伸ばしできるしくみは？',['骨・関節・筋肉がはたらく','骨がゴムのように伸びる','血液だけで骨を曲げる','皮ふだけが縮む']]
+]},
+{title:'雨水と地面',icon:'03',summary:'雨が降ったあと、水はどこへ行く？',facts:[
+['傾き（かたむき）','地面の高さのちがい','水は地面の高いところから低いところへ流れる。','坂道に雨が降ったとき、水はふつうどちらへ流れる？',['低い方','高い方','必ず北','必ず西']],
+['水たまり','低い場所に水が集まったもの','水が流れ出にくく、しみこみにくい場所でできやすい。','水たまりができやすいのは？',['周りより低く、水が集まる場所','坂道の一番高い所','水がよく流れ出る場所','水がすぐにしみこむ場所']],
+['土の粒（つぶ）','土を作っている細かな粒','同じ量の土なら、粒が大きくすき間が多い方が水がしみこみやすいことがある。','土の粒の大きさと水のしみこみ方を比べるには？',['粒の大きさだけを変え、同量の水を入れる','水の量も土の量も毎回変える','水を使わない','土の色だけを見る']],
+['予想と理由','観察したことをもとに、結果を前もって考え、そのわけを説明すること','同じ量の水を高さのちがう場所に流したとき、地面の傾きに注目して予想しよう。','坂の下に水が集まると予想した理由は？',['水は高い方から低い方へ流れるから','水は色がついているから','坂の上に風がふくから','水は太陽の方へ流れるから']],
+['しみこみ','水が地面のすき間に入っていくこと','雨水は流れたり、土の中へしみこんだりする。','雨がやんだ後、水たまりの水が減る理由の一つは？',['土の中にしみこむ','水がすべて石になる','水がすべて土になる','水が必ず坂を上る']]
+]},
+{title:'天気と気温',icon:'04',summary:'晴れの日とくもりの日で、気温はどう変わる？',facts:[
+['温度計','気温などをはかる道具','気温をはかるときは直射日光を避け、風通しのよい場所ではかる。','気温を正しくはかるには？',['日かげで風通しのよい場所ではかる','温度計を日なたに置く','手で温度計の先をにぎる','温度計を地面に埋める']],
+['晴れの日','日中に気温が上がりやすい日','一日の気温は朝から昼ごろ〜午後早めに上がり、夕方へ向けて下がることが多い。','晴れの日の気温の変化の特徴は？',['日中に上がりやすい','一日中必ず同じ','朝より昼が必ず低い','夜に太陽であたたまる']],
+['くもりの日','雲が日光をさえぎることが多い日','晴れの日より、一日の気温の変化が小さくなることが多い。','晴れの日と比べ、くもりの日の気温は？',['変化が小さいことが多い','必ず50℃になる','気温が必ず0℃','温度計でははかれない']],
+['水じょう気とけつろ','水が空気中の気体になったり、冷やされて水にもどったりする現象','冷たいコップの外の水てきは、空気中の水じょう気が冷えてできる。','冷たいコップの外側に水てきがつく主な理由は？',['空気中の水じょう気が冷えた','コップが水を作り出した','ガラスがとけた','外側に雨が降った']]
+]},
+{title:'月と星',icon:'05',summary:'夜空の月や星を、時こくと結びつけて観察。',facts:[
+['月の位置','時こくがたつと変わる月の見える場所','同じ場所から観察すると、月はおおむね東から西の方へ動いて見える。','同じ夜、時間をおいて月を観察すると？',['月の位置が変わって見える','月の大きさが必ず2倍になる','月の位置は絶対に変わらない','月が星になる']],
+['星の明るさ','星によって見える明るさがちがうこと','明るい星も、暗く見える星もある。','星の明るさにはどんな特徴がある？',['星によってちがう','すべて同じ','いつでも月より明るい','青い星は見えない']],
+['星の色','白っぽい色や赤っぽい色など、星に見られる色','星の色は一つだけではない。','夜空の星の色について正しいのは？',['いろいろな色がある','すべて赤だけ','すべて青だけ','星には色がない']],
+['星の並び方','時間がたってもほぼ同じ形に見える星の集まり','星の集まりは位置が変わっても、短い時間では並び方はほぼ変わらない。','数時間後の星の並び方は？',['位置は変わるが並び方はほぼ同じ','並び方がばらばらに変わる','星が全部消える','星が月になる']]
+]},
+{title:'空気と水の性質',icon:'06',summary:'閉じこめた空気と水をおして比べよう。',facts:[
+['体積（たいせき）','物がしめる空間の大きさ','閉じこめた空気をおすと体積が小さくなる。','閉じこめた空気をおすとどうなる？',['体積が小さくなる','体積が必ず大きくなる','空気が石になる','何も変化しない']],
+['おし返す力','おされた空気が元にもどろうとする力','空気の体積が小さくなるほど、おし返す力は大きくなる。','閉じこめた空気をもっとおすと、おし返す力は？',['大きくなる','必ずなくなる','変わらない','水に変わる']],
+['水の体積','閉じこめた水をおしてもほとんど変わらない','水の体積は、空気とちがって手でおす程度ではほとんど変わらない。','空気と水を同じようにおすと、体積が小さくなりやすいのは？',['空気','水','両方とも同じ','どちらでもない']],
+['空気でっぽう','閉じこめた空気のおし返す力を利用する道具','空気が縮み、元にもどろうとする力で玉を飛ばす。人や動物には向けない。','空気でっぽうの玉が動く主な理由は？',['空気がおし返す力','空気が氷になること','玉が自然に磁石になること','水をあたためること']]
+]},
+{title:'電気のはたらき',icon:'07',summary:'かん電池とモーターのつなぎ方を調べよう。',facts:[
+['電流','回路を流れる電気','電流が流れる道がつながると、モーターなどがはたらく。','モーターを回すためには何が必要？',['電流が流れるつながった回路','導線をすべて外す','電池を水に入れる','回路をとちゅうで切る']],
+['電流の向き','電流が流れる方向','かん電池の向きを逆にすると、モーターの回る向きも逆になる。','かん電池の向きを逆にしたとき、モーターは？',['逆向きに回る','必ず動かない','変わらず同じ向きに回る','電池がなくなる']],
+['直列つなぎ（ちょくれつ）','かん電池を同じ向きに一列につなぐ方法','同じ種類のかん電池2個を直列につなぐと、1個より電流が大きくなりやすい。','同じかん電池2個を直列につなぐと、1個よりモーターは？',['速く回りやすくなる','必ず止まる','逆向きになる','電池が1個に変わる']],
+['並列つなぎ（へいれつ）','かん電池の＋どうし、−どうしをつなぐ方法','同じ種類のかん電池2個の並列では、モーターの速さは1個のときとほぼ同じ。','同じ種類のかん電池2個の並列つなぎの特徴は？',['1個とほぼ同じ速さで回る','直列より必ず2倍速い','いつも逆回転する','必ず回路が切れる']]
+]},
+{title:'物の温度・すがた',icon:'08',summary:'金ぞく・水・空気は、温度でどう変わる？',facts:[
+['熱による体積の変化','物をあたためると体積が大きくなり、冷やすと小さくなる性質','金ぞく・水・空気で変化の大きさがちがい、空気は特に変化が大きい。水には0〜4℃など例外もある。','ふつう温度が上がると体積の変化が最も大きいのは？',['空気','金ぞく','同じ体積の水','どれも必ず同じ']],
+['金ぞくの温まり方','熱したところから順に温まる','金ぞくの中を熱が伝わっていく。','金ぞくのはしを熱すると、最初に温まるのは？',['熱したところの近く','反対のはしだけ','必ず中央だけ','全体が一瞬で同じ温度']],
+['水と空気の温まり方','あたたまった水や空気が上に動いて全体が温まる','あたたかい部分の移動によって熱が広がる。','水を下からあたためたとき、あたたまった水はふつうどこへ動く？',['上へ','下へだけ','動かない','水がすべて氷になる']],
+['ふっとう','水の中から水じょう気のあわが出る現象','ふつうの気圧では水は約100℃でふっとうする。','ふつうの気圧で水がふっとうする温度は？',['約100℃','約0℃','約20℃','約200℃']],
+['氷と水じょう気','水の固体と気体のすがた','ふつうの気圧で水は約0℃でこおり、氷になると体積が大きくなる。水はふっとうしなくても蒸発する。','水が氷になると体積はどうなる？',['大きくなる','必ず小さくなる','完全になくなる','水じょう気と同じになる']]
+]}
+];
+const all=units.flatMap((u,i)=>u.facts.map((f,j)=>({id:i+'-'+j,unit:i,term:f[0],definition:f[1],explanation:f[2],question:f[3],choices:f[4]})));
+const key='science4-progress-v1',defaults=()=>({cards:{},quiz:{},tests:[]});
+let saved=defaults();try{const v=JSON.parse(localStorage.getItem(key));if(v&&typeof v.cards==='object'&&typeof v.quiz==='object'&&Array.isArray(v.tests))saved=v}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(saved))}catch{}}
+let tab='home',selected='all',red=false,cardMode='all',flashIndex=0,flipped=false,quiz=[],position=0,answers=[],testMode=false,complete=false;
+const navs=[['home','ホーム'],['read','教科書'],['flash','単語カード'],['quiz','4択クイズ'],['test','確認テスト'],['record','学習記録']];
+const main=document.getElementById('main'),nav=document.getElementById('nav');
+const h=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const shuffle=a=>{let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const pool=()=>all.filter(q=>selected==='all'||q.unit===Number(selected));
+const countKnown=()=>all.filter(x=>saved.cards[x.id]==='known').length, countWeak=()=>all.filter(x=>saved.cards[x.id]==='weak').length;
+function unitSelect(){return '<select id="unit" aria-label="単元を選ぶ"><option value="all">全単元</option>'+units.map((u,i)=>'<option value="'+i+'" '+(selected===String(i)?'selected':'')+'>'+h(u.title)+'</option>').join('')+'</select>'}
+function home(){return '<section class="panel"><span class="tag">小学4年生・8単元</span><h2 style="margin-top:12px">今日は何を勉強する？</h2><p class="muted">単元を選んで、まずは説明から。覚えたら、クイズで力だめし！</p><div class="grid" style="margin-top:16px">'+units.map((u,i)=>'<button class="unit" data-open-unit="'+i+'"><span class="tag">'+u.icon+'</span><strong>'+h(u.title)+'</strong><small>'+h(u.summary)+'</small></button>').join('')+'</div></section><section class="panel"><h2>学習のきろく</h2>'+stats()+'<p class="muted">自分のペースで少しずつ進もう。</p></section>'}
+function stats(){return '<div class="grid"><div class="stat">覚えた単語<strong>'+countKnown()+' / '+all.length+'</strong></div><div class="stat">苦手な単語<strong>'+countWeak()+'</strong></div><div class="stat">正解した問題<strong>'+all.filter(q=>saved.quiz[q.id]?.correct>0).length+' / '+all.length+'</strong></div></div>'}
+function readView(){return '<div class="toolbar">'+unitSelect()+'<button data-action="red" aria-pressed="'+red+'" class="'+(red?'primary':'')+'">赤シート '+(red?'ON':'OFF')+'</button></div><p class="muted">ピンクの語句を覚えよう。赤シートONで語句がかくれるよ。タップで答えを表示。</p>'+units.map((u,i)=>selected!=='all'&&selected!==String(i)?'':'<section class="panel '+(red?'red':'')+'"><span class="tag">'+u.icon+'</span><h2>'+h(u.title)+'</h2><p class="muted">'+h(u.summary)+'</p>'+u.facts.map(f=>'<div class="fact"><p><button class="word" aria-label="語句を表示" data-word>'+h(f[0])+'</button>：'+h(f[1])+'</p><p><strong>ポイント</strong>　'+h(f[2])+'</p></div>').join('')+'<button class="primary" data-quiz-unit="'+i+'">この単元のクイズへ</button></section>').join('')}
+function flashPool(){return pool().filter(q=>cardMode==='all'||cardMode==='unknown'&&saved.cards[q.id]!=='known'||cardMode==='weak'&&saved.cards[q.id]==='weak')}
+function flashView(){let list=flashPool();if(flashIndex>=list.length)flashIndex=0;const q=list[flashIndex];return '<div class="toolbar">'+unitSelect()+'<select id="card-mode" aria-label="カードの種類"><option value="all">すべて</option><option value="unknown" '+(cardMode==='unknown'?'selected':'')+'>まだ覚えていない</option><option value="weak" '+(cardMode==='weak'?'selected':'')+'>苦手だけ</option></select></div><section class="panel"><h2>単語カード</h2>'+(q?'<div class="row"><span class="tag">'+h(units[q.unit].title)+'</span><small>'+(flashIndex+1)+' / '+list.length+'</small></div><div class="bar"><i style="width:'+((flashIndex+1)/list.length*100)+'%"></i></div><button class="flash" data-action="flip"><span><span class="hint">'+(flipped?'答え':'この説明に合う語句は？')+'</span><span class="large">'+h(flipped?q.term:q.definition)+'</span><small>'+h(flipped?q.explanation:'タップして答えを見る')+'</small></span></button><p class="muted">記録：'+({known:'覚えた',weak:'苦手'}[saved.cards[q.id]]||'まだ記録なし')+'</p><div class="sticky-actions"><button data-action="weak" '+(!flipped?'disabled':'')+'>苦手</button><button class="primary" data-action="known" '+(!flipped?'disabled':'')+'>覚えた</button><button data-action="next-card">次へ ›</button></div>':'<p>この条件のカードはありません。別の単元や「すべて」を選んでね。</p>')+'</section>'}
+function begin(isTest=false,wrongOnly=false){testMode=isTest;let p=wrongOnly?pool().filter(q=>saved.quiz[q.id]?.wrong>0&&!saved.quiz[q.id]?.last):pool();quiz=shuffle(p).slice(0,isTest?10:p.length).map(q=>({...q,order:shuffle(q.choices.map((_,i)=>i))}));position=0;answers=[];complete=false}
+function quizView(){let q=quiz[position],a=answers[position];const answered=Number.isInteger(a),name=testMode?'確認テスト':'4択クイズ';
+let top='<div class="toolbar">'+unitSelect()+'<button data-action="restart">はじめから</button></div>';
+if(!q&&!complete)return top+'<section class="panel"><h2>'+name+'</h2><p>対象の問題がありません。</p><button data-action="restart">問題を選び直す</button></section>';
+if(complete){let score=quiz.filter((q,i)=>answers[i]===0).length;return top+'<section class="panel"><h2>'+name+'の結果</h2><div class="score">'+score+' / '+quiz.length+'</div><p>'+ (score===quiz.length?'全問正解！よくできました！':'まちがえた問題はもう一度見直そう。')+'</p><div class="sticky-actions"><button class="primary" data-action="restart">もう一度</button><button data-action="wrong-only">苦手な問題だけ</button></div><h2 style="margin-top:24px">答え合わせ</h2>'+quiz.map((q,i)=>'<div class="review"><span class="'+(answers[i]===0?'right':'wrong')+'">'+(answers[i]===0?'正解':'不正解')+'</span><p>'+h(q.question)+'</p><small>あなたの答え：'+h(q.choices[answers[i]])+'<br>正解：'+h(q.choices[0])+'</small><p>'+h(q.explanation)+'</p></div>').join('')+'</section>'}
+return top+'<section class="panel"><div class="row"><span class="tag">'+name+'</span><small>問題 '+(position+1)+' / '+quiz.length+'</small></div><div class="bar"><i style="width:'+((position+1)/quiz.length*100)+'%"></i></div><p class="muted">'+h(units[q.unit].title)+'</p><p class="large">'+h(q.question)+'</p>'+q.order.map((v,i)=>'<button class="option '+(answered&&!testMode?(v===0?'good':v===a?'bad':''):'')+'" data-answer="'+v+'" '+(answered?'disabled':'')+'><span class="letter">'+(i+1)+'</span>'+h(q.choices[v])+'</button>').join('')+(answered?'<div class="feedback" aria-live="polite">'+(testMode?'回答を記録したよ。':(a===0?'<strong class="right">正解！</strong>':'<strong class="wrong">おしい！ 正解は '+h(q.choices[0])+'</strong>')+'<p>'+h(q.explanation)+'</p>')+'</div><div class="sticky-actions"><button class="primary" data-action="next-question">'+(position===quiz.length-1?'結果を見る':'次の問題へ ›')+'</button></div>':'')+'</section>'}
+function recordView(){return '<section class="panel"><h2>学習記録</h2>'+stats()+'<h2 style="margin-top:22px">単元別のきろく</h2>'+units.map((u,i)=>{let qs=all.filter(q=>q.unit===i),n=qs.filter(q=>saved.cards[q.id]==='known').length,k=qs.filter(q=>saved.quiz[q.id]?.correct>0).length;return '<div class="review"><div class="row"><strong>'+h(u.title)+'</strong><small>クイズ正解 '+k+'/'+qs.length+'</small></div><div class="bar"><i style="width:'+n/qs.length*100+'%"></i></div><small>単語 '+n+'/'+qs.length+' 覚えた</small></div>'}).join('')+'<h2 style="margin-top:22px">確認テスト（最近10回）</h2>'+(saved.tests.length?saved.tests.slice(-10).reverse().map(t=>'<p>'+h(t.date)+'　<strong>'+t.score+'/'+t.count+' 点</strong></p>').join(''):'<p class="muted">まだテストの記録がありません。</p>')+'<div class="row" style="margin-top:18px"><button data-action="review-cards">苦手な単語を復習</button><button data-action="reset" class="danger">記録をリセット</button></div></section>'}
+function render(){nav.innerHTML=navs.map(([v,n])=>'<button data-tab="'+v+'" '+(tab===v?'class="active" aria-current="page"':'')+'>'+n+'</button>').join('');main.innerHTML=({home,read:readView,flash:flashView,quiz:quizView,test:quizView,record:recordView}[tab])()}
+function toTab(t){tab=t;flashIndex=0;flipped=false;if(t==='quiz'||t==='test')begin(t==='test');render();window.scrollTo(0,0)}
+nav.addEventListener('click',e=>{let b=e.target.closest('[data-tab]');if(b)toTab(b.dataset.tab)});
+main.addEventListener('change',e=>{if(e.target.id==='unit'){selected=e.target.value;flashIndex=0;flipped=false;if(tab==='quiz'||tab==='test')begin(tab==='test');render()}else if(e.target.id==='card-mode'){cardMode=e.target.value;flashIndex=0;flipped=false;render()}});
+main.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+if(b.hasAttribute('data-word')){b.classList.toggle('shown');return}
+if(b.hasAttribute('data-open-unit')){selected=b.dataset.openUnit;toTab('read');return}
+if(b.hasAttribute('data-quiz-unit')){selected=b.dataset.quizUnit;toTab('quiz');return}
+if(b.hasAttribute('data-answer')){if(!quiz[position]||answers[position]!==undefined)return;const a=Number(b.dataset.answer);answers[position]=a;const q=quiz[position];const s=saved.quiz[q.id]||{correct:0,wrong:0};s[a===0?'correct':'wrong']++;s.last=a===0;saved.quiz[q.id]=s;save();render();return}
+switch(b.dataset.action){
+case'red':red=!red;break;
+case'flip':flipped=!flipped;break;
+case'known':case'weak':{const list=flashPool(),q=list[flashIndex];if(q){saved.cards[q.id]=b.dataset.action;save();const n=flashPool();if(n.some(x=>x.id===q.id))flashIndex=(flashIndex+1)%Math.max(n.length,1);else flashIndex%=Math.max(n.length,1)}flipped=false;break}
+case'next-card':flashIndex=(flashIndex+1)%Math.max(flashPool().length,1);flipped=false;break;
+case'next-question':if(!Number.isInteger(answers[position]))return;if(position+1===quiz.length){complete=true;if(testMode){saved.tests.push({date:new Date().toLocaleDateString('ja-JP'),score:answers.filter(a=>a===0).length,count:quiz.length});saved.tests=saved.tests.slice(-40);save()}}else position++;window.scrollTo(0,0);break;
+case'restart':begin(tab==='test');break;
+case'wrong-only':begin(tab==='test',true);break;
+case'review-cards':cardMode='weak';selected='all';toTab('flash');return;
+case'reset':if(!confirm('この端末の理科の学習記録をすべて消しますか？'))return;saved=defaults();save();break;
+default:return
+}render()});
+render();
+</script><script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="127.0.0.1"))navigator.serviceWorker.register("./sw.js").catch(()=>{});</script></body></html>
