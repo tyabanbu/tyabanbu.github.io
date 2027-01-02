@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="app-version" content="87"><meta name="theme-color" content="#f3f6fa"><meta name="description" content="教科ごとの学習教材を開ける学習ホーム"><title>学習ホーム | 学習スタジオ</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="app-version" content="88"><meta name="theme-color" content="#f3f6fa"><meta name="description" content="教科ごとの学習教材を開ける学習ホーム"><title>学習ホーム | 学習スタジオ</title>
 <style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;color:#17293d;background:#f3f6fa;font-size:16px;line-height:1.7;--navy:#17293d;--muted:#53677d;--border:#dbe3ec}*{box-sizing:border-box}body{margin:0}a{color:inherit}header{background:#fff;border-bottom:1px solid var(--border)}.top{max-width:1000px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 28px}.brand{font-size:1rem;font-weight:800;display:flex;align-items:center;gap:10px}.brand svg{width:31px;height:31px;color:#263d56}.top-label{font-size:.88rem;color:var(--muted)}main{max-width:1000px;margin:auto;padding:46px 28px 56px}.hero{margin:0 0 32px}.hero h1{font-size:clamp(1.85rem,4vw,2.55rem);letter-spacing:.025em;line-height:1.3;margin:0 0 11px}.hero p{color:var(--muted);margin:0;max-width:45em}.section-label{font-size:1rem;margin:0 0 13px;font-weight:750;letter-spacing:.06em}.subject{background:white;border:1px solid #cdd9e4;border-radius:16px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 280px;box-shadow:0 6px 24px #23374d08}.subject-main{padding:30px 32px}.tag{display:inline-block;color:#274b6c;background:#edf3f8;border:1px solid #d7e3ef;border-radius:6px;padding:3px 10px;font-size:.84rem;font-weight:750;margin-bottom:13px}.subject h2{font-size:clamp(1.38rem,2.7vw,1.9rem);line-height:1.4;margin:0 0 9px;letter-spacing:.015em}.subject p{color:var(--muted);margin:0 0 19px}.topics{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin:0 0 21px;padding:0}.topics li{font-size:.8rem;border:1px solid var(--border);color:#40566b;border-radius:5px;padding:4px 8px;white-space:nowrap}.open{display:inline-flex;justify-content:center;align-items:center;background:var(--navy);color:#fff;text-decoration:none;padding:12px 25px;min-height:49px;border-radius:8px;font-weight:750}.open:hover{background:#294963}.open:focus-visible{outline:3px solid #7c9fc3;outline-offset:4px}.subject-art{background:#e9f0f7;border-left:1px solid #dbe3ec;display:flex;align-items:center;justify-content:center;padding:24px;color:#59738e}.subject-art svg{width:100%;max-width:215px;height:auto}.progress{margin-top:19px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--border);border-radius:12px;background:white;overflow:hidden}.stat{min-width:0;padding:19px 24px}.stat+.stat{border-left:1px solid var(--border)}.stat small{font-size:.86rem;color:var(--muted);display:block}.stat strong{font-size:clamp(1.4rem,3vw,1.85rem);font-weight:800;line-height:1.4;font-variant-numeric:tabular-nums}.stat span{font-size:.85rem;color:var(--muted);margin-left:3px}.progress-note{font-size:.83rem;color:var(--muted);margin:10px 0 0}.footer{font-size:.83rem;color:#667b90;text-align:center;padding:14px 20px 28px}
 @media(max-width:630px){.top{padding:12px 19px}.top-label{font-size:.78rem}.brand{font-size:.95rem}.brand svg{width:26px;height:26px}main{padding:30px 18px 36px}.hero{margin-bottom:25px}.hero p{font-size:.94rem}.subject{grid-template-columns:1fr}.subject-main{padding:23px 21px}.subject-art{display:none}.open{width:100%}.stat{padding:13px 10px}.stat small{font-size:.76rem}.stat span{font-size:.74rem}.progress-note{font-size:.79rem}}
@@ -210,17 +210,108 @@ main{padding-top:28px}.hero{margin-bottom:17px}.hero h1{font-size:clamp(1.55rem,
 
 </style><script>if(/^#friends(?:=[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{10})?$/.test(location.hash))location.replace("./battle.html"+location.hash);</script><style>.subject-fold > .qr72{margin:0 18px 16px;border:1px solid #dce4eb;border-radius:12px;background:#fff;color:#31495e;overflow:hidden}.qr72 > summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;padding:12px 14px;font-size:.94rem;font-weight:750;list-style:none;min-height:44px}.qr72 > summary::-webkit-details-marker{display:none}.qr72 > summary:after{content:'開く ＋';font-size:.76rem;color:#53718b;font-weight:600;white-space:nowrap}.qr72[open] > summary:after{content:'閉じる'}.qr72[open] > summary{border-bottom:1px solid #e6edf2}.qr72 > summary:focus-visible{outline:2px solid #779ab8;outline-offset:-3px}.qr72-content{padding:12px 14px}.qr72-modes{display:flex;gap:5px;flex-wrap:wrap}.qr72-modes button,.qr72-more{font:inherit;font-size:.76rem;line-height:1.4;padding:7px 9px;min-height:38px;border:1px solid #d7e2eb;border-radius:7px;background:#f6f9fb;color:#41617a;cursor:pointer}.qr72-modes button[aria-pressed=true]{background:#e1edf6;color:#284f70;border-color:#91afc8;font-weight:750}.qr72-note,.qr72-empty{font-size:.76rem;line-height:1.6;color:#5c7182;margin:9px 0}.qr72-table{overflow-x:auto;max-width:100%}.qr72-table table{border-collapse:collapse;width:100%;font-size:.79rem;white-space:nowrap;font-variant-numeric:tabular-nums}.qr72-table th,.qr72-table td{padding:8px 5px;text-align:center;border-bottom:1px solid #e3ebf0}.qr72-table thead{background:#f0f5f8;color:#425d72}.qr72-table th[scope=row]{text-align:left;font-weight:650}.qr72-table .qr72-percentage,.qr72-table .qr72-correct{color:#2d6a4e;font-weight:750}.qr72-table .qr72-unknown{color:#748596}.qr72-table .qr72-gap{color:#748596;font-size:.74rem}.qr72-more{width:100%;margin-top:8px}.qr72-empty{padding:10px;background:#f5f8fa;border-radius:8px}
 @media(max-width:600px){.subject-fold > .qr72{margin:0 12px 13px}.qr72-content{padding:10px}.qr72 > summary{padding:10px 12px}.qr72-table th,.qr72-table td{padding:8px 3px;font-size:.72rem}}
-</style><!-- TIMER74 STYLE START --><style>/* Focus timer lives in a compact home row; active-only controls in learning headers. */
+</style><!-- TIMER88 CREDIT START --><script>/* Exact timer intervals augment (never overwrite) the existing automatic study ledger. */
+const timer88Credit=(()=>{
+'use strict';
+const KEY='kindai-study-daily-v1',JST=32400000,DAY=86400000,BUCKET=14400000,MAX=10800000,SUBJECT='focus-timer';
+const isObj=x=>x&&typeof x==='object'&&!Array.isArray(x),obj=x=>isObj(x)?x:{};
+const safeId=x=>typeof x==='string'&&/^[a-zA-Z0-9-]{1,80}$/.test(x);
+const dayKey=t=>new Date(t+JST).toISOString().slice(0,10);
+const validRange=r=>Array.isArray(r)&&r.length===2&&r.every(Number.isSafeInteger)&&r[0]>=0&&r[1]>r[0]&&r[1]<=8640000000000000-JST;
+function union(...sets){
+ const ranges=sets.flatMap(a=>Array.isArray(a)?a.filter(validRange).map(r=>[r[0],r[1]]):[]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]),out=[];
+ for(const r of ranges){const last=out.at(-1);if(last&&r[0]<=last[1])last[1]=Math.max(last[1],r[1]);else out.push(r)}
+ return out
+}
+function subtract(a,b){a=union(a);b=union(b);const out=[];let j=0;for(const [from,to] of a){let cursor=from;while(j<b.length&&b[j][1]<=cursor)j++;for(let k=j;k<b.length&&b[k][0]<to;k++){const [s,e]=b[k];if(s>cursor)out.push([cursor,Math.min(s,to)]);cursor=Math.max(cursor,e);if(cursor>=to)break}if(cursor<to)out.push([cursor,to])}return out}
+function rangesTotal(r){return r.reduce((n,[a,b])=>n+b-a,0)}
+function slices(ranges,fn){
+ for(const [start,finish] of ranges){let a=start;while(a<finish){const z=a+JST,bucket=Math.floor((z%DAY)/BUCKET),end=Math.min(finish,Math.floor(z/BUCKET)*BUCKET+BUCKET-JST);if(end<=a)break;fn(dayKey(a),bucket,a,end);a=end}}
+}
+function store(r){if(!isObj(r.timer88))r.timer88={};if(!isObj(r.timer88.auto))r.timer88.auto={};if(!isObj(r.timer88.sessions))r.timer88.sessions={};return r.timer88}
+function recordAuto(r,from,to){
+ if(!validRange([from,to]))return;
+ const a=store(r).auto;
+ // Keep a single merged interval list per JST day, rather than one object per 5-second sample.
+ slices([[from,to]],(day,_bucket,x,y)=>{a[day]=union(a[day],[[x,y]])});
+}
+// Called while running at pause/finish. Only actual elapsed active time is appended;
+// paused intervals contribute zero, and late completion is clipped to the timer deadline.
+function segment(state,now,elapsed){
+ const old=union(state?.segments),start=state?.start,acc=Number(state?.accumulated)||0;
+ const n=Math.max(0,Math.min(MAX,Math.round(Number(elapsed)||0)-acc));
+ if(state?.status!=='running'||!Number.isSafeInteger(start)||!Number.isSafeInteger(now)||start<0||!n)return old;
+ const end=Math.min(now,start+n);
+ return validRange([start,end])?union(old,[[start,end]]):old
+}
+function sessionValid(h){
+ if(!safeId(h?.id)||!Number.isFinite(h.ms)||h.ms<1000||h.ms>MAX||!Array.isArray(h.segments))return null;
+ const segments=union(h.segments),total=rangesTotal(segments);
+ if(!segments.length||total>MAX||total>h.ms+1)return null;
+ return {segments,at:Number.isSafeInteger(h.at)?h.at:segments.at(-1)[1]}
+}
+function commit(r,history){
+ let changed=false;
+ for(const h of Array.isArray(history)?history:[]){const s=sessionValid(h);if(!s)continue;const ss=store(r).sessions;
+  // The history entry is immutable. Identical ids from multiple tabs/devices are
+  // stored once; a completed entry is never applied as an additive counter.
+  if(!Object.hasOwn(ss,h.id)){ss[h.id]=s;changed=true}
+ }
+ return changed
+}
+function publish(history){
+ try{const r=JSON.parse(localStorage.getItem(KEY)||'null')||{days:{},lastCredit:0};if(!commit(r,history))return true;localStorage.setItem(KEY,JSON.stringify(r));
+  if(typeof window!=='undefined'){for(const name of ['sync50-record-changed','timer88-changed','globe67-changed','habit56-changed'])window.dispatchEvent(new Event(name));window.dispatchEvent(new StorageEvent('storage',{key:KEY}))}return true
+ }catch{return false}
+}
+let recovered='';
+function recover(history){const qualified=(Array.isArray(history)?history:[]).filter(h=>sessionValid(h));const sig=qualified.map(h=>h.id+':'+h.ms+':'+h.segments.length).join('|');if(sig===recovered)return true;if(publish(qualified)){recovered=sig;return true}return false}
+const derived=new WeakSet();
+function overlay(r){
+ if(!isObj(r)||derived.has(r))return r;
+ const t=obj(r.timer88),all=[];
+ for(const s of Object.values(obj(t.sessions))){const a=union(s?.segments);if(rangesTotal(a)<=MAX)all.push(a)}
+ if(!all.length)return r;
+ const auto=Object.values(obj(t.auto));
+ const extra=subtract(union(...all),union(...auto));
+ if(!extra.length)return r;
+ const days={...obj(r.days)},touched=new Map();
+ slices(extra,(day,bucket,from,to)=>{
+  let row=touched.get(day);if(!row){const d={...obj(days[day])},old=obj(d[SUBJECT]);row={...old,ms:Math.max(0,Number(old.ms)||0),answers:Number(old.answers)||0,correct:Number(old.correct)||0,hours:Array.from({length:6},(_,i)=>Math.max(0,Number(old.hours?.[i])||0))};d[SUBJECT]=row;days[day]=d;touched.set(day,row)}
+  const n=to-from;row.ms+=n;row.hours[bucket]+=n
+ });
+ const out={...r,days};derived.add(out);return out
+}
+// Insert before generic object/array conflict handling for private sync. The
+// existing fast-path equality checks remain correct for append-only intervals.
+function mergeAuto(local,remote){return union(local,remote)}
+function mergeSession(local,remote){
+ if(!local)return remote;if(!remote)return local;
+ const segments=union(local.segments,remote.segments);
+ // Normally identical completed sessions; malformed conflicts can't expand a 3h timer.
+ if(rangesTotal(segments)>MAX)return local;
+ return {segments,at:Math.max(Number(local.at)||0,Number(remote.at)||0)}
+}
+return {KEY,SUBJECT,recordAuto,segment,commit,publish,recover,overlay,union,subtract,mergeAuto,mergeSession,dayKey}
+})();
+</script><!-- TIMER88 CREDIT END --><!-- TIMER74 STYLE START --><style>/* Focus timer lives in a compact home row; active-only controls in learning headers. */
 .ft74-home-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:7px}.ft74-home-row .gl67-home-link{margin:0;min-width:0}.ft74-home,.ft74-chip{min-width:0;display:flex;align-items:center;justify-content:space-between;gap:5px;border:1px solid #cedbe4;background:#edf3f8;color:#345a75;border-radius:10px;font:inherit;font-size:.85rem;font-weight:750;min-height:40px;padding:7px 12px;cursor:pointer}.ft74-home small,.ft74-chip small{font:inherit;font-size:.73rem;color:#4f7288;font-variant-numeric:tabular-nums}.ft74-chip{font-size:.76rem;min-height:32px;padding:5px 8px}.ft74-running{background:#e4f1ea;color:#2c6048;border-color:#bad7c6}.ft74-home[hidden],.ft74-chip[hidden],.ft74-dialog [hidden]{display:none!important}.ft74-dialog{box-sizing:border-box;width:min(440px,calc(100% - 28px));max-height:90dvh;overflow:auto;border:1px solid #cedce7;border-radius:18px;background:#fff;color:#23384a;padding:18px;line-height:1.5;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;box-shadow:0 14px 60px #18384b30}.ft74-dialog::backdrop{background:#17384a7a}.ft74-dialog button{font:inherit;font-size:.85rem;font-weight:700;color:#34546a;background:#fff;border:1px solid #cbd9e3;border-radius:9px;padding:8px 10px;min-height:40px;cursor:pointer}.ft74-dialog button:disabled{opacity:.5;cursor:default}.ft74-dialog button[aria-pressed=true]{background:#e1eee7;border-color:#7fab96;color:#315e49}.ft74-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.ft74-head h2{font-size:1.2rem;margin:0}.ft74-head button{min-height:34px;padding:4px 12px}.ft74-modes{display:flex;gap:7px}.ft74-modes button{flex:1}.ft74-clock{display:grid;place-items:center;margin:17px 0}.ft74-ring{--ft74-p:0%;width:min(210px,65vw);aspect-ratio:1;border-radius:50%;background:conic-gradient(#5a9375 var(--ft74-p),#e7eef3 0);display:grid;place-items:center}.ft74-ring>div{width:90%;height:90%;display:grid;place-content:center;text-align:center;background:white;border-radius:50%;padding:10px}.ft74-ring strong{display:block;font-size:clamp(2.25rem,10vw,3.25rem);font-variant-numeric:tabular-nums;letter-spacing:-.035em;line-height:1.2}.ft74-ring span{font-size:.8rem;color:#688293;font-weight:700}.ft74-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ft74-custom{display:flex;gap:7px;align-items:center;margin-top:8px;font-size:.85rem}.ft74-custom input{min-width:0;width:72px;border:1px solid #c9d7e0;border-radius:8px;font:inherit;font-size:16px;padding:8px}.ft74-custom button{margin-left:auto}.ft74-actions{display:flex;gap:8px;margin:13px 0 8px}.ft74-actions button{flex:1}.ft74-actions .ft74-primary{background:#315f78;color:#fff;border-color:#315f78}.ft74-note{margin:10px 0;font-size:.75rem;color:#617d8f}.ft74-history{border-top:1px solid #dce6eb;padding-top:10px;font-size:.85rem}.ft74-history summary{cursor:pointer;font-weight:750}.ft74-history summary span{float:right;color:#557663}.ft74-history-list>div,#ft74-history-list>div{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #e6edf0;font-size:.8rem}#ft74-history-list p{color:#718593;font-size:.8rem}
 @media(max-width:600px){.ft74-home-row .gl67-home-link,.ft74-home{padding:6px 8px;min-height:42px;font-size:.78rem;flex-wrap:wrap;gap:2px}.ft74-home-row .gl67-home-link small,.ft74-home small{font-size:.68rem}.ft74-dialog{padding:14px}.ft74-chip{font-size:.7rem}}
+
+/* v88: full-viewport focus surface and two prominent but compact home tiles. */
+.ft74-home-row{grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.ft74-home-row .gl67-home-link,.ft74-home-row .ft74-home{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-height:66px;padding:11px 15px;border-radius:12px;font-size:1rem;font-weight:800;box-shadow:0 2px 6px #213b5712;line-height:1.25}.ft74-home-row .gl67-home-link{background:#e4efe9;color:#275f47;border:1px solid #a7c9b3}.ft74-home-row .ft74-home{background:#e4edf7;color:#315b80;border:1px solid #adc7e1}.ft74-home-row .ft74-home.ft74-running{background:#dcefe5;color:#286447;border-color:#8fbca5}.ft74-home-row .gl67-home-link small,.ft74-home-row .ft74-home small{font-size:.8rem;font-weight:650;color:inherit;opacity:.86}
+.ft74-dialog{position:fixed;inset:0;margin:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;padding:0;background:linear-gradient(160deg,#f8fbfd,#eaf2f7);box-shadow:none;overscroll-behavior:contain;color:#23384a}
+.ft88-shell{max-width:700px;min-height:100%;margin:0 auto;display:flex;flex-direction:column;justify-content:center;gap:15px;padding:clamp(17px,4vw,34px) max(clamp(17px,4vw,34px),env(safe-area-inset-right)) max(clamp(17px,4vw,34px),env(safe-area-inset-bottom)) max(clamp(17px,4vw,34px),env(safe-area-inset-left));box-sizing:border-box}
+.ft74-dialog .ft74-head{margin:0 0 4px;gap:12px}.ft74-head h2{font-size:clamp(1.4rem,4vw,1.8rem)}.ft74-dialog .ft74-head button{min-height:44px;padding:7px 16px;background:#fff}.ft74-clock{margin:5px 0 8px}.ft74-ring{width:min(370px,76vw,46dvh);min-width:210px;box-shadow:0 0 0 9px #ffffff80,0 10px 40px #49677919}.ft74-ring>div{background:#fff}.ft74-ring strong{font-size:clamp(3rem,10vw,5.25rem);line-height:1.05;letter-spacing:-.04em}.ft74-ring span{font-size:clamp(.8rem,2.5vw,1rem);margin-top:9px;color:#557486}.ft74-dialog .ft74-modes button,.ft74-dialog .ft74-presets button{min-height:48px;font-size:1rem}.ft74-dialog .ft74-actions{margin:0;gap:10px}.ft74-dialog .ft74-actions button{min-height:56px;font-size:1.05rem;border-radius:13px;flex:1}.ft74-dialog .ft74-primary{background:#315f78;color:white}.ft74-note{font-size:.82rem;line-height:1.65;margin:0;color:#526c7e}.ft74-history{padding:12px 0 0;font-size:.93rem}.ft74-custom{font-size:.95rem}.ft74-dialog[open] .ft74-ring{transition:background .2s ease}
+@media(max-width:600px){.ft74-home-row .gl67-home-link,.ft74-home-row .ft74-home{min-height:62px;font-size:.94rem;padding:10px 12px;gap:3px}.ft74-home-row .gl67-home-link small,.ft74-home-row .ft74-home small{font-size:.72rem}.ft88-shell{justify-content:flex-start;gap:12px;padding-top:max(15px,env(safe-area-inset-top))}.ft74-ring{width:min(300px,76vw,40dvh)}.ft74-ring strong{font-size:clamp(2.75rem,11vw,4.2rem)}.ft74-dialog .ft74-actions button{font-size:.94rem;min-height:52px}.ft74-dialog .ft74-modes button,.ft74-dialog .ft74-presets button{font-size:.9rem;min-height:44px}}
 </style><!-- TIMER74 STYLE END --></head><body>
 <header><div class="top"><div class="brand"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="6" stroke="currentColor" stroke-width="2"/><path d="M10 10.5c2.3-.7 4.1-.2 6 1.3 1.9-1.5 3.7-2 6-1.3v10c-2.3-.7-4.1-.2-6 1.3-1.9-1.5-3.7-2-6-1.3zM16 12v9.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>学習スタジオ</div><div class="home-header-actions"><button id="sync50-open" class="sync50-open" type="button" aria-controls="sync50-root" aria-expanded="false">端末同期</button><button type="button" class="app-update-check" id="app-update-check">更新を確認</button></div></div></header>
 <main><section class="hero home-hero52"><div class="home-hero52-copy"><h1>学習ホーム</h1><p>勉強したい教科を選んで、学習を始めよう。</p></div><div id="goals50-root" class="goals50-root" aria-label="テスト日までの日数"></div></section>
 <details class="sync50 sync50-panel" id="sync50-root" hidden></details>
-<section class="s44-dashboard" id="study44-dashboard" aria-labelledby="study44-title"><div class="s44-head"><h2 id="study44-title">学習の記録</h2><div class="s44-toggle" role="group" aria-label="集計期間"><button type="button" data-study-period="today" aria-pressed="true">今日</button><button type="button" data-study-period="week" aria-pressed="false">1週間</button></div></div><div class="s44-date"><span id="study44-range"></span><span id="study44-other"></span></div><div id="habit56-root" aria-label="連続学習の記録"></div><div id="calendar57-panel" class="c57-panel" hidden aria-label="月ごとの学習記録"></div><div class="s56-chart-top"><h3 class="s44-chart-head" id="study44-chart-title">時間帯別の学習時間</h3><span class="s56-time">勉強時間 <strong id="study44-time">0秒</strong></span></div><div id="study54-goal-key" class="s54-goal-key" hidden><i aria-hidden="true"></i><span></span></div><div class="s44-chart" role="group" aria-label="学習時間のグラフ" id="study44-chart"></div><div id="goals57-settings" hidden></div><div class="s46-legend" id="study46-legend" hidden></div><div class="s46-day-details" id="study46-day-details" hidden></div><details id="study46-friends" class="s46-friends" hidden><summary>フレンドの学習記録（共有分）</summary><div class="s46-friend-pickers" hidden></div><div class="s46-friend-list"></div><p class="s46-friend-note">友達が共有をONにした記録だけ。1週間の淡い棒は名前ごとの色で表示されます。日付をタップすると詳しい記録が見られます。</p></details><h3 class="s44-chart-head">教科別</h3><div id="study44-subjects"></div><p class="s44-note">学習時間は操作中の目安です。同期分を含み、画面を閉じた時間・長時間の離席は除きます。</p></section>
+<section class="s44-dashboard" id="study44-dashboard" aria-labelledby="study44-title"><div class="s44-head"><h2 id="study44-title">学習の記録</h2><div class="s44-toggle" role="group" aria-label="集計期間"><button type="button" data-study-period="today" aria-pressed="true">今日</button><button type="button" data-study-period="week" aria-pressed="false">1週間</button></div></div><div class="s44-date"><span id="study44-range"></span><span id="study44-other"></span></div><div id="habit56-root" aria-label="連続学習の記録"></div><div id="calendar57-panel" class="c57-panel" hidden aria-label="月ごとの学習記録"></div><div class="s56-chart-top"><h3 class="s44-chart-head" id="study44-chart-title">時間帯別の学習時間</h3><span class="s56-time">勉強時間 <strong id="study44-time">0秒</strong></span></div><div id="study54-goal-key" class="s54-goal-key" hidden><i aria-hidden="true"></i><span></span></div><div class="s44-chart" role="group" aria-label="学習時間のグラフ" id="study44-chart"></div><div id="goals57-settings" hidden></div><div class="s46-legend" id="study46-legend" hidden></div><div class="s46-day-details" id="study46-day-details" hidden></div><details id="study46-friends" class="s46-friends" hidden><summary>フレンドの学習記録（共有分）</summary><div class="s46-friend-pickers" hidden></div><div class="s46-friend-list"></div><p class="s46-friend-note">友達が共有をONにした記録だけ。1週間の淡い棒は名前ごとの色で表示されます。日付をタップすると詳しい記録が見られます。</p></details><h3 class="s44-chart-head">教科別</h3><div id="study44-subjects"></div><p class="s44-note">教材は操作中の時間、タイマーは終了・記録した時間を集計します。重複した時間は二重に数えません。</p></section>
 
-<section class="home-friend-section" aria-label="対戦メニュー"><div class="home-friend-actions"><a class="open open-battle" href="./battle.html?__study_update=87"><span>フレンド対戦</span><small class="invite60-badge" id="invite60-home-badge" hidden></small></a><a class="open open-daily" id="daily-direct" href="./battle.html?__study_update=87#daily"><span>今日のデイリー</span><small>全員共通の10問に挑戦</small></a></div><a class="home-stamp65" id="stamp65-home-badge" href="./battle.html?__study_update=87#activity" hidden></a><a class="gl67-home-link" href="./globe.html?__study_update=87"><span>地球儀ガチャ</span><small id="globe67-home-count">チケット —枚</small></a></section>
-<section class="s56-subject-section" aria-labelledby="subject-title"><h2 class="section-label" id="subject-title">教科・教材</h2><details class="subject-fold"><summary><span><span class="subject-fold-name">社会・歴史</span><span class="subject-fold-sub">近代世界と日本 完全攻略スタジオ</span></span><span class="subject-fold-chevron" aria-hidden="true"></span></summary><div class="subject-main s57-subject-actions"><div class="home-open-actions"><a class="open" href="./society.html?__study_update=87">社会の学習を始める</a><a class="open open-exam" href="./society.html?__study_update=87#exam">確認テストを開く</a></div></div>
+<section class="home-friend-section" aria-label="対戦メニュー"><div class="home-friend-actions"><a class="open open-battle" href="./battle.html?__study_update=88"><span>フレンド対戦</span><small class="invite60-badge" id="invite60-home-badge" hidden></small></a><a class="open open-daily" id="daily-direct" href="./battle.html?__study_update=88#daily"><span>今日のデイリー</span><small>全員共通の10問に挑戦</small></a></div><a class="home-stamp65" id="stamp65-home-badge" href="./battle.html?__study_update=88#activity" hidden></a><a class="gl67-home-link" href="./globe.html?__study_update=88"><span>地球儀ガチャ</span><small id="globe67-home-count">チケット —枚</small></a></section>
+<section class="s56-subject-section" aria-labelledby="subject-title"><h2 class="section-label" id="subject-title">教科・教材</h2><details class="subject-fold"><summary><span><span class="subject-fold-name">社会・歴史</span><span class="subject-fold-sub">近代世界と日本 完全攻略スタジオ</span></span><span class="subject-fold-chevron" aria-hidden="true"></span></summary><div class="subject-main s57-subject-actions"><div class="home-open-actions"><a class="open" href="./society.html?__study_update=88">社会の学習を始める</a><a class="open open-exam" href="./society.html?__study_update=88#exam">確認テストを開く</a></div></div>
 <section class="subject-record" aria-label="社会の学習記録"><div class="progress"><div class="stat"><small>覚えた語句</small><strong id="known">0</strong><span>語</span></div><div class="stat"><small>苦手な語句</small><strong id="wrong">0</strong><span>語</span></div><div class="stat"><small>4択などの正答率</small><strong id="accuracy">—</strong></div></div><p class="progress-note">社会の学習記録は端末に保存され、端末同期を設定すれば他の端末でも使えます。</p></section><details class="qr72" id="quiz-round72"><summary>回答回数別の比較</summary><div id="quiz-round72-content" class="qr72-content"></div></details><section class="mastery50" id="mastery50-home" aria-labelledby="mastery50-title"></section></details></section></main><footer class="footer">学習スタジオ</footer>
 
 <script>function showProgress(){try{const s=JSON.parse(localStorage.getItem('kindai-v1')||'{}');document.getElementById('known').textContent=Array.isArray(s.known)?s.known.length:0;document.getElementById('wrong').textContent=Array.isArray(s.wrong)?s.wrong.length:0;document.getElementById('accuracy').textContent=s.attempts>0?Math.round(s.correct/s.attempts*100)+'%':'—'}catch{}}showProgress();window.addEventListener('pageshow',showProgress);window.addEventListener('sync50-updated',showProgress);</script>
@@ -280,12 +371,12 @@ const study44=(()=>{
  }
  let lastTick=Date.now(),lastActivity=lastTick,wasVisible=visible();
  function sample(){const now=Date.now(),r=read(),from=Math.max(lastTick,now-10000,Number(r.lastCredit)||0),to=Math.min(now,lastActivity+120000);
-  if(subject&&wasVisible&&to>from){timeRange(r,from,to,subject);r.lastCredit=to;write(r)}
+  if(subject&&wasVisible&&to>from){timeRange(r,from,to,subject);if(typeof timer88Credit!=='undefined')timer88Credit.recordAuto(r,from,to);r.lastCredit=to;write(r)}
   lastTick=now;wasVisible=visible()
  }
  function activity(){sample();lastActivity=Date.now();wasVisible=visible()}
  function answer(ok){if(!subject||typeof ok!=='boolean')return;sample();const r=read(),a=row(r,dateKey(Date.now()),subject);a.answers=(Number(a.answers)||0)+1;if(ok)a.correct=(Number(a.correct)||0)+1;write(r)}
- function totals(days){const r=read(),sum=zero(),bySubject={};for(const date of days){const d=r.days[date];if(!d||typeof d!=='object')continue;for(const [id,v] of Object.entries(d)){if(!v||typeof v!=='object')continue;const sub=bySubject[id]||(bySubject[id]=zero());for(const k of ['ms','answers','correct']){const n=Math.max(0,Number(v[k])||0);sub[k]+=n;sum[k]+=n}for(let i=0;i<6;i++){const n=Math.max(0,Number(v.hours?.[i])||0);sub.hours[i]+=n;sum.hours[i]+=n}}}return {...sum,bySubject}}
+ function totals(days){const raw=read(),r=typeof timer88Credit!=='undefined'?timer88Credit.overlay(raw):raw,sum=zero(),bySubject={};for(const date of days){const d=r.days[date];if(!d||typeof d!=='object')continue;for(const [id,v] of Object.entries(d)){if(!v||typeof v!=='object')continue;const sub=bySubject[id]||(bySubject[id]=zero());for(const k of ['ms','answers','correct']){const n=Math.max(0,Number(v[k])||0);sub[k]+=n;sum[k]+=n}for(let i=0;i<6;i++){const n=Math.max(0,Number(v.hours?.[i])||0);sub.hours[i]+=n;sum.hours[i]+=n}}}return {...sum,bySubject}}
  function days(count,now=Date.now()){return Array.from({length:count},(_,i)=>dateKey(now-(count-1-i)*DAY))}
  if(subject){for(const name of ['pointerdown','keydown','scroll','touchstart'])window.addEventListener(name,activity,{passive:true,capture:true});document.addEventListener('visibilitychange',()=>{sample();if(document.visibilityState==='visible')lastActivity=Date.now()});window.addEventListener('pagehide',sample);window.addEventListener('pageshow',()=>{lastTick=lastActivity=Date.now();wasVisible=visible()});setInterval(sample,5000)}
  return {answer,totals,days,dateKey,sample}
@@ -304,7 +395,7 @@ const goalLine54=(()=>{
 </script><script>(()=>{const el=document.getElementById('study44-dashboard');if(!el)return;
  const E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const friendPanel=el.querySelector('#study46-friends');if(friendPanel&&matchMedia('(min-width:631px)').matches)friendPanel.open=true;
- const labels={'society-history':'社会・歴史'},periods=el.querySelectorAll('[data-study-period]');let period='today',friendRows=[],friendStatus='',friendToken='',friendLoading=false,friendEpoch=0,excluded=new Set(),detailDay='';
+ const labels={'society-history':'社会・歴史','focus-timer':'集中タイマー'},periods=el.querySelectorAll('[data-study-period]');let period='today',friendRows=[],friendStatus='',friendToken='',friendLoading=false,friendEpoch=0,excluded=new Set(),detailDay='';
  function fmt(ms){const sec=Math.max(0,Math.floor(ms/1000));if(sec<60)return sec+'秒';const m=Math.floor(sec/60),h=Math.floor(m/60);return h?h+'時間'+(m%60?' '+m%60+'分':''):m+'分'}
  function dateLabel(d){const date=new Date(d+'T12:00:00Z');return (date.getUTCMonth()+1)+'/'+date.getUTCDate()}
  function currentFriend(){try{const g=JSON.parse(localStorage.getItem('kindai-friends-v1')||'null');return g&&/^[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{10}$/.test(g.code)&&/^[a-f0-9]{48}$/.test(g.token)&&typeof g.me==='string'?g:null}catch{return null}}
@@ -338,7 +429,7 @@ const goalLine54=(()=>{
    friendBox.querySelector('.s46-friend-list').innerHTML=friends.length?friends.map(f=>'<div class="s46-friend-row"><span><i style="background:'+chosen.get(f.id).color+'"></i>'+E(chosen.get(f.id).name)+'</span><strong>'+E(f.hasTime?fmt(f.ms):'—')+'</strong>'+(f.answers?'<small>共有回答 '+f.answers+'問</small>':'<small> </small>')+'</div>').join(''):'<p class="s44-empty">'+E(friendStatus||(allFriends.length&&!selected.length?'表示したいフレンドを選んでね。':'この期間の共有記録はまだありません。'))+'</p>';
   }
   const subjects=Object.entries(total.bySubject).filter(([,v])=>v.ms||v.answers);
-  el.querySelector('#study44-subjects').innerHTML=subjects.length?subjects.map(([id,v])=>'<div class="s44-subject-row"><span>'+E(labels[id]||id)+'</span><b>'+E(fmt(v.ms))+'</b><small>4択 '+v.answers+'問</small></div>').join(''):'<p class="s44-empty">まだこの期間の記録はありません。</p>';
+  el.querySelector('#study44-subjects').innerHTML=subjects.length?subjects.map(([id,v])=>'<div class="s44-subject-row"><span>'+E(labels[id]||id)+'</span><b>'+E(fmt(v.ms))+'</b><small>'+(id==='focus-timer'?'計測分':'4択 '+v.answers+'問')+'</small></div>').join(''):'<p class="s44-empty">まだこの期間の記録はありません。</p>';
   periods.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.studyPeriod===period)))
  }
  periods.forEach(b=>b.addEventListener('click',()=>{period=b.dataset.studyPeriod;paint()}));el.addEventListener('click',e=>{const b=e.target.closest('[data-study-friend],[data-study-day]');if(!b)return;if(b.dataset.studyFriend){const id=b.dataset.studyFriend;if(excluded.has(id))excluded.delete(id);else excluded.add(id);paint()}else if(b.dataset.studyDay){detailDay=b.dataset.studyDay;paint()}});const refresh=()=>{refreshFriends();paint()};window.addEventListener('goals54-changed',paint);window.addEventListener('pageshow',refresh);window.addEventListener('focus',refresh);window.addEventListener('storage',e=>{if(e.key==='kindai-study-daily-v1'||e.key==='kindai-goals-v1')paint();else if(e.key==='kindai-friends-v1')refresh()});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refresh()});refresh();setInterval(()=>{if(document.visibilityState==='visible')refresh()},60000)
@@ -526,6 +617,8 @@ const privateSync50=(()=>{
   if(name==='exams')return setMerge(b,l,r).sort((a,z)=>num(z.at)-num(a.at));
   if(name==='goals')return copy(l); // latest device edit wins only if both edited.
   if(name==='daily.lastCredit')return Math.max(num(l),num(r));
+  if(typeof timer88Credit!=='undefined'&&/^daily\.timer88\.auto\.\d{4}-\d{2}-\d{2}$/.test(name))return timer88Credit.mergeAuto(l,r);
+  if(typeof timer88Credit!=='undefined'&&/^daily\.timer88\.sessions\.[^.]+$/.test(name))return timer88Credit.mergeSession(l,r);
   if(/^daily\.habit\.rest\.\d{4}-\d{2}-\d{2}$/.test(name)&&typeof l==='string'&&typeof r==='string')return l<r?l:r;
   if(/^daily\.days\.[^.]+\.[^.]+\.hours$/.test(name))return Array.from({length:6},(_,i)=>Math.min(14400000,counter(b?.[i],l?.[i],r?.[i])));
   if(/^daily\.days\.[^.]+\.[^.]+\.(ms|answers|correct)$/.test(name)||/^study\.(attempts|correct|advancedQuiz\.(attempts|correct))$/.test(name)||/^matching\.[^.]+\.(tries|correct|rounds)$/.test(name))return counter(b,l,r);
@@ -632,6 +725,7 @@ const habit56=(()=>{
  function weekStart(day){return addDays(day,-(new Date(day+'T00:00:00Z').getUTCDay()+6)%7)}
  function read(){try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&typeof r==='object'&&r.days&&typeof r.days==='object')return r}catch{}return {days:{},lastCredit:0}}
  function view(r,today=dayKey(Date.now())){
+  if(typeof timer88Credit!=='undefined')r=timer88Credit.overlay(r);
   const studied=new Set(),rested=new Set(),manual=r?.habit?.preview||{},rest=r?.habit?.rest||{};
   for(const [date,subjects] of Object.entries(r?.days||{})){if(validDay(date)&&date<=today&&subjects&&typeof subjects==='object'){const rows=Object.values(subjects);if(rows.some(v=>Number(v?.answers)>0)||rows.reduce((sum,v)=>sum+Math.max(0,Number(v?.ms)||0),0)>=180000)studied.add(date)}}
   for(const [date,marked] of Object.entries({...r?.habit?.daily,...manual})){if(marked===true&&validDay(date)&&date<=today)studied.add(date)}
@@ -683,7 +777,7 @@ const calendar57=(()=>{
  function time(ms){const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s/60)%60;return (h?h+'時間':'')+(m||h?m+'分':'')+(s%60?s%60+'秒':!h&&!m?'0秒':'')}
  function dateText(date){const [y,m,d]=date.split('-').map(Number);return y+'年'+m+'月'+d+'日（'+'日月火水木金土'[new Date(date+'T00:00:00Z').getUTCDay()]+'）'}
  let month=monthKey(todayKey(Date.now())),selected=todayKey(Date.now()),open=false;
- function data(){return habit56.read()}
+ function data(){const raw=habit56.read();return typeof timer88Credit!=='undefined'?timer88Credit.overlay(raw):raw}
  function paint(){if(!root||!open)return;const today=todayKey(Date.now()),r=data(),[y,m]=month.split('-').map(Number),v=detail(r,selected);
   root.innerHTML='<div class="c57-head"><button type="button" data-cal57="prev" aria-label="前の月">‹</button><strong>'+y+'年'+m+'月</strong><button type="button" data-cal57="next" aria-label="次の月" '+(month>=monthKey(today)?'disabled':'')+'>›</button></div><div class="c57-grid" role="group" aria-label="日付を選択">'+['月','火','水','木','金','土','日'].map(d=>'<span class="c57-weekday">'+d+'</span>').join('')+monthDays(month).map(date=>{if(!date)return '<span></span>';const d=detail(r,date),future=date>today,status=d.studied?'studied':d.rested?'rest':d.visited?'visited':'empty',text=d.studied?'学習済み':d.rested?'お休み':d.visited?'アクセスあり':'記録なし';return '<button type="button" class="c57-day c57-'+status+(date===today?' c57-today':'')+'" data-cal57-date="'+date+'" aria-label="'+date+' '+text+'" aria-pressed="'+(date===selected)+'" '+(future?'disabled':'')+'>'+Number(date.slice(8))+'<i aria-hidden="true"></i></button>'}).join('')+'</div><div class="c57-legend"><span><i class="c57-studied"></i>学習済み</span><span><i class="c57-visited"></i>アクセス</span><span><i class="c57-rest"></i>お休み</span></div><div class="c57-detail" aria-live="polite"><b>'+dateText(selected)+'</b><div><span>アクセス記録</span><strong>'+(v.visited?'あり':'なし')+'</strong></div><div><span>勉強時間</span><strong>'+time(v.ms)+'</strong></div><p>'+(v.studied?'学習目標を達成した日':v.rested?'お休み券を使った日':v.visited?'アクセスした日':'記録がありません')+'</p></div><small class="c57-note">アクセス記録はこの機能の追加後から。以前は学習記録のある日を表示します。</small>';
  }
@@ -782,6 +876,7 @@ const globe67Ledger=(()=>{
  const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
  function read(){try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.days&&typeof v.days==='object')return v}catch{}return {days:{},lastCredit:0}}
  function view(r=read(),now=Date.now()){
+  if(typeof timer88Credit!=='undefined')r=timer88Credit.overlay(r);
   const date=dayKey(now),data=obj(r.habit?.globe67),earned={welcome:true,'welcome:2':true,'welcome:3':true,'welcome:4':true,'welcome:5':true};
   for(const [k,v] of Object.entries(obj(data.earned)))if(validKey(k)&&v===true)earned[k]=true;
   const studyMs=rows=>Math.min(86400000,Object.values(obj(rows)).reduce((ms,x)=>ms+Math.max(0,Number(x?.ms)||0),0));
@@ -886,31 +981,43 @@ if(typeof document!=='undefined'){
 }
 return {summarize}
 })();
-</script><!-- TIMER74 SCRIPT START --><script>// A device-local focus clock, separate from the site's existing activity-time ledger.
+</script><!-- TIMER74 SCRIPT START --><script>// A device-local focus clock; completed timestamped segments augment the activity ledger.
 // Wall-clock deadlines survive navigation, reloads and background tab throttling.
 const focusTimer74=(()=>{
  const KEY='kindai-focus-timer-v1',MAX=180*60*1000,DEFAULT=25*60*1000;
- const base=()=>({mode:'countdown',duration:DEFAULT,status:'idle',accumulated:0,start:0,id:'',history:[]});
- const fresh=()=>{try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(!x||!['countdown','stopwatch'].includes(x.mode)||!['idle','running','paused','done'].includes(x.status))return base();return {...base(),...x,duration:Math.max(60000,Math.min(MAX,Number(x.duration)||DEFAULT)),accumulated:Math.max(0,Number(x.accumulated)||0),start:Math.max(0,Number(x.start)||0),history:Array.isArray(x.history)?x.history.slice(0,60):[]}}catch{return base()}};
+ const base=()=>({mode:'countdown',duration:DEFAULT,status:'idle',accumulated:0,start:0,id:'',segments:[],history:[]});
+ const fresh=()=>{try{
+  const x=JSON.parse(localStorage.getItem(KEY)||'null');if(!x||!['countdown','stopwatch'].includes(x.mode)||!['idle','running','paused','done'].includes(x.status))return base();
+  const loaded={...base(),...x,duration:Math.max(60000,Math.min(MAX,Number(x.duration)||DEFAULT)),accumulated:Math.max(0,Number(x.accumulated)||0),start:Math.max(0,Number(x.start)||0),history:Array.isArray(x.history)?x.history.slice(0,60):[]};
+  // Preserve the displayed elapsed time of a pre-credit timer, but don't guess
+  // whether pre-update elapsed time overlaps legacy automatic study counters.
+  if(typeof timer88Credit!=='undefined'&&!Array.isArray(x.segments)){
+   loaded.segments=[];
+   if(loaded.status==='running'){const now=Date.now();loaded.accumulated=Math.min(loaded.mode==='countdown'?loaded.duration:MAX,loaded.accumulated+Math.max(0,now-loaded.start));loaded.start=now}
+   try{localStorage.setItem(KEY,JSON.stringify(loaded))}catch{}
+  }
+  return loaded
+ }catch{return base()}};
  const active=x=>x.status==='running'||x.status==='paused';
  const elapsed=(x,now=Date.now())=>Math.min(x.mode==='countdown'?x.duration:MAX,Math.max(0,x.accumulated+(x.status==='running'?Math.max(0,now-x.start):0)));
  const clock=(x,now=Date.now())=>x.mode==='countdown'?Math.max(0,x.duration-elapsed(x,now)):elapsed(x,now);
  const save=x=>{try{localStorage.setItem(KEY,JSON.stringify(x));return x}catch{return null}};
  function finish(x,now=Date.now(),auto=false){
   const ms=elapsed(x,now);const until=auto&&x.start?Math.min(now,x.start+Math.max(0,(x.mode==='countdown'?x.duration:MAX)-x.accumulated)):now;
-  const record={id:x.id,mode:x.mode,ms,at:until,complete:auto};
+  const segments=typeof timer88Credit!=='undefined'?timer88Credit.segment(x,until,ms):x.segments||[];
+  const record={id:x.id,mode:x.mode,ms,at:until,complete:auto,segments};
   const history=ms>=1000?[record,...x.history.filter(h=>h.id!==x.id)].slice(0,60):x.history;
-  return {...x,status:'done',accumulated:ms,start:0,history};
+  return {...x,status:'done',accumulated:ms,start:0,segments,history};
  }
- function tick(now=Date.now()){const x=fresh();if(x.status==='running'&&(x.mode==='countdown'?elapsed(x,now)>=x.duration:elapsed(x,now)>=MAX)){const next=finish(x,now,true);const saved=save(next);return {state:saved||next,completed:true,saved:!!saved}}return {state:x,completed:false,saved:true}}
+ function tick(now=Date.now()){const x=fresh();if(x.status==='running'&&(x.mode==='countdown'?elapsed(x,now)>=x.duration:elapsed(x,now)>=MAX)){const next=finish(x,now,true);const saved=save(next);if(saved&&typeof timer88Credit!=='undefined')timer88Credit.recover(saved.history);return {state:saved||next,completed:true,saved:!!saved}}if(typeof timer88Credit!=='undefined')timer88Credit.recover(x.history);return {state:x,completed:false,saved:true}}
  function change(action,val,now=Date.now()){
   let x=tick(now).state;
   if(action==='mode'&&!active(x)&&['countdown','stopwatch'].includes(val))return save({...x,mode:val,status:'idle',accumulated:0,start:0,id:''});
   if(action==='duration'&&!active(x)&&Number.isFinite(val)&&val>=1&&val<=180)return save({...x,duration:Math.round(val)*60000,status:'idle',accumulated:0,start:0,id:''});
-  if(action==='start'&&!active(x))return save({...x,status:'running',accumulated:0,start:now,id:(typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():String(now)+'-'+Math.random().toString(36).slice(2))});
-  if(action==='pause'&&x.status==='running')return save({...x,status:'paused',accumulated:elapsed(x,now),start:0});
+  if(action==='start'&&!active(x))return save({...x,status:'running',accumulated:0,start:now,segments:[],id:(typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():String(now)+'-'+Math.random().toString(36).slice(2))});
+  if(action==='pause'&&x.status==='running')return save({...x,status:'paused',accumulated:elapsed(x,now),segments:typeof timer88Credit!=='undefined'?timer88Credit.segment(x,now,elapsed(x,now)):x.segments||[],start:0});
   if(action==='resume'&&x.status==='paused')return save({...x,status:'running',start:now});
-  if(action==='finish'&&active(x))return save(finish(x,now,false));
+  if(action==='finish'&&active(x)){const saved=save(finish(x,now,false));if(saved&&typeof timer88Credit!=='undefined')timer88Credit.recover(saved.history);return saved}
   if(action==='reset')return save({...x,status:'idle',accumulated:0,start:0,id:''});
   return x;
  }
@@ -923,7 +1030,7 @@ const focusTimer74=(()=>{
  if(home){const globe=$('.gl67-home-link');const row=document.createElement('div');row.className='ft74-home-row';globe.before(row);row.append(globe,entry)}
  else{const slot=$('.study-header65 .controls')||$('.battle-top')||$('.gl67-top');if(slot)slot.append(entry);else document.body.append(entry)}
  const dialog=document.createElement('dialog');dialog.className='ft74-dialog';dialog.id='ft74-dialog';dialog.setAttribute('aria-labelledby','ft74-title');
- dialog.innerHTML='<div class="ft74-head"><h2 id="ft74-title">タイマーモード</h2><button id="ft74-close" type="button" aria-label="タイマーを閉じる">閉じる</button></div><div class="ft74-modes" aria-label="計測方法"><button data-mode="countdown" type="button">カウントダウン</button><button data-mode="stopwatch" type="button">ストップウォッチ</button></div><div class="ft74-clock"><div class="ft74-ring" id="ft74-ring"><div><strong id="ft74-time" aria-label="タイマー時間">25:00</strong><span id="ft74-state" role="status">集中する時間を選ぼう</span></div></div></div><div id="ft74-settings"><div class="ft74-presets" aria-label="集中時間"><button type="button" data-min="5">5分</button><button type="button" data-min="10">10分</button><button type="button" data-min="15">15分</button><button type="button" data-min="25">25分</button><button type="button" data-min="30">30分</button><button type="button" data-min="45">45分</button></div><div class="ft74-custom"><label for="ft74-custom">自分で設定</label><input id="ft74-custom" type="number" min="1" max="180" step="1" inputmode="numeric" value="25" aria-label="分数"><span>分</span><button id="ft74-apply" type="button">設定</button></div></div><div class="ft74-actions"><button id="ft74-main" class="ft74-primary" type="button">スタート</button><button id="ft74-finish" type="button" hidden>終了・記録</button><button id="ft74-reset" type="button" hidden>リセット</button></div><p class="ft74-note">ページを移動しても計測が続きます。サイトの学習時間とは別に記録します。アプリを閉じている間の通知はできない場合があります。</p><details class="ft74-history"><summary>タイマーの記録 <span id="ft74-total"></span></summary><div id="ft74-history-list"></div></details>';
+ dialog.innerHTML='<div class="ft88-shell"><div class="ft74-head"><h2 id="ft74-title">タイマーモード</h2><button id="ft74-close" type="button" aria-label="タイマーを閉じる">閉じる</button></div><div class="ft74-modes" aria-label="計測方法"><button data-mode="countdown" type="button">カウントダウン</button><button data-mode="stopwatch" type="button">ストップウォッチ</button></div><div class="ft74-clock"><div class="ft74-ring" id="ft74-ring"><div><strong id="ft74-time" aria-label="タイマー時間">25:00</strong><span id="ft74-state" role="status">集中する時間を選ぼう</span></div></div></div><div id="ft74-settings"><div class="ft74-presets" aria-label="集中時間"><button type="button" data-min="5">5分</button><button type="button" data-min="10">10分</button><button type="button" data-min="15">15分</button><button type="button" data-min="25">25分</button><button type="button" data-min="30">30分</button><button type="button" data-min="45">45分</button></div><div class="ft74-custom"><label for="ft74-custom">自分で設定</label><input id="ft74-custom" type="number" min="1" max="180" step="1" inputmode="numeric" value="25" aria-label="分数"><span>分</span><button id="ft74-apply" type="button">設定</button></div></div><div class="ft74-actions"><button id="ft74-main" class="ft74-primary" type="button">スタート</button><button id="ft74-finish" type="button" hidden>終了・記録</button><button id="ft74-reset" type="button" hidden>リセット</button></div><p class="ft74-note">ページを移動しても計測は続きます。終了・記録すると勉強時間に反映され、教材の自動記録と重複した時間は二重に数えません。アプリを閉じている間は通知できない場合があります。</p><details class="ft74-history"><summary>タイマーの記録 <span id="ft74-total"></span></summary><div id="ft74-history-list"></div></details></div>';
  document.body.append(dialog);const get=id=>document.getElementById(id),fmt=(ms,up=false)=>{let s=Math.max(0,up?Math.ceil(ms/1000):Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s/60)%60,r=s%60;return (h?h+':':'')+String(m).padStart(2,'0')+':'+String(r).padStart(2,'0')};
  let ctx=null,previous='',lastDone='',lastHistory='',error='';
  function unlock(){try{const A=window.AudioContext||window.webkitAudioContext;if(A){ctx=ctx||new A();ctx.resume().catch(()=>{})}}catch{}}
@@ -946,7 +1053,7 @@ const focusTimer74=(()=>{
  if(force||hsig!==lastHistory){lastHistory=hsig;const date=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});const today=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',year:'numeric',month:'numeric',day:'numeric'});const todayStr=today.format(Date.now());const sum=x.history.filter(h=>Number.isFinite(h.at)&&today.format(h.at)===todayStr).reduce((n,h)=>n+(Number(h.ms)||0),0);get('ft74-total').textContent='今日 '+Math.floor(sum/60000)+'分';const list=get('ft74-history-list');list.replaceChildren();if(!x.history.length){const p=document.createElement('p');p.textContent='まだタイマーの記録はありません。';list.append(p)}else for(const h of x.history.slice(0,15)){if(!Number.isFinite(h.at)||!Number.isFinite(h.ms))continue;const p=document.createElement('div');const a=document.createElement('span'),b=document.createElement('strong');a.textContent=date.format(h.at)+' '+(h.mode==='countdown'?'タイマー':'計測');b.textContent=fmt(h.ms);p.append(a,b);list.append(p)}}
  }
  entry.addEventListener('click',open);get('ft74-close').addEventListener('click',close);
- dialog.addEventListener('click',e=>{if(e.target===dialog)close();const mode=e.target.closest('[data-mode]'),min=e.target.closest('[data-min]');if(mode)action('mode',mode.dataset.mode);if(min)action('duration',Number(min.dataset.min))});
+ dialog.addEventListener('click',e=>{const mode=e.target.closest('[data-mode]'),min=e.target.closest('[data-min]');if(mode)action('mode',mode.dataset.mode);if(min)action('duration',Number(min.dataset.min))});
  get('ft74-apply').addEventListener('click',()=>{const i=get('ft74-custom'),n=Number(i.value);if(!Number.isInteger(n)||n<1||n>180){i.reportValidity();return}action('duration',n)});
  get('ft74-main').addEventListener('click',()=>{const x=T.tick().state;action(x.status==='running'?'pause':x.status==='paused'?'resume':'start')});
  get('ft74-finish').addEventListener('click',()=>action('finish'));get('ft74-reset').addEventListener('click',()=>{const x=T.fresh();if(T.active(x)&&T.elapsed(x)>1000&&!confirm('計測中の時間を記録せず、リセットしますか？'))return;action('reset')});
