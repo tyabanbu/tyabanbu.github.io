@@ -1,4 +1,4 @@
-const CACHE='kindai-studio-v90';
+const CACHE='kindai-studio-v91';
 const RELEASE=Number(CACHE.match(/v(\d+)$/)[1]);
 const ROOT=new URL('./',self.location.href);const HOME=new URL('index.html',ROOT).href;const SOCIETY=new URL('society.html',ROOT).href;const BATTLE=new URL('battle.html',ROOT).href;const GLOBE=new URL('globe.html',ROOT).href;
 const ART=new URL('history-art77-a87a08c8bf31582e.js',ROOT).href;
