@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="app-version" content="93"><meta name="theme-color" content="#f2f5f8"><title>地球儀ガチャ | 学習スタジオ</title><style>:root{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;color:#23384a;background:#f2f5f8;line-height:1.5;font-size:16px}*{box-sizing:border-box}body{margin:0}a{color:#315c7a}button,select{font:inherit;cursor:pointer}button{border:1px solid #cbd9e4;border-radius:10px;background:#fff;color:#31546c;font-weight:700;padding:10px 14px;min-height:42px}button:disabled{opacity:.53;cursor:default}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #71a8c9;outline-offset:2px}[hidden]{display:none!important}
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="app-version" content="94"><meta name="theme-color" content="#f2f5f8"><title>地球儀ガチャ | 学習スタジオ</title><style>:root{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;color:#23384a;background:#f2f5f8;line-height:1.5;font-size:16px}*{box-sizing:border-box}body{margin:0}a{color:#315c7a}button,select{font:inherit;cursor:pointer}button{border:1px solid #cbd9e4;border-radius:10px;background:#fff;color:#31546c;font-weight:700;padding:10px 14px;min-height:42px}button:disabled{opacity:.53;cursor:default}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #71a8c9;outline-offset:2px}[hidden]{display:none!important}
 .gl67-top{background:#fff;border-bottom:1px solid #dce4eb;padding:11px max(15px,calc((100vw - 1000px)/2));display:flex;align-items:center;gap:12px;justify-content:space-between}.gl67-top a{display:inline-flex;align-items:center;min-height:36px;border:1px solid #d6e1e9;border-radius:8px;text-decoration:none;padding:5px 10px;font-weight:750;font-size:.83rem}.gl67-top span{font-size:.83rem;font-weight:650;color:#657f91}
 .gl67-main{max-width:1018px;margin:0 auto;padding:18px 15px 32px}.gl67-title-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.gl67-title-row h1{font-size:clamp(1.45rem,4.5vw,2rem);margin:0;letter-spacing:.025em}.gl67-title-row p{font-size:.84rem;color:#5d7485;margin:4px 0}.gl67-ticket{min-width:100px;border-radius:13px;padding:9px 12px;border:1px solid #cce0d5;background:#eaf4ed;display:flex;flex-direction:column;align-items:center;font-weight:700;font-size:.75rem;color:#47705b;line-height:1.2}.gl67-ticket strong{font-size:1.8rem;color:#315e49;font-variant-numeric:tabular-nums}
 .gl67-machine{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.9fr);border:1px solid #d1dee7;background:#fff;overflow:hidden;border-radius:18px;box-shadow:0 6px 18px #1b4a6411}.gl67-stage{position:relative;background:radial-gradient(ellipse at 50% 48%,#e3eff4,#f4f8fb 73%);min-width:0;overflow:hidden;min-height:340px;isolation:isolate;display:grid;place-items:center}.gl67-stage canvas{display:block;width:100%;height:100%;position:absolute;inset:0;min-width:0}.gl67-stage:after{content:'EARTH EXPLORER';position:absolute;bottom:9px;right:12px;color:#7399ac;font-size:.59rem;font-weight:750;letter-spacing:.16em}.gl67-pin{position:absolute;top:50%;left:50%;transform:translate(-50%,-100%);z-index:2;display:grid;justify-items:center;pointer-events:none;gap:5px}.gl67-pin i{display:block;width:25px;height:25px;background:#d86c60;border:3px solid #fff;transform:rotate(-45deg);border-radius:50% 50% 50% 0;box-shadow:-2px 3px 6px #284c5c55}.gl67-pin i:after{content:'';position:absolute;inset:5px;background:white;border-radius:50%}.gl67-pin span{background:#fff;border:1px solid #d1dfe6;color:#274b5f;padding:5px 10px;border-radius:8px;white-space:nowrap;font-size:.81rem;font-weight:750;box-shadow:0 4px 8px #35556625}.gl67-pin-active{animation:gl67-drop .42s cubic-bezier(.25,.8,.36,1.22)}@keyframes gl67-drop{from{transform:translate(-50%,-190%);opacity:0}to{transform:translate(-50%,-100%);opacity:1}}
@@ -180,6 +180,15 @@
 .gl91-flight .gl90-tile[data-clue="1"]{--x:20%;--y:21%}.gl91-flight .gl90-tile[data-clue="2"]{--x:80%;--y:21%}.gl91-flight .gl90-tile[data-clue="3"]{--x:30%;--y:47%}.gl91-flight .gl90-tile[data-clue="4"]{--x:70%;--y:47%}.gl91-flight .gl90-tile[data-clue="5"]{--x:50%;--y:74%}
 .gl91-group-0{left:26%;top:28%}.gl91-group-1{left:74%;top:28%}.gl91-group-2{left:50%;top:72%}
 @media(max-width:600px){.gl91-flight .gl90-tile[data-clue="3"]{--x:27%;--y:47%}.gl91-flight .gl90-tile[data-clue="4"]{--x:73%;--y:47%}.gl91-group-0,.gl91-group-1{top:30%}.gl91-group-2{left:50%;top:72%}}
+
+/* A short, curved stream of starlight converges on the center before the
+   existing single bloom. No external imagery or repeated flashes. */
+.gl94-particles{position:absolute;inset:0;z-index:5;pointer-events:none;--gl94-focus:0}
+.gl94-particles:after{content:"";position:absolute;left:50%;top:50%;width:min(38vw,38vh);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,#fff9dc 0,#e3f6ff 9%,#b4dbffb0 22%,#b4dbff22 48%,transparent 70%);opacity:var(--gl94-focus)}
+.gl94-particles i{position:absolute;left:50%;top:50%;width:12px;height:12px;background:var(--gl94-color);opacity:0;will-change:transform,opacity;box-shadow:0 0 9px var(--gl94-color);border-radius:50%}
+.gl94-particles .gl94-star{width:18px;height:18px;border-radius:0;clip-path:polygon(50% 0,59% 40%,100% 50%,59% 60%,50% 100%,41% 60%,0 50%,41% 40%);filter:drop-shadow(0 0 4px var(--gl94-color))}
+.gl94-particles .gl94-spark{width:6px;height:6px}
+@media(prefers-reduced-motion:reduce){.gl94-particles{display:none}}
 
 .sync50{margin:16px 0;border:1px solid #dbe3ec;border-radius:12px;background:#fff;color:#17293d;overflow:hidden}.sync50>summary{padding:12px 15px;font-weight:700;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}.sync50>summary:before{content:'›';font-size:1.2em;color:#53677d}.sync50[open]>summary:before{transform:rotate(90deg)}.sync50-badge{font-size:.72rem;font-weight:600;color:#53677d;margin-left:auto}.sync50-body{border-top:1px solid #dbe3ec;padding:12px 15px;font-size:.88rem}.sync50-body p{margin:0 0 10px;color:#53677d}.sync50-actions{display:flex;flex-wrap:wrap;gap:8px}.sync50 button{font:inherit;font-weight:650;border:1px solid #cad7e1;border-radius:8px;padding:8px 12px;min-height:44px;background:#f6f8fa;color:#274b6c;cursor:pointer}.sync50 input{font:inherit;width:min(100%,420px);padding:9px;border:1px solid #cad7e1;border-radius:7px;margin:6px 6px 6px 0}.sync50-body>details{margin-top:12px;color:#53677d}.sync50-body>details button{margin:8px 6px 0 0}.sync50 #sync50-status{margin-top:8px;min-height:1.4em}.sync50 [hidden]{display:none!important}
 
@@ -688,7 +697,7 @@ const globe67=(()=>{
   if(typeof flight.close==='function')flight.close();else flight.removeAttribute('open');renderer.resize()
  }
  flight.addEventListener('cancel',e=>{e.preventDefault();skipAnimation=true});
- const clearClues=()=>{clueLayer.hidden=true;clueLayer.classList.remove('gl90-gather','gl90-light','gl91-triplet','gl92-pulling');$('#gl92-burst').hidden=true};
+ const clearClues=()=>{clueLayer.hidden=true;clueLayer.classList.remove('gl90-gather','gl90-light','gl91-triplet','gl92-pulling');$('#gl92-burst').hidden=true;clueLayer.querySelector('.gl94-particles')?.remove()};
  let animationScale=1,busy=false,shown=null,mode='all',country='all',kind='all',limit=36,current=globe67Ledger.recordEarned(),skipAnimation=false;
  const reduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  // Continuous, physically projected globe spin at rest. Dragging changes longitude without spending a ticket.
@@ -795,10 +804,37 @@ const globe67=(()=>{
    const parts=[...items.querySelectorAll('.gl90-tile.gl90-in')].map(el=>{const r=el.getBoundingClientRect();return {el,dx:cx-r.left-r.width/2,dy:cy-r.top-r.height/2}});
    const calm=reduced();clueLayer.classList.add('gl92-pulling');phase('','gather');
    for(const {el} of parts)el.style.transition='none';
-   await animate(760,p=>{
-    const t=p*p*(3-2*p),fade=p<.82?1:Math.max(0,1-(p-.82)/.18);
-    for(const {el,dx,dy} of parts){const base=triplet?'':' translate(-50%,-50%)';el.style.transform=calm?base.trim()||'none':'translate('+dx*t+'px,'+dy*t+'px)'+base+' scale('+(1-.88*t)+')';el.style.opacity=String(calm?1-p:fade)}
+   // The clues turn into a short stream of golden and ice-blue starlight.
+   // Move a bounded number of lightweight particles on the same animation clock.
+   let sparks=[],layer=null;
+   if(!calm){
+    layer=document.createElement('div');layer.className='gl94-particles';layer.setAttribute('aria-hidden','true');clueLayer.append(layer);
+    for(const [i,{dx,dy}] of parts.entries())for(let j=0;j<(triplet?3:7);j++){
+     const el=document.createElement('i');el.className=j%3===0?'gl94-star':'gl94-spark';
+     const a=(i*2.399+j*1.31),spread=12+j*6,ox=-dx+Math.cos(a)*spread,oy=-dy+Math.sin(a)*spread;
+     el.style.setProperty('--gl94-color',j%3===0?'#fff2bf':j%3===1?'#c4efff':'#e2ccff');
+     layer.append(el);sparks.push({el,ox,oy,delay:j*.035,curve:(j%2?1:-1)*(.19+.035*j),size:1+j%3*.3});
+    }
+    globe89Effects.play('spin');
+   }
+   await animate(calm?450:1250,p=>{
+    const t=p*p*(3-2*p),fade=p<.80?1:Math.max(0,1-(p-.80)/.20);
+    for(const {el,dx,dy} of parts){
+     const base=triplet?'':' translate(-50%,-50%)',bend=Math.sin(Math.PI*t)*.13;
+     const x=dx*t-dy*bend,y=dy*t+dx*bend;
+     el.style.transform=calm?base.trim()||'none':'translate('+x+'px,'+y+'px)'+base+' scale('+(1-.90*t)+') rotate('+(16*t)+'deg)';
+     el.style.opacity=String(calm?1-p:fade)
+    }
+    for(const {el,ox,oy,delay,curve,size} of sparks){
+     const q=Math.min(1,Math.max(0,(p-delay)/(1-delay))),u=q*q*(3-2*q);
+     const angle=curve*Math.sin(Math.PI*u),r=1-u,x=(ox*Math.cos(angle)-oy*Math.sin(angle))*r,y=(ox*Math.sin(angle)+oy*Math.cos(angle))*r;
+     const opacity=Math.min(1,q*8)*Math.min(1,(1-q)*9);
+     el.style.transform='translate3d('+x+'px,'+y+'px,0) rotate('+((q*150)%180)+'deg) scale('+((.6+Math.sin(Math.PI*q)*.8)*size)+')';
+     el.style.opacity=String(opacity);
+    }
+    if(layer)layer.style.setProperty('--gl94-focus',String(Math.min(1,Math.max(0,(p-.60)/.40))));
    });
+   layer?.remove();
   }
   if(!skipAnimation){
    const light=$('#gl92-burst');light.hidden=false;clueLayer.classList.add('gl90-light');phase('','light');globe89Effects.play('reveal');
@@ -901,7 +937,7 @@ const globe67=(()=>{
  }
  demoButton.addEventListener('click',()=>demo(1));demoTriple.addEventListener('click',()=>demo(3));
  drawButton.addEventListener('click',()=>spin(1));triple.addEventListener('click',()=>spin(3));$('#globe67-skip').addEventListener('click',()=>{skipAnimation=true});
- function openCard(c){if(!c||!current.owned.has(c.id))return;showDiscovery([c],false,true)}
+ function openCard(c){if(!c||!current.owned.has(c.id))return;const dialog=$('#globe67-dialog');$('#globe67-detail').innerHTML='<article class="gl67-featured">'+cardHtml(c,{full:true})+'</article>';dialog.setAttribute('aria-label',c.name+'の紹介');if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','')}
  result.addEventListener('click',e=>{const id=e.target.closest('[data-result-card]')?.dataset.resultCard;if(id)openCard(byId.get(id));else if(e.target.id==='globe67-see')$('#globe67-collection').scrollIntoView({block:'start',behavior:reduced()?'instant':'smooth'})});
 
  filter.innerHTML='<option value="all">すべての地域</option>'+[...new Map(cards.map(c=>[c.code,c.country]))].map(([code,c])=>'<option value="'+E(code)+'">'+E(c)+'</option>').join('');
